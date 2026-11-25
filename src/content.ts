@@ -194,85 +194,6 @@ export const stages: Stage[] = [
   },
   {
     id: "stage-2",
-    nav: "GORAE KOREAN",
-    period: { ko: "2024.04 – 2025.08", en: "Apr 2024 – Aug 2025" },
-    badge: { ko: "수상·선정 6건", en: "6 awards & honors" },
-    icon: iconGorae,
-    title: { ko: "고래코리안", en: "Gorae Korean" },
-    role: { ko: "공동창업자 · 서비스 기획 · UX/UI · 노코드 개발", en: "Co-founder · Product · UX/UI · No-code dev" },
-    summary: {
-      ko: "한국의 한부모 가정과 해외 학습자를 잇는 실용 한국어 회화 플랫폼",
-      en: "A conversational Korean platform pairing single parents in Korea with learners worldwide",
-    },
-    highlights: [
-      {
-        value: { ko: "7일 · 200명", en: "200 sign‑ups in 7 days" },
-        detail: {
-          ko: "인스타그램 무료 수업 모집으로 시장 반응 검증",
-          en: "Validated demand with free Instagram classes",
-        },
-      },
-      {
-        value: { ko: "유료 학생 80명", en: "80 paying students" },
-        detail: {
-          ko: "Bubble 기반 웹 MVP · 자체 교재 제작 · 미혼모 튜터 2명, 인도네시아 고객 대상 수익화",
-          en: "Bubble web MVP · in-house materials · two single-mother tutors, revenue from customers in Indonesia",
-        },
-      },
-      {
-        value: { ko: "MOU 체결", en: "MOU signed" },
-        detail: {
-          ko: "(사)한국미혼모가족협회와 업무협약 · 언론 보도",
-          en: "With the Korean Unwed Mothers’ Families Association · in the news",
-        },
-      },
-      {
-        value: { ko: "수상", en: "Awards" },
-        detail: [
-          {
-            ko: "중소벤처기업부 예비창업패키지 사전 인큐베이팅 우수예비기업",
-            en: "Pre-Startup Package pre-incubation — Outstanding Team",
-          },
-          { ko: "현대해상 씨앗 프로그램 4위", en: "Hyundai Marine & Fire Seed Program — 4th place" },
-          { ko: "SDGs 소셜벤처 챔피언십 금상", en: "SDGs Social Venture Championship — Gold Prize" },
-          { ko: "시기적절 창업대회 장려상", en: "Sigijeokjeol Startup Competition — Honorable Mention" },
-          { ko: "서울시립대 여름 창업경진대회 최우수상", en: "UOS Summer Startup Competition — Excellence Award" },
-          { ko: "서울시립대 캠퍼스타운 입주기업 선정", en: "UOS Campus Town — selected for incubation" },
-        ],
-      },
-    ],
-    links: [
-      { label: { ko: "goraekorean.site", en: "goraekorean.site" }, href: "https://goraekorean.site" },
-      { label: { ko: "MOU 기사", en: "MOU coverage" }, href: "https://www.startupdaily.kr/news/articleView.html?idxno=6454" },
-    ],
-    sponsors: {
-      label: { ko: "수상·선정", en: "Awards & honors" },
-      logos: [
-        { src: awardHyundaiMarine, name: "현대해상 Hyundai Marine & Fire Insurance", scale: 0.88 },
-        { src: awardCompa, name: "과학기술사업화진흥원 COMPA", scale: 1 },
-        { src: awardSeoulImpact, name: "서울시립대 캠퍼스타운 SEOUL IMPACT", scale: 1.2 },
-      ],
-    },
-    media: {
-      main: {
-        src: goraeApp,
-        alt: { ko: "온라인 실용 한국어 회화 플랫폼 고래코리안", en: "Gorae Korean, an online platform for practical Korean conversation" },
-      },
-      inset: [
-        {
-          src: goraeWeb,
-          alt: { ko: "고래코리안 웹사이트 화면", en: "Gorae Korean website" },
-          position: "50% 0%",
-        },
-        {
-          src: goraeReviews,
-          alt: { ko: "고래코리안 수강생 실제 후기", en: "Reviews from Gorae Korean students" },
-        },
-      ],
-    },
-  },
-  {
-    id: "stage-3",
     nav: "ENACTUS",
     period: { ko: "2025", en: "2025" },
     badge: { ko: "행사 8회 개최", en: "8 events hosted" },
@@ -372,6 +293,85 @@ export const stages: Stage[] = [
           src: enactusAiSchool,
           alt: { ko: "2025 서울시립대 캠퍼스타운 AI SCHOOL 포스터", en: "2025 UOS Campus Town AI SCHOOL poster" },
           position: "50% 0%",
+        },
+      ],
+    },
+  },
+  {
+    id: "stage-3",
+    nav: "GORAE KOREAN",
+    period: { ko: "2024.04 – 2025.08", en: "Apr 2024 – Aug 2025" },
+    badge: { ko: "수상·선정 6건", en: "6 awards & honors" },
+    icon: iconGorae,
+    title: { ko: "고래코리안", en: "Gorae Korean" },
+    role: { ko: "공동창업자 · 서비스 기획 · UX/UI · 노코드 개발", en: "Co-founder · Product · UX/UI · No-code dev" },
+    summary: {
+      ko: "한국의 한부모 가정과 해외 학습자를 잇는 실용 한국어 회화 플랫폼",
+      en: "A conversational Korean platform pairing single parents in Korea with learners worldwide",
+    },
+    highlights: [
+      {
+        value: { ko: "7일 · 200명", en: "200 sign‑ups in 7 days" },
+        detail: {
+          ko: "인스타그램 무료 수업 모집으로 시장 반응 검증",
+          en: "Validated demand with free Instagram classes",
+        },
+      },
+      {
+        value: { ko: "유료 학생 80명", en: "80 paying students" },
+        detail: {
+          ko: "Bubble 기반 웹 MVP · 자체 교재 제작 · 미혼모 튜터 2명, 인도네시아 고객 대상 수익화",
+          en: "Bubble web MVP · in-house materials · two single-mother tutors, revenue from customers in Indonesia",
+        },
+      },
+      {
+        value: { ko: "MOU 체결", en: "MOU signed" },
+        detail: {
+          ko: "(사)한국미혼모가족협회와 업무협약 · 언론 보도",
+          en: "With the Korean Unwed Mothers’ Families Association · in the news",
+        },
+      },
+      {
+        value: { ko: "수상", en: "Awards" },
+        detail: [
+          {
+            ko: "중소벤처기업부 예비창업패키지 사전 인큐베이팅 우수예비기업",
+            en: "Pre-Startup Package pre-incubation — Outstanding Team",
+          },
+          { ko: "현대해상 씨앗 프로그램 4위", en: "Hyundai Marine & Fire Seed Program — 4th place" },
+          { ko: "SDGs 소셜벤처 챔피언십 금상", en: "SDGs Social Venture Championship — Gold Prize" },
+          { ko: "시기적절 창업대회 장려상", en: "Sigijeokjeol Startup Competition — Honorable Mention" },
+          { ko: "서울시립대 여름 창업경진대회 최우수상", en: "UOS Summer Startup Competition — Excellence Award" },
+          { ko: "서울시립대 캠퍼스타운 입주기업 선정", en: "UOS Campus Town — selected for incubation" },
+        ],
+      },
+    ],
+    links: [
+      { label: { ko: "goraekorean.site", en: "goraekorean.site" }, href: "https://goraekorean.site" },
+      { label: { ko: "MOU 기사", en: "MOU coverage" }, href: "https://www.startupdaily.kr/news/articleView.html?idxno=6454" },
+    ],
+    sponsors: {
+      label: { ko: "수상·선정", en: "Awards & honors" },
+      logos: [
+        { src: awardHyundaiMarine, name: "현대해상 Hyundai Marine & Fire Insurance", scale: 0.88 },
+        { src: awardCompa, name: "과학기술사업화진흥원 COMPA", scale: 1 },
+        { src: awardSeoulImpact, name: "서울시립대 캠퍼스타운 SEOUL IMPACT", scale: 1.2 },
+      ],
+    },
+    media: {
+      main: {
+        src: goraeApp,
+        alt: { ko: "온라인 실용 한국어 회화 플랫폼 고래코리안", en: "Gorae Korean, an online platform for practical Korean conversation" },
+      },
+      inset: [
+        {
+          src: goraeWeb,
+          alt: { ko: "고래코리안 웹사이트 화면", en: "Gorae Korean website" },
+          position: "50% 0%",
+        },
+        {
+          src: goraeReviews,
+          alt: { ko: "고래코리안 수강생 실제 후기", en: "Reviews from Gorae Korean students" },
         },
       ],
     },
