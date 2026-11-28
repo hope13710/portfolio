@@ -85,10 +85,8 @@ export const profileIntro = {
   nav: "PRODUCT BUILDER",
   name: { ko: "강주영", en: "Juyeong Kang" },
   alias: { ko: "Juyeong Kang · Ethan", en: "Ethan · 강주영" },
-  headline: {
-    ko: "사람들을 즐겁게 하는 제품을 만들고자 합니다",
-    en: "I want to build products that make people happy",
-  },
+  /** Shown as written in both languages: a quote reads best in its original words. */
+  quote: { text: "Like it or not, life is a game.", author: "Phil Knight", source: "Shoe Dog" },
   /** Written in full sentences, unlike the noun-ending copy elsewhere: this is a personal greeting. */
   body: [
     { ko: "안녕하세요, 강주영입니다.", en: "Hi, I’m Juyeong Kang." },

@@ -42,9 +42,14 @@ export default function Home() {
               <p className="intro-alias" data-reveal>
                 <T t={profileIntro.alias} />
               </p>
-              <p className="intro-headline" data-reveal>
-                <T t={profileIntro.headline} />
-              </p>
+              <figure className="intro-quote" data-reveal>
+                <blockquote className="intro-headline">
+                  <p>“{profileIntro.quote.text}”</p>
+                </blockquote>
+                <figcaption className="intro-quote-cite">
+                  — {profileIntro.quote.author}, <cite>{profileIntro.quote.source}</cite>
+                </figcaption>
+              </figure>
               <div className="intro-body" data-reveal>
                 {profileIntro.body.map((paragraph) => (
                   <p key={paragraph.en}>
