@@ -183,8 +183,11 @@ export default function Home() {
               ))}
             </div>
             <a className="contact-email" href={`mailto:${contact.email}`} data-reveal>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2.5" />
+                <path d="M4 7l8 6 8-6" />
+              </svg>
               {contact.email}
-              <span aria-hidden="true"> ↗</span>
             </a>
 
             <footer className="contact-foot" data-reveal>
