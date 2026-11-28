@@ -989,7 +989,7 @@ html.js .stage[data-active] [data-reveal] {
 }
 
 /* Below this width the stage names would run into the images; keep just the dots. */
-@media (max-width: 1439px) {
+@media (max-width: 1535px) {
   .stage-nav-label {
     display: none;
   }

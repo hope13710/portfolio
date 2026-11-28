@@ -19,6 +19,7 @@ import kracerMain from "@/assets/kracer-main.webp";
 import enactusGroup from "@/assets/enactus-group.webp";
 import enactusPoster from "@/assets/enactus-poster.webp";
 import enactusAiSchool from "@/assets/enactus-aischool.webp";
+import enactusPresenting from "@/assets/enactus-presenting.webp";
 import enactusGallery01 from "@/assets/gallery/enactus-01.webp";
 import enactusGallery02 from "@/assets/gallery/enactus-02.webp";
 import enactusGallery03 from "@/assets/gallery/enactus-03.webp";
@@ -277,6 +278,11 @@ export const stages: Stage[] = [
           src: enactusGroup,
           alt: { ko: "2025 인액터스 서울시립대 단체사진", en: "The Enactus UOS team, 2025" },
           position: "50% 40%",
+        },
+        {
+          src: enactusPresenting,
+          alt: { ko: "서울임팩트 발표 현장", en: "Presenting at Seoul Impact" },
+          position: "50% 60%",
         },
         {
           src: enactusGallery01,
