@@ -91,16 +91,16 @@ export const profileIntro = {
   body: [
     { ko: "안녕하세요, 강주영입니다.", en: "Hi, I’m Juyeong Kang." },
     {
-      ko: "저는 인생을 ‘게임’으로, 사업을 ‘종합예술’로 정의하고 있으며, IT/AI, 엔터테인먼트에 관심이 있습니다.",
-      en: "I see life as a game, and business as an art form where every discipline comes together. I’m most drawn to tech, AI and entertainment.",
+      ko: "저는 인생을 ‘게임’으로, 사업을 ‘종합 예술’로 정의하고 있으며, AI와 엔터테인먼트에 관심이 있습니다.",
+      en: "I see life as a game and business as a total work of art, and I’m drawn to AI and entertainment.",
     },
     {
-      ko: "중학생 시절부터 소규모 온라인 비즈니스를 시작해 대학에서는 창업학회 회장으로 활동하며 해커톤과 AI·창업 교육 프로그램을 주최했고, 직접 서비스를 개발해 정부 지원사업 선정과 수상, 유료화까지 경험했습니다.",
-      en: "I started running small online businesses in middle school. In college, I led my university’s startup society, hosting hackathons and AI and entrepreneurship programs, and built products that won government backing, awards and paying customers.",
+      ko: "중학생 시절부터 소규모 온라인 비즈니스를 시작해 대학에서는 창업학회 회장으로 해커톤과 AI·창업 교육 프로그램을 주최했고, 직접 서비스를 개발해 각종 대회 수상과 정부 부처 사업 선정, 유료화까지 경험했습니다.",
+      en: "I started running small online businesses in middle school. In college, as president of my university’s startup society, I hosted hackathons and AI and entrepreneurship programs, and built products that won competitions, were selected for government programs and gained paying customers.",
     },
     {
-      ko: "현재는 기술과 엔터테인먼트가 만나는 지점에서 전 세계 아티스트의 인프라를 구축하는 것을 목표로 하고 있습니다.",
-      en: "Now I’m working to build infrastructure for artists worldwide, where technology meets entertainment.",
+      ko: "AI가 많은 것을 대신하는 시대에도, 누군가를 좋아하고 응원하며, 공통의 문화와 즐거운 경험을 좋아하는 사람들과 함께 나누고자 하는 마음은 변하지 않는다고 믿습니다. 현재는 기술과 엔터테인먼트가 만나는 지점에서 전 세계 아티스트의 인프라를 구축하는 것을 목표로 하고 있습니다.",
+      en: "Even as AI takes on more of what we do, I believe the wish to love and cheer for someone, and to share a common culture and joyful experiences with the people we like, will never change. Now I’m working to build infrastructure for artists worldwide, where technology meets entertainment.",
     },
   ],
   /** Results at a glance, under the intro. */
