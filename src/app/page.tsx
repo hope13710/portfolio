@@ -44,7 +44,7 @@ export default function Home() {
               </p>
               <figure className="intro-quote" data-reveal>
                 <blockquote className="intro-headline">
-                  <p>“{profileIntro.quote.text}”</p>
+                  <p>{profileIntro.quote.text}</p>
                 </blockquote>
                 <figcaption className="intro-quote-cite">
                   — {profileIntro.quote.author}, <cite>{profileIntro.quote.source}</cite>

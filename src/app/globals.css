@@ -6,6 +6,7 @@
   --muted: #62626b;
   --faint: #8d8d96;
   --line: rgba(17, 17, 19, 0.12);
+  --quote-bar: #d6d6db;
   --accent: #6a4cf5;
   --accent-soft: rgba(106, 76, 245, 0.1);
   --shadow: 0 18px 40px -18px rgba(17, 17, 19, 0.35);
@@ -26,6 +27,7 @@ html[data-theme="dark"] {
   --muted: #a3a3ad;
   --faint: #74747e;
   --line: rgba(255, 255, 255, 0.12);
+  --quote-bar: #3a3a41;
   --accent: #a593ff;
   --accent-soft: rgba(165, 147, 255, 0.14);
   --shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.8);
@@ -727,8 +729,11 @@ html[data-theme="dark"] .sponsors img {
   color: var(--muted);
 }
 
+/* A quote block like Notion's: a light grey bar on the left, the words in plain text beside it. */
 .intro-quote {
   margin: 34px 0 0;
+  padding: 2px 0 2px 16px;
+  border-left: 3px solid var(--quote-bar);
 }
 
 .intro-headline p {
@@ -736,10 +741,8 @@ html[data-theme="dark"] .sponsors img {
 }
 
 .intro-quote-cite {
-  margin-top: 8px;
-  font-family: var(--mono);
-  font-size: 12.5px;
-  letter-spacing: 0.04em;
+  margin-top: 6px;
+  font-size: 13.5px;
   color: var(--muted);
 }
 
@@ -749,10 +752,10 @@ html[data-theme="dark"] .sponsors img {
 
 .intro-headline {
   margin: 0;
-  font-size: clamp(22px, 2.3vw, 30px);
-  line-height: 1.35;
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  font-size: clamp(18px, 1.6vw, 21px);
+  line-height: 1.5;
+  font-weight: 500;
+  letter-spacing: -0.01em;
 }
 
 .intro-body {
@@ -994,9 +997,6 @@ html.js .stage[data-active] [data-reveal] {
     margin-top: 18px;
   }
 
-  .intro-headline {
-    font-size: clamp(20px, 1.9vw, 24px);
-  }
 
   .intro-body {
     font-size: 15px;
