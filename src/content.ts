@@ -281,8 +281,8 @@ export const stages: Stage[] = [
         },
         {
           src: enactusPresenting,
-          alt: { ko: "서울임팩트 발표 현장", en: "Presenting at Seoul Impact" },
-          position: "50% 60%",
+          alt: { ko: "31기 신입회원 교육 현장", en: "Training session for the 31st cohort of new members" },
+          position: "50% 50%",
         },
         {
           src: enactusGallery01,
