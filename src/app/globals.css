@@ -904,53 +904,13 @@ html[data-lang="en"] .intro-body {
   font-weight: 600;
 }
 
-.contact-actions {
-  margin-top: 24px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
-/* Copy sits beside the email as a quieter outlined pill, like the stage links. */
-.contact-copy {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 11px 17px 11px 15px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: none;
-  color: inherit;
-  font: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: border-color 0.2s ease, color 0.2s ease;
-}
-
-.contact-copy svg {
-  width: 16px;
-  height: 16px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.contact-copy:hover,
-.contact-copy[data-copied] {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
 /* The one call to action: a pill in the same shape as the header controls and stage links,
    filled so it reads as the button to press. */
 .contact-email {
   display: inline-flex;
   align-items: center;
   gap: 9px;
+  margin-top: 24px;
   padding: 11px 20px 11px 17px;
   border-radius: 999px;
   background: var(--fg);

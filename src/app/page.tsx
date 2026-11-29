@@ -1,7 +1,6 @@
 import Image from "next/image";
 
 import { Controls } from "@/components/Controls";
-import { CopyEmail } from "@/components/CopyEmail";
 import { Frame, FrameCycle, FrameSlider } from "@/components/Frame";
 import { GalleryButton } from "@/components/GalleryButton";
 import { Lightbox } from "@/components/Lightbox";
@@ -195,16 +194,13 @@ export default function Home() {
                 ))}
               </ul>
             </div>
-            <div className="contact-actions" data-reveal>
-              <a className="contact-email" href={`mailto:${contact.email}`}>
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <rect x="3" y="5" width="18" height="14" rx="2.5" />
-                  <path d="M4 7l8 6 8-6" />
-                </svg>
-                {contact.email}
-              </a>
-              <CopyEmail email={contact.email} />
-            </div>
+            <a className="contact-email" href={`mailto:${contact.email}`} data-reveal>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2.5" />
+                <path d="M4 7l8 6 8-6" />
+              </svg>
+              {contact.email}
+            </a>
 
             <footer className="contact-foot" data-reveal>
               <p className="copyright">© {new Date().getFullYear()} Juyeong Kang</p>
