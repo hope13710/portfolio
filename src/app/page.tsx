@@ -42,9 +42,6 @@ export default function Home() {
               <p className="intro-alias" data-reveal>
                 <T t={profileIntro.alias} />
               </p>
-              <p className="intro-school" data-reveal>
-                <T t={profileIntro.school} />
-              </p>
               <figure className="intro-quote" data-reveal>
                 <blockquote className="intro-headline">
                   <p>{profileIntro.quote.text}</p>

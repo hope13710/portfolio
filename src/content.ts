@@ -86,7 +86,6 @@ export const profileIntro = {
   nav: "PRODUCT BUILDER",
   name: { ko: "강주영", en: "Juyeong Kang" },
   alias: { ko: "Juyeong Kang · Ethan", en: "Ethan · 강주영" },
-  school: { ko: "서울시립대학교 경영학부", en: "University of Seoul · Business Administration" },
   /** Shown as written in both languages: a quote reads best in its original words. */
   quote: { text: "Like it or not, life is a game.", author: "Phil Knight", source: "Shoe Dog" },
   /** Written in full sentences, unlike the noun-ending copy elsewhere: this is a personal greeting. */

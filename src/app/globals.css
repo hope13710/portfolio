@@ -729,14 +729,6 @@ html[data-theme="dark"] .sponsors img {
   color: var(--muted);
 }
 
-/* Education as one quiet line under the name: who the person is, not a result. */
-.intro-school {
-  margin: 4px 0 0;
-  font-size: 13.5px;
-  font-weight: 500;
-  color: var(--muted);
-}
-
 /* A quote block like Notion's: a light grey bar on the left, the words in plain text beside it. */
 .intro-quote {
   margin: 34px 0 0;
@@ -1070,15 +1062,7 @@ html.js .stage[data-active] [data-reveal] {
   }
 
   .intro-quote {
-    margin-top: 14px;
-  }
-
-  .intro-headline {
-    font-size: 18px;
-  }
-
-  html[data-lang="en"] .intro-body p + p {
-    margin-top: 0.5em;
+    margin-top: 18px;
   }
 
 
@@ -1087,7 +1071,7 @@ html.js .stage[data-active] [data-reveal] {
   }
 
   .proofs {
-    margin-top: 14px;
+    margin-top: 18px;
   }
 
   .media-intro {
