@@ -99,8 +99,8 @@ export const profileIntro = {
       en: "I started running small online businesses in middle school. In college, as president of my university’s startup society, I hosted hackathons and AI and entrepreneurship programs, and built products that won competitions, were selected for government programs and gained paying customers.",
     },
     {
-      ko: "AI가 많은 것을 대신하는 시대에도, 누군가를 좋아하고 응원하며, 공통의 문화와 즐거운 경험을 좋아하는 사람들과 함께 나누고자 하는 마음은 변하지 않는다고 믿습니다. 현재는 기술과 엔터테인먼트가 만나는 지점에서 전 세계 아티스트의 인프라를 구축하는 비전을 그려보고 있습니다.",
-      en: "Even as AI takes on more of what we do, I believe the wish to love and cheer for someone, and to share a common culture and joyful experiences with the people we like, will never change. Now I’m envisioning infrastructure for artists worldwide, where technology meets entertainment.",
+      ko: "AI가 많은 것을 대신하는 시대에도, 누군가를 좋아하고 응원하며, 공통의 문화와 즐거운 경험을 좋아하는 사람들과 함께 나누고자 하는 마음은 변하지 않는다고 믿습니다. 다음 10년을 바라보며, 기술과 엔터테인먼트가 만나는 지점에서 전 세계 아티스트의 인프라를 구축하는 비전을 그려보고 있습니다.",
+      en: "Even as AI takes on more of what we do, I believe the wish to love and cheer for someone, and to share a common culture and joyful experiences with the people we like, will never change. Over the next decade, I envision building infrastructure for artists worldwide, where tech meets entertainment.",
     },
   ],
   /** Results at a glance, under the intro. */
