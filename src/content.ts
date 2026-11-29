@@ -20,6 +20,7 @@ import enactusGroup from "@/assets/enactus-group.webp";
 import enactusPoster from "@/assets/enactus-poster.webp";
 import enactusAiSchool from "@/assets/enactus-aischool.webp";
 import enactusPresenting from "@/assets/enactus-presenting.webp";
+import sfGoldenGate from "@/assets/sf-golden-gate.webp";
 import enactusGallery01 from "@/assets/gallery/enactus-01.webp";
 import enactusGallery02 from "@/assets/gallery/enactus-02.webp";
 import enactusGallery03 from "@/assets/gallery/enactus-03.webp";
@@ -464,4 +465,11 @@ export const contact = {
     ],
   },
   email: "hope13710@gmail.com",
+  /** One picture for the next stage: a direction, not an achievement, so its caption stays plain. */
+  photo: {
+    src: sfGoldenGate,
+    alt: { ko: "샌프란시스코 금문교 앞에서", en: "At the Golden Gate Bridge, San Francisco" },
+    position: "55% 45%",
+  } satisfies Picture,
+  photoCaption: "2026.01 · San Francisco",
 };

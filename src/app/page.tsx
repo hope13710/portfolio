@@ -167,40 +167,47 @@ export default function Home() {
 
         <section id={contact.id} className="stage stage-contact">
           <div className="stage-inner contact-inner">
-            <p className="eyebrow" data-reveal>
-              <span className="eyebrow-stage">{stageNo(lastNo)}</span>
-              <span className="eyebrow-rule" aria-hidden="true" />
-              <span>{contact.nav}</span>
-            </p>
-            <h2 className="contact-headline" data-reveal>
-              <T t={contact.headline} />
-            </h2>
-            <div className="contact-body" data-reveal>
-              {contact.body.map((sentence) => (
-                <p key={sentence.en}>
-                  <T t={sentence} />
-                </p>
-              ))}
-            </div>
-            <div className="contact-audience" data-reveal>
-              <p className="contact-audience-label">
-                <T t={contact.audience.label} />
+            <div className="contact-text">
+              <p className="eyebrow" data-reveal>
+                <span className="eyebrow-stage">{stageNo(lastNo)}</span>
+                <span className="eyebrow-rule" aria-hidden="true" />
+                <span>{contact.nav}</span>
               </p>
-              <ul>
-                {contact.audience.items.map((item) => (
-                  <li key={item.en}>
-                    <T t={item} />
-                  </li>
+              <h2 className="contact-headline" data-reveal>
+                <T t={contact.headline} />
+              </h2>
+              <div className="contact-body" data-reveal>
+                {contact.body.map((sentence) => (
+                  <p key={sentence.en}>
+                    <T t={sentence} />
+                  </p>
                 ))}
-              </ul>
+              </div>
+              <div className="contact-audience" data-reveal>
+                <p className="contact-audience-label">
+                  <T t={contact.audience.label} />
+                </p>
+                <ul>
+                  {contact.audience.items.map((item) => (
+                    <li key={item.en}>
+                      <T t={item} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <a className="contact-email" href={`mailto:${contact.email}`} data-reveal>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="2.5" />
+                  <path d="M4 7l8 6 8-6" />
+                </svg>
+                {contact.email}
+              </a>
             </div>
-            <a className="contact-email" href={`mailto:${contact.email}`} data-reveal>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="3" y="5" width="18" height="14" rx="2.5" />
-                <path d="M4 7l8 6 8-6" />
-              </svg>
-              {contact.email}
-            </a>
+
+            <figure className="stage-media contact-media" data-reveal>
+              <Frame picture={contact.photo} variant="wide" sizes="(max-width: 900px) 90vw, 680px" zoomable />
+              <figcaption className="contact-media-caption">{contact.photoCaption}</figcaption>
+            </figure>
 
             <footer className="contact-foot" data-reveal>
               <p className="copyright">© {new Date().getFullYear()} Juyeong Kang</p>
