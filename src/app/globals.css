@@ -874,13 +874,43 @@ html[data-lang="en"] .intro-body {
   font-weight: 600;
 }
 
+/* Who the invitation is for: a small label and chips in the same style as the stage roles. */
+.contact-audience {
+  margin-top: 28px;
+}
+
+.contact-audience-label {
+  margin: 0 0 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.contact-audience ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.contact-audience li {
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+
 /* The one call to action: a pill in the same shape as the header controls and stage links,
    filled so it reads as the button to press. */
 .contact-email {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  margin-top: 30px;
+  margin-top: 24px;
   padding: 11px 20px 11px 17px;
   border-radius: 999px;
   background: var(--fg);

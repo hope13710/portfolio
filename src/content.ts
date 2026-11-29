@@ -455,5 +455,13 @@ export const contact = {
       en: "I’m looking for passionate people to build the next ten years with.",
     },
   ],
+  /** Who the invitation is for, shown as chips above the email button. */
+  audience: {
+    label: { ko: "이런 분과 이야기하고 싶습니다", en: "I’d love to hear from" },
+    items: [
+      { ko: "엔터테인먼트 업계 실무자 · 아티스트", en: "People in entertainment · Artists" },
+      { ko: "창업 · 투자 · 협업을 함께 고민할 분", en: "Anyone thinking about startups, investment or collaboration" },
+    ],
+  },
   email: "hope13710@gmail.com",
 };

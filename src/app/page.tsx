@@ -182,6 +182,18 @@ export default function Home() {
                 </p>
               ))}
             </div>
+            <div className="contact-audience" data-reveal>
+              <p className="contact-audience-label">
+                <T t={contact.audience.label} />
+              </p>
+              <ul>
+                {contact.audience.items.map((item) => (
+                  <li key={item.en}>
+                    <T t={item} />
+                  </li>
+                ))}
+              </ul>
+            </div>
             <a className="contact-email" href={`mailto:${contact.email}`} data-reveal>
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <rect x="3" y="5" width="18" height="14" rx="2.5" />
