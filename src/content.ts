@@ -469,7 +469,7 @@ export const contact = {
   photo: {
     src: sfGoldenGate,
     alt: { ko: "샌프란시스코 금문교 앞에서", en: "At the Golden Gate Bridge, San Francisco" },
-    position: "55% 45%",
+    position: "52% 45%",
   } satisfies Picture,
-  photoCaption: "2026.01 · San Francisco",
+  photoCaption: "2025.12 · San Francisco",
 };
