@@ -1,13 +1,14 @@
 import Image from "next/image";
 
-import { Controls } from "@/components/Controls";
 import { Frame, FrameCycle, FrameSlider } from "@/components/Frame";
 import { GalleryButton } from "@/components/GalleryButton";
 import { Lightbox } from "@/components/Lightbox";
 import { Sponsors } from "@/components/Sponsors";
 import { StageNav } from "@/components/StageNav";
+import { SiteHeader } from "@/components/SiteHeader";
 import { T } from "@/components/T";
 import { contact, profileIntro, stages } from "@/content";
+import { getPosts } from "@/lib/writings";
 
 const stageNo = (i: number) => `STAGE ${String(i).padStart(2, "0")}`;
 
@@ -22,12 +23,7 @@ export default function Home() {
 
   return (
     <>
-      <header className="site-header">
-        <a className="brand" href={`#${profileIntro.id}`}>
-          JUYEONG KANG
-        </a>
-        <Controls />
-      </header>
+      <SiteHeader brandHref={`#${profileIntro.id}`} writings={getPosts().length > 0} />
 
       <StageNav items={navItems} />
 
