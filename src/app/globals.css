@@ -2520,3 +2520,21 @@ html:has(.admin-page) {
   border-color: var(--accent);
   color: var(--accent);
 }
+
+/* Location: a drawn pin, sized and coloured with the text it sits beside. */
+.with-pin {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.pin-icon {
+  width: 1.1em;
+  height: 1.1em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

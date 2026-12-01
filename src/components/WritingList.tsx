@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
+import { PinIcon } from "@/components/PinIcon";
 import { T } from "@/components/T";
 
 export type ListItem = {
@@ -66,7 +67,12 @@ export function WritingList({ posts }: { posts: ListItem[] }) {
               )}
               {(post.location || post.tags.length > 0) && (
                 <span className="writing-list-meta">
-                  {post.location && <span>📍 {post.location}</span>}
+                  {post.location && (
+                    <span className="with-pin">
+                      <PinIcon />
+                      {post.location}
+                    </span>
+                  )}
                   {post.tags.map((t) => (
                     <span key={t}>#{t}</span>
                   ))}

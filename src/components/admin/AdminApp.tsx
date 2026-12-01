@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
+import { PinIcon } from "@/components/PinIcon";
 import {
   GitHubError,
   IMAGES_DIR,
@@ -681,7 +682,15 @@ function Editor({
           <h1 className="writing-title">{post.meta.title || "제목 없음"}</h1>
           <p className="writing-date">
             {post.meta.date.replaceAll("-", ".")}
-            {post.meta.location && ` · 📍 ${post.meta.location}`}
+            {post.meta.location && (
+              <>
+                <span aria-hidden="true"> · </span>
+                <span className="with-pin">
+                  <PinIcon />
+                  {post.meta.location}
+                </span>
+              </>
+            )}
           </p>
           <div className="writing-body" dangerouslySetInnerHTML={{ __html: preview }} />
           {parseTags(tagText).length > 0 && (

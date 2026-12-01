@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { PinIcon } from "@/components/PinIcon";
 import { PostEnhancer } from "@/components/PostEnhancer";
 import { SiteHeader } from "@/components/SiteHeader";
 import { T } from "@/components/T";
@@ -45,7 +46,15 @@ export default async function PostPage({ params }: Props) {
           <h1 className="writing-title">{post.title}</h1>
           <p className="writing-date">
             <time dateTime={post.date}>{formatDate(post.date)}</time>
-            {post.location && <span> · 📍 {post.location}</span>}
+            {post.location && (
+              <>
+                <span aria-hidden="true"> · </span>
+                <span className="with-pin">
+                  <PinIcon />
+                  {post.location}
+                </span>
+              </>
+            )}
           </p>
           <div id="post-body" className="writing-body" dangerouslySetInnerHTML={{ __html: post.html }} />
           <PostEnhancer rootId="post-body" />
