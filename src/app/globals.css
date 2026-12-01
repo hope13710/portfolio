@@ -194,7 +194,7 @@ a {
   z-index: 15;
 }
 
-.stage-nav ol {
+.stage-nav > ol {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -202,7 +202,7 @@ a {
   gap: 14px;
 }
 
-.stage-nav a {
+.stage-nav > ol a {
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -229,23 +229,28 @@ a {
   transition: all 0.25s ease;
 }
 
-.stage-nav a:hover .stage-nav-label,
-.stage-nav a[aria-current] .stage-nav-label {
+.stage-nav > ol a:hover .stage-nav-label,
+.stage-nav > ol a[aria-current] .stage-nav-label {
   opacity: 1;
   transform: none;
 }
 
-.stage-nav a[aria-current] {
+.stage-nav > ol a[aria-current] {
   color: var(--accent);
 }
 
-.stage-nav a[aria-current] .stage-nav-dot {
+.stage-nav > ol a[aria-current] .stage-nav-dot {
   height: 22px;
   opacity: 1;
 }
 
 .stage-nav-count {
-  margin: 14px 0 0;
+  display: block;
+  margin: 14px 0 0 auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
   font-family: var(--mono);
   font-size: 11px;
   letter-spacing: 0.04em;
@@ -258,6 +263,127 @@ a {
 .stage-nav-count span {
   color: var(--accent);
   font-weight: 700;
+}
+
+.stage-nav-count:hover {
+  color: var(--fg);
+}
+
+/* Stage list: a sheet that rises from the bottom on phones and sits by the indicator on larger screens. */
+.stage-sheet {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--fg);
+}
+
+.stage-sheet::backdrop {
+  background: rgba(8, 8, 10, 0.4);
+  backdrop-filter: blur(3px);
+}
+
+.stage-sheet-panel {
+  position: fixed;
+  right: clamp(12px, 2.2vw, 32px);
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(340px, calc(100vw - 24px));
+  padding: 14px 10px 10px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.stage-sheet[open] .stage-sheet-panel {
+  animation: stage-sheet-in 0.22s ease-out;
+}
+
+@keyframes stage-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-50% + 8px));
+  }
+}
+
+.stage-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px 8px 10px;
+}
+
+.stage-sheet-head p {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  color: var(--faint);
+}
+
+.stage-sheet-close {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.stage-sheet-close svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.stage-sheet ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.stage-sheet a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  padding: 0 12px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--fg);
+  font-size: 15.5px;
+  font-weight: 600;
+}
+
+.stage-sheet a:hover {
+  background: var(--accent-soft);
+}
+
+.stage-sheet a[aria-current] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.stage-sheet-no {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--faint);
+}
+
+.stage-sheet a[aria-current] .stage-sheet-no {
+  color: var(--accent);
 }
 
 /* ───────── Shared stage typography ───────── */
@@ -1161,20 +1287,44 @@ html.js .stage[data-active] [data-reveal] {
   }
 
   /* Each dot sits in a 30×34px tap area (the dot itself stays small), so a thumb can hit it. */
-  .stage-nav ol {
+  .stage-nav > ol {
     gap: 0;
   }
 
-  .stage-nav a {
+  .stage-nav > ol a {
     width: 30px;
     height: 34px;
     padding-right: 8px;
   }
 
+  /* On phones the counter is the way into the list: a larger target with a hint of a frame. */
   .stage-nav-count {
     margin-top: 6px;
-    padding-right: 6px;
+    margin-right: 4px;
+    padding: 6px 7px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--bg);
     font-size: 10px;
+  }
+
+  .stage-sheet-panel {
+    left: 0;
+    right: 0;
+    top: auto;
+    bottom: 0;
+    transform: none;
+    width: 100%;
+    padding: 16px 12px calc(14px + env(safe-area-inset-bottom));
+    border-radius: 22px 22px 0 0;
+    border-bottom: 0;
+  }
+
+  @keyframes stage-sheet-in {
+    from {
+      transform: translateY(24px);
+      opacity: 0;
+    }
   }
 
   .stage-nav-dot {
@@ -1182,7 +1332,7 @@ html.js .stage[data-active] [data-reveal] {
     height: 5px;
   }
 
-  .stage-nav a[aria-current] .stage-nav-dot {
+  .stage-nav > ol a[aria-current] .stage-nav-dot {
     height: 16px;
   }
 

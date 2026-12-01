@@ -11,7 +11,11 @@ import { contact, profileIntro, stages } from "@/content";
 
 const stageNo = (i: number) => `STAGE ${String(i).padStart(2, "0")}`;
 
-const navItems = [profileIntro, ...stages, contact].map(({ id, nav }) => ({ id, label: nav }));
+const navItems = [
+  { id: profileIntro.id, label: profileIntro.nav, title: { ko: "소개", en: "About" } },
+  ...stages.map(({ id, nav, title }) => ({ id, label: nav, title })),
+  { id: contact.id, label: contact.nav, title: { ko: "다음 스테이지 · 연락하기", en: "Next stage · Contact" } },
+];
 
 export default function Home() {
   const lastNo = stages.length + 1;

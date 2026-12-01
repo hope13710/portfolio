@@ -1,12 +1,23 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
-type Item = { id: string; label: string };
+import { T } from "@/components/T";
+import type { L } from "@/content";
+
+type Item = { id: string; label: string; title: L };
 
 /** Right-edge stage indicator. Also marks each section `data-active` once it is reached, which triggers its reveal. */
 export function StageNav({ items }: { items: Item[] }) {
   const [active, setActive] = useState(0);
+  const sheet = useRef<HTMLDialogElement>(null);
+
+  // Jump from the list: close it first, then move, so the scroll isn't blocked by the open dialog.
+  const goTo = (id: string) => {
+    sheet.current?.close();
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.getElementById(id)?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+  };
 
   useEffect(() => {
     const sections = items
@@ -45,10 +56,55 @@ export function StageNav({ items }: { items: Item[] }) {
           </li>
         ))}
       </ol>
-      {/* Where you are out of how many, e.g. "2 / 6". */}
-      <p className="stage-nav-count" aria-hidden="true">
+      {/* Where you are out of how many, e.g. "2 / 6"; tapping it opens the list of stages by name. */}
+      <button
+        type="button"
+        className="stage-nav-count"
+        aria-haspopup="dialog"
+        aria-label={`${active + 1} / ${items.length}`}
+        onClick={() => sheet.current?.showModal()}
+      >
         <span>{active + 1}</span> / {items.length}
-      </p>
+      </button>
+
+      <dialog
+        ref={sheet}
+        className="stage-sheet"
+        aria-label="Stages"
+        onClick={(event) => {
+          if (event.target === event.currentTarget) sheet.current?.close();
+        }}
+      >
+        <div className="stage-sheet-panel">
+          <div className="stage-sheet-head">
+            <p>STAGES</p>
+            <button type="button" className="stage-sheet-close" aria-label="Close" onClick={() => sheet.current?.close()}>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
+          </div>
+          <ol>
+            {items.map((item, i) => (
+              <li key={item.id}>
+                <a
+                  href={`#${item.id}`}
+                  aria-current={i === active ? "step" : undefined}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    goTo(item.id);
+                  }}
+                >
+                  <span className="stage-sheet-no">{String(i).padStart(2, "0")}</span>
+                  <span className="stage-sheet-title">
+                    <T t={item.title} />
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </dialog>
     </nav>
   );
 }
