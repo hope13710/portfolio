@@ -1,11 +1,11 @@
 "use client";
 
-import { marked } from "marked";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 import {
   GitHubError,
   IMAGES_DIR,
+  MEDIA_DIR,
   POSTS_DIR,
   REPO,
   deleteFile,
@@ -17,12 +17,15 @@ import {
   verify,
   writeFile,
 } from "@/lib/github";
-import { type PostMeta, SLUG_PATTERN, parsePost, serializePost, withBasePath } from "@/lib/post-format";
+import { type PostMeta, SLUG_PATTERN, parsePost, parseTags, renderBody, serializePost } from "@/lib/post-format";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const TEMPLATE = "_template.md";
 
-type Row = { file: string; slug: string; draft: boolean; title: string; date: string };
+type Row = { file: string; slug: string; draft: boolean; title: string; date: string; tags: string[] };
+
+/** Videos go into the repository as they are, so keep them small; longer ones belong on YouTube. */
+const MAX_VIDEO_MB = 25;
 
 /** What the editor holds. `file` is the file as it is in the repository (null for a new post). */
 type Draft = {
@@ -78,7 +81,7 @@ export function AdminApp() {
           const { meta } = parsePost((await readFile(t, e.path)).text);
           const draft = e.name.startsWith("_");
           const slug = e.name.replace(/^_/, "").replace(/\.md$/, "");
-          return { file: e.name, slug, draft, title: meta.title || slug, date: meta.date };
+          return { file: e.name, slug, draft, title: meta.title || slug, date: meta.date, tags: meta.tags };
         }),
       );
       setRows(loaded.sort((a, b) => b.date.localeCompare(a.date)));
@@ -130,7 +133,7 @@ export function AdminApp() {
       file: null,
       slug: "",
       draft: true,
-      meta: { title: "", date: today(), summary: "", lang: "ko" },
+      meta: { title: "", date: today(), summary: "", location: "", tags: [], lang: "ko" },
       body: "",
     });
 
@@ -157,6 +160,7 @@ export function AdminApp() {
           token={token}
           initial={editing}
           takenSlugs={(rows ?? []).filter((r) => r.file !== editing.file).map((r) => r.slug)}
+          knownTags={[...new Set((rows ?? []).flatMap((r) => r.tags))]}
           onStatus={setStatus}
           onDone={(message) => {
             setEditing(null);
@@ -271,12 +275,14 @@ function Editor({
   token,
   initial,
   takenSlugs,
+  knownTags,
   onStatus,
   onDone,
 }: {
   token: string;
   initial: Draft;
   takenSlugs: string[];
+  knownTags: string[];
   onStatus: (s: { kind: "info" | "error" | "ok"; text: string } | null) => void;
   onDone: (message?: string) => void;
 }) {
@@ -285,7 +291,13 @@ function Editor({
   const [busy, setBusy] = useState(false);
   const [dirty, setDirty] = useState(false);
   const body = useRef<HTMLTextAreaElement>(null);
+  // Where the cursor goes once the new text is on screen (set before the update, applied right after it).
+  const pendingCaret = useRef<[number, number] | null>(null);
   const picker = useRef<HTMLInputElement>(null);
+  const carouselPicker = useRef<HTMLInputElement>(null);
+  const videoPicker = useRef<HTMLInputElement>(null);
+  // Tags are typed as one comma-separated line and parsed on the way out.
+  const [tagText, setTagText] = useState(initial.meta.tags.join(", "));
   // Pictures uploaded in this session aren't on the site yet; preview them from memory.
   const [localImages, setLocalImages] = useState<Record<string, string>>({});
 
@@ -294,6 +306,15 @@ function Editor({
     setDirty(true);
   };
   const updateMeta = (patch: Partial<PostMeta>) => update({ meta: { ...post.meta, ...patch } });
+
+  useLayoutEffect(() => {
+    const el = body.current;
+    const caret = pendingCaret.current;
+    if (!el || !caret) return;
+    pendingCaret.current = null;
+    el.focus();
+    el.setSelectionRange(caret[0], caret[1]);
+  }, [post.body]);
 
   useEffect(() => {
     if (!dirty) return;
@@ -304,7 +325,7 @@ function Editor({
 
   const preview = useMemo(() => {
     if (tab !== "preview") return "";
-    let html = withBasePath(marked.parse(post.body, { async: false }), BASE);
+    let html = renderBody(post.body, BASE);
     for (const [path, url] of Object.entries(localImages)) html = html.replaceAll(`${BASE}${path}`, url);
     return html;
   }, [tab, post.body, localImages]);
@@ -318,18 +339,20 @@ function Editor({
         : "";
   const canSave = !busy && !slugError && post.meta.title.trim() !== "" && /^\d{4}-\d{2}-\d{2}$/.test(post.meta.date);
 
-  /** Wraps the selection (or inserts at the cursor) in the body text. */
-  const insert = (before: string, after = "", placeholder = "") => {
+  /**
+   * Wraps the selection (or inserts at the cursor) in the body text.
+   * Text formatting leaves the wrapped words selected; a block (`block`) puts the cursor after itself,
+   * so the next picture or video lands after it rather than inside it.
+   */
+  const insert = (before: string, after = "", placeholder = "", block = false) => {
     const el = body.current;
     if (!el) return;
     const { selectionStart: s, selectionEnd: e, value } = el;
     const picked = value.slice(s, e) || placeholder;
     const next = value.slice(0, s) + before + picked + after + value.slice(e);
+    const end = s + before.length + picked.length + after.length;
+    pendingCaret.current = block ? [end, end] : [s + before.length, s + before.length + picked.length];
     update({ body: next });
-    requestAnimationFrame(() => {
-      el.focus();
-      el.setSelectionRange(s + before.length, s + before.length + picked.length);
-    });
   };
 
   /** Starts each selected line with a prefix (lists, headings, quotes). */
@@ -339,24 +362,33 @@ function Editor({
     const { selectionStart: s, selectionEnd: e, value } = el;
     const lineStart = value.lastIndexOf("\n", s - 1) + 1;
     const block = value.slice(lineStart, e).split("\n").map((l) => prefix + l).join("\n");
+    pendingCaret.current = [lineStart + block.length, lineStart + block.length];
     update({ body: value.slice(0, lineStart) + block + value.slice(e) });
-    requestAnimationFrame(() => el.focus());
   };
 
-  const uploadImage = async (file: File) => {
+  /** Puts the cursor after the selection so an inserted block never replaces selected text. */
+  const collapse = () => {
+    const el = body.current;
+    if (el) el.setSelectionRange(el.selectionEnd, el.selectionEnd);
+  };
+
+  const stamp = () => `${post.slug || "post"}-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`;
+
+  /** Uploads a picture (scaled down) and returns its address on the site. */
+  const putImage = async (file: File) => {
+    const { base64, blob } = await shrink(file);
+    const name = `${stamp()}.jpg`;
+    await writeFile(token, `${IMAGES_DIR}/${name}`, base64, `Writings: add picture ${name}`);
+    const sitePath = `/writings/images/${name}`;
+    setLocalImages((m) => ({ ...m, [sitePath]: URL.createObjectURL(blob) }));
+    return sitePath;
+  };
+
+  const run = async (working: string, task: () => Promise<string>) => {
     setBusy(true);
-    onStatus({ kind: "info", text: "사진을 올리는 중…" });
+    onStatus({ kind: "info", text: working });
     try {
-      const { base64, blob } = await shrink(file);
-      const name = `${post.slug || "post"}-${Date.now().toString(36)}.jpg`;
-      await writeFile(token, `${IMAGES_DIR}/${name}`, base64, `Writings: add picture ${name}`);
-      const sitePath = `/writings/images/${name}`;
-      setLocalImages((m) => ({ ...m, [sitePath]: URL.createObjectURL(blob) }));
-      // Insert after the selection rather than replacing it.
-      const el = body.current;
-      if (el) el.setSelectionRange(el.selectionEnd, el.selectionEnd);
-      insert(`\n![`, `](${sitePath})\n`, "사진 설명");
-      onStatus({ kind: "ok", text: "사진을 올렸습니다. 글을 저장하면 함께 반영됩니다." });
+      onStatus({ kind: "ok", text: await task() });
     } catch (error) {
       onStatus({ kind: "error", text: describe(error) });
     } finally {
@@ -364,12 +396,70 @@ function Editor({
     }
   };
 
+  const uploadImage = (file: File) =>
+    run("사진을 올리는 중…", async () => {
+      const path = await putImage(file);
+      collapse();
+      insert(`\n![`, `](${path})\n`, "사진 설명", true);
+      return "사진을 올렸습니다. 글을 저장하면 함께 반영됩니다.";
+    });
+
+  const uploadCarousel = (files: File[]) =>
+    run(`사진 ${files.length}장을 올리는 중…`, async () => {
+      const paths: string[] = [];
+      for (const [i, file] of files.entries()) {
+        onStatus({ kind: "info", text: `사진을 올리는 중… (${i + 1}/${files.length})` });
+        paths.push(await putImage(file));
+      }
+      collapse();
+      insert(`\n:::carousel\n${paths.map((p) => `![](${p})`).join("\n")}\n:::\n`, "", "", true);
+      return `사진 ${files.length}장을 넘겨보기(캐러셀)로 넣었습니다.`;
+    });
+
+  const uploadVideo = (file: File) =>
+    run("영상을 올리는 중…", async () => {
+      if (file.size > MAX_VIDEO_MB * 1024 * 1024) {
+        throw new Error(`영상이 ${MAX_VIDEO_MB}MB보다 큽니다. 긴 영상은 YouTube에 올리고 '영상 링크'로 넣어 주세요.`);
+      }
+      const ext = (file.name.split(".").pop() || "mp4").toLowerCase();
+      const name = `${stamp()}.${ext}`;
+      await writeFile(token, `${MEDIA_DIR}/${name}`, await toBase64(file), `Writings: add video ${name}`);
+      const sitePath = `/writings/media/${name}`;
+      setLocalImages((m) => ({ ...m, [sitePath]: URL.createObjectURL(file) }));
+      collapse();
+      insert(`\n![`, `](${sitePath})\n`, "영상", true);
+      return "영상을 올렸습니다. 글을 저장하면 함께 반영됩니다.";
+    });
+
+  const addVideoLink = () => {
+    const url = window.prompt("YouTube 또는 Vimeo 주소를 붙여 넣으세요.");
+    if (!url) return;
+    if (!/^https?:\/\/(www\.|m\.)?(youtube\.com|youtu\.be|vimeo\.com)\//.test(url.trim())) {
+      onStatus({ kind: "error", text: "YouTube 또는 Vimeo 주소만 영상으로 넣을 수 있습니다. 다른 주소는 '링크'를 써 주세요." });
+      return;
+    }
+    collapse();
+    insert(`\n${url.trim()}\n`, "", "", true);
+  };
+
+  /** Notion-style shortcut: typing " and a space at the start of a line turns it into a quote. */
+  const onBodyChange = (value: string, el: HTMLTextAreaElement) => {
+    const caret = el.selectionStart;
+    const lineStart = value.lastIndexOf("\n", caret - 1) + 1;
+    if (/^["“”] $/.test(value.slice(lineStart, caret))) {
+      pendingCaret.current = [lineStart + 2, lineStart + 2];
+      update({ body: value.slice(0, lineStart) + "> " + value.slice(caret) });
+      return;
+    }
+    update({ body: value });
+  };
+
   const save = async (draft: boolean) => {
     setBusy(true);
     onStatus({ kind: "info", text: "저장하는 중…" });
     try {
       const target = fileName(post.slug, draft);
-      const content = encodeText(serializePost(post.meta, post.body));
+      const content = encodeText(serializePost({ ...post.meta, tags: parseTags(tagText) }, post.body));
       const verb = draft ? "save draft" : "publish";
       if (post.file && post.file !== target) {
         // Renamed or published/unpublished: write the new file, then remove the old one.
@@ -460,6 +550,45 @@ function Editor({
           <span>요약 (목록에 보이는 한 줄, 선택)</span>
           <input className="admin-input" value={post.meta.summary} onChange={(e) => updateMeta({ summary: e.target.value })} />
         </label>
+        <label>
+          <span>장소 (선택)</span>
+          <input
+            className="admin-input"
+            placeholder="San Francisco"
+            value={post.meta.location}
+            onChange={(e) => updateMeta({ location: e.target.value })}
+          />
+        </label>
+        <label>
+          <span>태그 (쉼표로 구분)</span>
+          <input
+            className="admin-input"
+            placeholder="창업, 글로벌"
+            value={tagText}
+            onChange={(e) => {
+              setTagText(e.target.value);
+              setDirty(true);
+            }}
+          />
+        </label>
+        {knownTags.filter((t) => !parseTags(tagText).includes(t)).length > 0 && (
+          <div className="admin-field-wide admin-tag-suggest">
+            {knownTags
+              .filter((t) => !parseTags(tagText).includes(t))
+              .map((t) => (
+                <button
+                  key={t}
+                  type="button"
+                  onClick={() => {
+                    setTagText([...parseTags(tagText), t].join(", "));
+                    setDirty(true);
+                  }}
+                >
+                  + #{t}
+                </button>
+              ))}
+          </div>
+        )}
       </div>
 
       <div className="admin-tabs" role="tablist">
@@ -495,6 +624,15 @@ function Editor({
             <button type="button" onClick={() => picker.current?.click()} disabled={busy} title="사진">
               사진
             </button>
+            <button type="button" onClick={() => carouselPicker.current?.click()} disabled={busy} title="사진 여러 장을 넘겨보기로">
+              캐러셀
+            </button>
+            <button type="button" onClick={() => videoPicker.current?.click()} disabled={busy} title={`영상 파일 (${MAX_VIDEO_MB}MB까지)`}>
+              영상 파일
+            </button>
+            <button type="button" onClick={addVideoLink} title="YouTube·Vimeo 링크">
+              영상 링크
+            </button>
             <input
               ref={picker}
               type="file"
@@ -506,20 +644,53 @@ function Editor({
                 if (file) void uploadImage(file);
               }}
             />
+            <input
+              ref={carouselPicker}
+              type="file"
+              accept="image/*"
+              multiple
+              hidden
+              onChange={(e) => {
+                const files = [...(e.target.files ?? [])];
+                e.target.value = "";
+                if (files.length) void uploadCarousel(files);
+              }}
+            />
+            <input
+              ref={videoPicker}
+              type="file"
+              accept="video/mp4,video/webm,video/quicktime"
+              hidden
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                e.target.value = "";
+                if (file) void uploadVideo(file);
+              }}
+            />
           </div>
           <textarea
             ref={body}
             className="admin-body"
-            placeholder="본문을 쓰세요. 빈 줄로 문단을 나눕니다."
+            placeholder={'본문을 쓰세요. 빈 줄로 문단을 나눕니다.\n" 다음에 스페이스를 치면 인용문이 됩니다.'}
             value={post.body}
-            onChange={(e) => update({ body: e.target.value })}
+            onChange={(e) => onBodyChange(e.target.value, e.target)}
           />
         </>
       ) : (
         <article className="admin-preview" lang={post.meta.lang}>
           <h1 className="writing-title">{post.meta.title || "제목 없음"}</h1>
-          <time className="writing-date">{post.meta.date.replaceAll("-", ".")}</time>
+          <p className="writing-date">
+            {post.meta.date.replaceAll("-", ".")}
+            {post.meta.location && ` · 📍 ${post.meta.location}`}
+          </p>
           <div className="writing-body" dangerouslySetInnerHTML={{ __html: preview }} />
+          {parseTags(tagText).length > 0 && (
+            <p className="writing-tags">
+              {parseTags(tagText).map((t) => (
+                <span key={t}>#{t}</span>
+              ))}
+            </p>
+          )}
         </article>
       )}
 
@@ -558,8 +729,12 @@ async function shrink(file: File): Promise<{ base64: string; blob: Blob }> {
   const blob = await new Promise<Blob>((resolve, reject) =>
     canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("사진을 변환하지 못했습니다."))), "image/jpeg", 0.85),
   );
-  const bytes = new Uint8Array(await blob.arrayBuffer());
+  return { base64: await toBase64(blob), blob };
+}
+
+async function toBase64(file: Blob) {
+  const bytes = new Uint8Array(await file.arrayBuffer());
   let binary = "";
   for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-  return { base64: btoa(binary), blob };
+  return btoa(binary);
 }

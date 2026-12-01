@@ -1,15 +1,35 @@
+import { marked } from "marked";
+
 /**
  * The post file format, shared by the site build and the admin page:
  *
  *   ---
  *   title: …
  *   date: 2026-01-10
- *   summary: …        (optional)
+ *   summary: …              (optional)
+ *   location: San Francisco (optional)
+ *   tags: 창업, 글로벌       (optional, comma-separated)
  *   lang: ko | en
  *   ---
- *   Markdown body
+ *   Markdown body, plus three additions:
+ *
+ *   :::carousel             several pictures the reader swipes through
+ *   ![](/writings/images/a.jpg)
+ *   ![](/writings/images/b.jpg)
+ *   :::
+ *
+ *   https://youtu.be/…      a YouTube or Vimeo link on its own line becomes an embedded player
+ *
+ *   ![](/writings/media/clip.mp4)   a picture link to a video file becomes a video player
  */
-export type PostMeta = { title: string; date: string; summary: string; lang: "ko" | "en" };
+export type PostMeta = {
+  title: string;
+  date: string;
+  summary: string;
+  location: string;
+  tags: string[];
+  lang: "ko" | "en";
+};
 
 export function parsePost(raw: string): { meta: PostMeta; body: string } {
   const text = raw.replace(/\r\n/g, "\n");
@@ -26,23 +46,78 @@ export function parsePost(raw: string): { meta: PostMeta; body: string } {
       title: fields.title ?? "",
       date: fields.date ?? "",
       summary: fields.summary ?? "",
+      location: fields.location ?? "",
+      tags: parseTags(fields.tags ?? ""),
       lang: fields.lang === "en" ? "en" : "ko",
     },
     body: (match ? match[2] : text).replace(/^\n+/, ""),
   };
 }
 
+export function parseTags(value: string) {
+  const seen = new Set<string>();
+  return value
+    .split(",")
+    .map((t) => t.trim().replace(/^#/, ""))
+    .filter((t) => t && !seen.has(t) && seen.add(t));
+}
+
 export function serializePost(meta: PostMeta, body: string) {
   const line = (value: string) => value.replace(/\s*\n\s*/g, " ").trim();
   const head = [`title: ${line(meta.title)}`, `date: ${line(meta.date)}`];
   if (line(meta.summary)) head.push(`summary: ${line(meta.summary)}`);
+  if (line(meta.location)) head.push(`location: ${line(meta.location)}`);
+  if (meta.tags.length) head.push(`tags: ${meta.tags.map((t) => line(t).replace(/,/g, " ")).join(", ")}`);
   head.push(`lang: ${meta.lang}`);
   return `---\n${head.join("\n")}\n---\n\n${body.trim()}\n`;
 }
 
-/** Pictures are written as /writings/images/…; on the site they need the base path in front. */
+/** Uploaded files are written as /writings/images/… or /writings/media/…; on the site they need the base path. */
 export function withBasePath(html: string, basePath: string) {
-  return html.replace(/(src|href)="\/writings\/images\//g, `$1="${basePath}/writings/images/`);
+  return html.replace(/(src|href)="\/writings\/(images|media)\//g, `$1="${basePath}/writings/$2/`);
+}
+
+const escapeAttr = (value: string) =>
+  value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+const VIDEO_FILE = /\.(mp4|webm|mov|m4v)(\?|$)/i;
+
+function embedUrl(url: string) {
+  const yt = url.match(/^https?:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/);
+  if (yt) return `https://www.youtube-nocookie.com/embed/${yt[1]}`;
+  const vimeo = url.match(/^https?:\/\/(?:www\.)?vimeo\.com\/(\d+)/);
+  if (vimeo) return `https://player.vimeo.com/video/${vimeo[1]}`;
+  return null;
+}
+
+/** Markdown (with the additions above) to HTML for the site and the admin preview. */
+export function renderBody(body: string, basePath: string) {
+  const text = body
+    .replace(/\r\n/g, "\n")
+    // Carousel blocks become raw HTML, which Markdown passes through untouched.
+    .replace(/^:::carousel[ \t]*\n([\s\S]*?)\n:::[ \t]*$/gm, (_, inner: string) => {
+      const slides = [...inner.matchAll(/!\[([^\]]*)\]\(([^)\s]+)\)/g)]
+        .map(([, alt, src]) => `<figure><img src="${escapeAttr(src)}" alt="${escapeAttr(alt)}" loading="lazy"></figure>`)
+        .join("");
+      return slides ? `\n<div class="post-carousel">${slides}</div>\n` : "";
+    })
+    // A YouTube or Vimeo link alone on a line becomes an embedded player.
+    .replace(/^(https?:\/\/\S+)[ \t]*$/gm, (line, url: string) => {
+      const src = embedUrl(url);
+      return src
+        ? `\n<div class="post-embed"><iframe src="${escapeAttr(src)}" title="Video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>\n`
+        : line;
+    });
+
+  const html = marked
+    .parse(text, { async: false })
+    // A "picture" that points at a video file becomes a video player.
+    .replace(/<img src="([^"]+)" alt="([^"]*)"[^>]*>/g, (tag, src: string, alt: string) =>
+      VIDEO_FILE.test(src)
+        ? `<video src="${src}" controls playsinline preload="metadata" aria-label="${alt}"></video>`
+        : tag,
+    );
+  return withBasePath(html, basePath);
 }
 
 /** A file name that is safe as a web address: lowercase letters, digits and single hyphens. */

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { PostEnhancer } from "@/components/PostEnhancer";
 import { SiteHeader } from "@/components/SiteHeader";
 import { T } from "@/components/T";
 import { formatDate, getPost, getPosts } from "@/lib/writings";
@@ -42,10 +43,21 @@ export default async function PostPage({ params }: Props) {
             </Link>
           </p>
           <h1 className="writing-title">{post.title}</h1>
-          <time className="writing-date" dateTime={post.date}>
-            {formatDate(post.date)}
-          </time>
-          <div className="writing-body" dangerouslySetInnerHTML={{ __html: post.html }} />
+          <p className="writing-date">
+            <time dateTime={post.date}>{formatDate(post.date)}</time>
+            {post.location && <span> · 📍 {post.location}</span>}
+          </p>
+          <div id="post-body" className="writing-body" dangerouslySetInnerHTML={{ __html: post.html }} />
+          <PostEnhancer rootId="post-body" />
+          {post.tags.length > 0 && (
+            <p className="writing-tags">
+              {post.tags.map((t) => (
+                <Link key={t} href={`/writings/#tag=${encodeURIComponent(t)}`}>
+                  #{t}
+                </Link>
+              ))}
+            </p>
+          )}
           <p className="writing-back">
             <Link href="/writings/">
               ← <T t={{ ko: "글 목록", en: "All writings" }} />

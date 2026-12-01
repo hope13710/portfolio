@@ -3,7 +3,8 @@ import Link from "next/link";
 
 import { SiteHeader } from "@/components/SiteHeader";
 import { T } from "@/components/T";
-import { formatDate, getPosts } from "@/lib/writings";
+import { WritingList } from "@/components/WritingList";
+import { getPosts } from "@/lib/writings";
 
 export const metadata: Metadata = {
   title: "Writings — 강주영",
@@ -27,23 +28,17 @@ export default function WritingsPage() {
           </h1>
 
           {posts.length > 0 ? (
-            <ol className="writing-list">
-              {posts.map((post) => (
-                <li key={post.slug}>
-                  <Link href={`/writings/${post.slug}/`}>
-                    <time dateTime={post.date}>{formatDate(post.date)}</time>
-                    <span className="writing-list-title" lang={post.lang}>
-                      {post.title}
-                    </span>
-                    {post.summary && (
-                      <span className="writing-list-summary" lang={post.lang}>
-                        {post.summary}
-                      </span>
-                    )}
-                  </Link>
-                </li>
-              ))}
-            </ol>
+            <WritingList
+              posts={posts.map(({ slug, title, date, summary, location, tags, lang }) => ({
+                slug,
+                title,
+                date,
+                summary,
+                location,
+                tags,
+                lang,
+              }))}
+            />
           ) : (
             <p className="writing-empty">
               <T t={{ ko: "첫 글을 준비하고 있습니다.", en: "The first post is on its way." }} />

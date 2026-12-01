@@ -7,6 +7,8 @@ export const REPO = { owner: "hope13710", name: "portfolio", branch: "main" };
 export const POSTS_DIR = "writings";
 /** Uploaded pictures are served from /writings/images/ on the site. */
 export const IMAGES_DIR = "public/writings/images";
+/** Uploaded video files are served from /writings/media/. */
+export const MEDIA_DIR = "public/writings/media";
 
 const API = `https://api.github.com/repos/${REPO.owner}/${REPO.name}`;
 const TOKEN_KEY = "admin-github-token";

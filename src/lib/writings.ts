@@ -1,9 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-import { marked } from "marked";
-
-import { parsePost, withBasePath } from "@/lib/post-format";
+import { parsePost, renderBody } from "@/lib/post-format";
 
 /**
  * Posts live as Markdown files in /writings at the repository root, one file per post:
@@ -12,9 +10,11 @@ import { parsePost, withBasePath } from "@/lib/post-format";
  *   title: Go Global
  *   date: 2026-01-10
  *   summary: One line shown under the title in the list (optional)
+ *   location: San Francisco (optional)
+ *   tags: 창업, 글로벌 (optional)
  *   lang: ko
  *   ---
- *   The post, in Markdown.
+ *   The post, in Markdown (see post-format.ts for carousels, videos and embeds).
  *
  * The file name (without .md) becomes the address: writings/go-global.md → /writings/go-global/.
  * A file whose name starts with "_" is a draft and is not published.
@@ -26,6 +26,8 @@ export type Post = {
   title: string;
   date: string;
   summary?: string;
+  location?: string;
+  tags: string[];
   lang: "ko" | "en";
   html: string;
 };
@@ -38,8 +40,10 @@ function parse(file: string): Post {
     title: meta.title || slug,
     date: meta.date,
     summary: meta.summary || undefined,
+    location: meta.location || undefined,
+    tags: meta.tags,
     lang: meta.lang,
-    html: withBasePath(marked.parse(body, { async: false }), process.env.NEXT_PUBLIC_BASE_PATH || ""),
+    html: renderBody(body, process.env.NEXT_PUBLIC_BASE_PATH || ""),
   };
 }
 
