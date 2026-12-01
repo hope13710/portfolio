@@ -3,6 +3,8 @@ import path from "node:path";
 
 import { marked } from "marked";
 
+import { parsePost, withBasePath } from "@/lib/post-format";
+
 /**
  * Posts live as Markdown files in /writings at the repository root, one file per post:
  *
@@ -29,24 +31,15 @@ export type Post = {
 };
 
 function parse(file: string): Post {
-  const raw = fs.readFileSync(path.join(DIR, file), "utf8").replace(/\r\n/g, "\n");
-  const match = raw.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
-  const meta: Record<string, string> = {};
-  if (match) {
-    for (const line of match[1].split("\n")) {
-      const i = line.indexOf(":");
-      if (i > 0) meta[line.slice(0, i).trim()] = line.slice(i + 1).trim().replace(/^["']|["']$/g, "");
-    }
-  }
-  const body = match ? match[2] : raw;
+  const { meta, body } = parsePost(fs.readFileSync(path.join(DIR, file), "utf8"));
   const slug = file.replace(/\.md$/, "");
   return {
     slug,
     title: meta.title || slug,
-    date: meta.date || "",
+    date: meta.date,
     summary: meta.summary || undefined,
-    lang: meta.lang === "en" ? "en" : "ko",
-    html: marked.parse(body, { async: false }),
+    lang: meta.lang,
+    html: withBasePath(marked.parse(body, { async: false }), process.env.NEXT_PUBLIC_BASE_PATH || ""),
   };
 }
 
