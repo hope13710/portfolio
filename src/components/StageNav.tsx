@@ -45,6 +45,10 @@ export function StageNav({ items }: { items: Item[] }) {
           </li>
         ))}
       </ol>
+      {/* Where you are out of how many, e.g. "2 / 6". */}
+      <p className="stage-nav-count" aria-hidden="true">
+        <span>{active + 1}</span> / {items.length}
+      </p>
     </nav>
   );
 }
