@@ -1,7 +1,7 @@
 ---
 title: Go Global (SF to NY)
 date: 2026-01-10
-summary: 세계의 학생, 창업자, 인큐베이터 관계자들을 만나고 돌아와 정리한 생각들
+summary: 미국과 캐나다의 학생, 창업자, 인큐베이터 관계자들을 만나고 돌아와 정리한 생각들
 location: San Francisco
 tags: 창업
 lang: ko
