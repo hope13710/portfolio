@@ -2761,3 +2761,103 @@ html:has(.admin-page) {
   background-position: right 12px center;
   background-size: 16px;
 }
+
+/* ───────── Writings admin: Notion-style editor ───────── */
+.rich-editor {
+  min-height: 52vh;
+  margin-top: 0;
+  padding: 18px 18px 40px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  outline: none;
+  caret-color: var(--accent);
+}
+
+.rich-editor:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.rich-editor > :first-child {
+  margin-top: 0;
+}
+
+/* Nested lists indent like the published page and Notion. */
+.rich-editor li > p {
+  margin: 0;
+}
+
+.rich-editor li > ul,
+.rich-editor li > ol {
+  margin-top: 0.3em;
+}
+
+.rich-editor p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  color: var(--faint);
+  pointer-events: none;
+}
+
+.rich-editor img,
+.rich-editor video {
+  display: block;
+  max-width: 100%;
+  border-radius: 12px;
+}
+
+.rich-editor .ProseMirror-selectednode,
+.rich-editor img.ProseMirror-selectednode,
+.rich-editor .ProseMirror-selectednode > * {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.rich-carousel {
+  position: relative;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 6px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+}
+
+.rich-carousel img {
+  flex: none;
+  width: 42%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.rich-carousel span {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(17, 17, 19, 0.6);
+  color: #fff;
+  font-size: 12px;
+}
+
+.rich-editor .post-embed iframe {
+  pointer-events: none;
+}
+
+@media (max-width: 600px) {
+  .rich-editor {
+    min-height: 55vh;
+    padding: 14px 14px 32px;
+    font-size: 16px;
+  }
+}
+
+/* The selection outline only matters while you're editing. */
+.rich-editor:not(:focus) .ProseMirror-selectednode,
+.rich-editor:not(:focus) img.ProseMirror-selectednode {
+  outline: none;
+}

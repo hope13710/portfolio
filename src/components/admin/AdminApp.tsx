@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
+import { RichEditor, type RichEditorHandle } from "@/components/admin/RichEditor";
 import { PinIcon } from "@/components/PinIcon";
 import {
   GitHubError,
@@ -288,7 +289,11 @@ function Editor({
   onDone: (message?: string) => void;
 }) {
   const [post, setPost] = useState(initial);
-  const [tab, setTab] = useState<"write" | "preview">("write");
+  // "write" is the Notion-style editor; "markdown" shows the same text as raw Markdown.
+  const [tab, setTab] = useState<"write" | "markdown" | "preview">("write");
+  const rich = useRef<RichEditorHandle>(null);
+  const isRich = tab === "write";
+  const resolveSrc = (src: string) => localNow.current[src] ?? (src.startsWith("/") ? `${BASE}${src}` : src);
   const [busy, setBusy] = useState(false);
   const [dirty, setDirty] = useState(false);
   const body = useRef<HTMLTextAreaElement>(null);
@@ -302,6 +307,12 @@ function Editor({
   const [tagText, setTagText] = useState(initial.meta.tags.join(", "));
   // Pictures uploaded in this session aren't on the site yet; preview them from memory.
   const [localImages, setLocalImages] = useState<Record<string, string>>({});
+  // The same map, readable right away (the editor draws a new picture before the state above updates).
+  const localNow = useRef<Record<string, string>>({});
+  const rememberLocal = (path: string, url: string) => {
+    localNow.current[path] = url;
+    setLocalImages((m) => ({ ...m, [path]: url }));
+  };
 
   const update = (patch: Partial<Draft>) => {
     setPost((p) => ({ ...p, ...patch }));
@@ -382,7 +393,7 @@ function Editor({
     const name = `${stamp()}.jpg`;
     await writeFile(token, `${IMAGES_DIR}/${name}`, base64, `Writings: add picture ${name}`);
     const sitePath = `/writings/images/${name}`;
-    setLocalImages((m) => ({ ...m, [sitePath]: URL.createObjectURL(blob) }));
+    rememberLocal(sitePath, URL.createObjectURL(blob));
     return sitePath;
   };
 
@@ -411,8 +422,11 @@ function Editor({
   const uploadImage = (file: File) =>
     run("사진을 올리는 중…", async () => {
       const path = await putImage(file);
-      collapse();
-      insert(`\n![`, `](${path})\n`, "사진 설명", true);
+      if (isRich) rich.current?.insertImage(path);
+      else {
+        collapse();
+        insert(`\n![`, `](${path})\n`, "사진 설명", true);
+      }
       return "사진을 올렸습니다. 글을 저장하면 함께 반영됩니다.";
     });
 
@@ -423,8 +437,11 @@ function Editor({
         onStatus({ kind: "info", text: `사진을 올리는 중… (${i + 1}/${files.length})` });
         paths.push(await putImage(file));
       }
-      collapse();
-      insert(`\n:::carousel\n${paths.map((p) => `![](${p})`).join("\n")}\n:::\n`, "", "", true);
+      if (isRich) rich.current?.insertCarousel(paths);
+      else {
+        collapse();
+        insert(`\n:::carousel\n${paths.map((p) => `![](${p})`).join("\n")}\n:::\n`, "", "", true);
+      }
       return `사진 ${files.length}장을 넘겨보기(캐러셀)로 넣었습니다.`;
     });
 
@@ -437,9 +454,12 @@ function Editor({
       const name = `${stamp()}.${ext}`;
       await writeFile(token, `${MEDIA_DIR}/${name}`, await toBase64(file), `Writings: add video ${name}`);
       const sitePath = `/writings/media/${name}`;
-      setLocalImages((m) => ({ ...m, [sitePath]: URL.createObjectURL(file) }));
-      collapse();
-      insert(`\n![`, `](${sitePath})\n`, "영상", true);
+      rememberLocal(sitePath, URL.createObjectURL(file));
+      if (isRich) rich.current?.insertImage(sitePath, "영상");
+      else {
+        collapse();
+        insert(`\n![`, `](${sitePath})\n`, "영상", true);
+      }
       return "영상을 올렸습니다. 글을 저장하면 함께 반영됩니다.";
     });
 
@@ -450,8 +470,18 @@ function Editor({
       onStatus({ kind: "error", text: "YouTube 또는 Vimeo 주소만 영상으로 넣을 수 있습니다. 다른 주소는 '링크'를 써 주세요." });
       return;
     }
-    collapse();
-    insert(`\n${url.trim()}\n`, "", "", true);
+    if (isRich) rich.current?.insertEmbed(url.trim());
+    else {
+      collapse();
+      insert(`\n${url.trim()}\n`, "", "", true);
+    }
+  };
+
+  /** Runs a formatting command in whichever editor is open. */
+  const format = (richCmd: (c: ReturnType<NonNullable<RichEditorHandle["editor"]>["chain"]>) => { run: () => boolean }, markdown: () => void) => {
+    const ed = rich.current?.editor;
+    if (isRich && ed) richCmd(ed.chain().focus());
+    else markdown();
   };
 
   /** Notion-style shortcut: typing " and a space at the start of a line turns it into a quote. */
@@ -641,32 +671,45 @@ function Editor({
 
       <div className="admin-tabs" role="tablist">
         <button type="button" role="tab" aria-selected={tab === "write"} onClick={() => setTab("write")}>
-          쓰기
+          편집
+        </button>
+        <button type="button" role="tab" aria-selected={tab === "markdown"} onClick={() => setTab("markdown")}>
+          마크다운
         </button>
         <button type="button" role="tab" aria-selected={tab === "preview"} onClick={() => setTab("preview")}>
           미리보기
         </button>
       </div>
 
-      {tab === "write" ? (
+      {tab !== "preview" ? (
         <>
-          <div className="admin-toolbar">
-            <button type="button" onClick={() => prefixLines("## ")} title="소제목">
+          {/* onMouseDown keeps the editor's selection while a button is pressed. */}
+          <div className="admin-toolbar" onMouseDown={(e) => (e.target as HTMLElement).closest("button") && e.preventDefault()}>
+            <button type="button" onClick={() => format((c) => c.toggleHeading({ level: 2 }), () => prefixLines("## "))} title="소제목">
               H
             </button>
-            <button type="button" onClick={() => insert("**", "**", "굵게")} title="굵게">
+            <button type="button" onClick={() => format((c) => c.toggleBold(), () => insert("**", "**", "굵게"))} title="굵게">
               <b>B</b>
             </button>
-            <button type="button" onClick={() => insert("*", "*", "기울임")} title="기울임">
+            <button type="button" onClick={() => format((c) => c.toggleItalic(), () => insert("*", "*", "기울임"))} title="기울임">
               <i>I</i>
             </button>
-            <button type="button" onClick={() => prefixLines("- ")} title="목록">
+            <button type="button" onClick={() => format((c) => c.toggleBulletList(), () => prefixLines("- "))} title="글머리 목록">
               • 목록
             </button>
-            <button type="button" onClick={() => prefixLines("> ")} title="인용">
+            <button type="button" onClick={() => format((c) => c.toggleOrderedList(), () => prefixLines("1. "))} title="번호 목록">
+              1. 번호
+            </button>
+            <button type="button" onClick={() => format((c) => c.sinkListItem("listItem"), () => prefixLines("   "))} title="들여쓰기 (Tab)">
+              → 들여쓰기
+            </button>
+            <button type="button" onClick={() => format((c) => c.liftListItem("listItem"), () => undefined)} title="내어쓰기 (Shift+Tab)" disabled={!isRich}>
+              ← 내어쓰기
+            </button>
+            <button type="button" onClick={() => format((c) => c.toggleBlockquote(), () => prefixLines("> "))} title="인용">
               ❝ 인용
             </button>
-            <button type="button" onClick={() => insert("[", "](https://)", "링크 글자")} title="링크">
+            <button type="button" onClick={() => (isRich ? rich.current?.setLink() : insert("[", "](https://)", "링크 글자"))} title="링크">
               링크
             </button>
             <button type="button" onClick={() => picker.current?.click()} disabled={busy} title="사진">
@@ -716,6 +759,15 @@ function Editor({
               }}
             />
           </div>
+          {isRich ? (
+            <RichEditor
+              ref={rich}
+              value={post.body}
+              resolve={resolveSrc}
+              placeholder={'여기에 쓰세요. "## " 소제목, "- " 목록, "1. " 번호, \'" \' 인용 — 노션처럼 바로 바뀝니다.'}
+              onChange={(markdown) => update({ body: markdown })}
+            />
+          ) : (
           <textarea
             ref={body}
             className="admin-body"
@@ -723,6 +775,7 @@ function Editor({
             value={post.body}
             onChange={(e) => onBodyChange(e.target.value, e.target)}
           />
+          )}
         </>
       ) : (
         <article className="admin-preview" lang={post.meta.lang}>
