@@ -9,6 +9,7 @@ import { marked } from "marked";
  *   summary: …              (optional)
  *   location: San Francisco (optional)
  *   tags: 창업, 글로벌       (optional, comma-separated)
+ *   cover: /writings/images/a.jpg  (optional; the list thumbnail and link preview, else the first picture)
  *   lang: ko | en
  *   ---
  *   Markdown body, plus three additions:
@@ -28,6 +29,7 @@ export type PostMeta = {
   summary: string;
   location: string;
   tags: string[];
+  cover: string;
   lang: "ko" | "en";
 };
 
@@ -48,6 +50,7 @@ export function parsePost(raw: string): { meta: PostMeta; body: string } {
       summary: fields.summary ?? "",
       location: fields.location ?? "",
       tags: parseTags(fields.tags ?? ""),
+      cover: fields.cover ?? "",
       lang: fields.lang === "en" ? "en" : "ko",
     },
     body: (match ? match[2] : text).replace(/^\n+/, ""),
@@ -68,6 +71,7 @@ export function serializePost(meta: PostMeta, body: string) {
   if (line(meta.summary)) head.push(`summary: ${line(meta.summary)}`);
   if (line(meta.location)) head.push(`location: ${line(meta.location)}`);
   if (meta.tags.length) head.push(`tags: ${meta.tags.map((t) => line(t).replace(/,/g, " ")).join(", ")}`);
+  if (line(meta.cover)) head.push(`cover: ${line(meta.cover)}`);
   head.push(`lang: ${meta.lang}`);
   return `---\n${head.join("\n")}\n---\n\n${body.trim()}\n`;
 }
@@ -81,6 +85,13 @@ const escapeAttr = (value: string) =>
   value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 const VIDEO_FILE = /\.(mp4|webm|mov|m4v)(\?|$)/i;
+
+/** The post's picture for the list and link previews: the chosen cover, else the first picture in the text. */
+export function coverOf(meta: PostMeta, body: string) {
+  if (meta.cover) return meta.cover;
+  for (const [, src] of body.matchAll(/!\[[^\]]*\]\(([^)\s]+)\)/g)) if (!VIDEO_FILE.test(src)) return src;
+  return "";
+}
 
 function embedUrl(url: string) {
   const yt = url.match(/^https?:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/);

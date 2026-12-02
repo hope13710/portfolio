@@ -24,7 +24,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${post.title} — 강주영`,
     description: post.summary,
-    openGraph: { type: "article", title: post.title, description: post.summary, url: `./` },
+    openGraph: {
+      type: "article",
+      title: post.title,
+      description: post.summary,
+      url: "./",
+      // Relative to the site address (metadataBase), so the base path is kept; falls back to the site picture.
+      ...(post.cover ? { images: [post.cover.replace(/^\//, "")] } : {}),
+    },
+    ...(post.cover ? { twitter: { card: "summary_large_image", images: [post.cover.replace(/^\//, "")] } } : {}),
   };
 }
 

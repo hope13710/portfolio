@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-import { parsePost, renderBody } from "@/lib/post-format";
+import { coverOf, parsePost, renderBody } from "@/lib/post-format";
 
 /**
  * Posts live as Markdown files in /writings at the repository root, one file per post:
@@ -28,6 +28,8 @@ export type Post = {
   summary?: string;
   location?: string;
   tags: string[];
+  /** Picture address as written in the post (/writings/images/… or a full URL), or "" when there is none. */
+  cover: string;
   lang: "ko" | "en";
   html: string;
 };
@@ -42,6 +44,7 @@ function parse(file: string): Post {
     summary: meta.summary || undefined,
     location: meta.location || undefined,
     tags: meta.tags,
+    cover: coverOf(meta, body),
     lang: meta.lang,
     html: renderBody(body, process.env.NEXT_PUBLIC_BASE_PATH || ""),
   };
@@ -59,6 +62,11 @@ export function getPosts(): Post[] {
 
 export function getPost(slug: string): Post | undefined {
   return getPosts().find((post) => post.slug === slug);
+}
+
+/** A picture address for the page: site paths get the base path in front. */
+export function assetUrl(src: string) {
+  return src.startsWith("/") ? `${process.env.NEXT_PUBLIC_BASE_PATH || ""}${src}` : src;
 }
 
 /** 2026-01-10 → 2026.01.10 */

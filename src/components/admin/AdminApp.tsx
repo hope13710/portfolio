@@ -18,7 +18,7 @@ import {
   verify,
   writeFile,
 } from "@/lib/github";
-import { type PostMeta, SLUG_PATTERN, parsePost, parseTags, renderBody, serializePost } from "@/lib/post-format";
+import { type PostMeta, SLUG_PATTERN, coverOf, parsePost, parseTags, renderBody, serializePost } from "@/lib/post-format";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const TEMPLATE = "_template.md";
@@ -134,7 +134,7 @@ export function AdminApp() {
       file: null,
       slug: "",
       draft: true,
-      meta: { title: "", date: today(), summary: "", location: "", tags: [], lang: "ko" },
+      meta: { title: "", date: today(), summary: "", location: "", tags: [], cover: "", lang: "ko" },
       body: "",
     });
 
@@ -297,6 +297,7 @@ function Editor({
   const picker = useRef<HTMLInputElement>(null);
   const carouselPicker = useRef<HTMLInputElement>(null);
   const videoPicker = useRef<HTMLInputElement>(null);
+  const coverPicker = useRef<HTMLInputElement>(null);
   // Tags are typed as one comma-separated line and parsed on the way out.
   const [tagText, setTagText] = useState(initial.meta.tags.join(", "));
   // Pictures uploaded in this session aren't on the site yet; preview them from memory.
@@ -396,6 +397,16 @@ function Editor({
       setBusy(false);
     }
   };
+
+  const uploadCover = (file: File) =>
+    run("대표 사진을 올리는 중…", async () => {
+      updateMeta({ cover: await putImage(file) });
+      return "대표 사진을 정했습니다. 글을 저장하면 반영됩니다.";
+    });
+
+  /** The picture the list will show: the chosen one, else the first picture in the text. */
+  const cover = coverOf(post.meta, post.body);
+  const coverSrc = cover ? (localImages[cover] ?? (cover.startsWith("/") ? `${BASE}${cover}` : cover)) : "";
 
   const uploadImage = (file: File) =>
     run("사진을 올리는 중…", async () => {
@@ -572,6 +583,35 @@ function Editor({
             }}
           />
         </label>
+        <div className="admin-field-wide admin-cover-field">
+          <span className="admin-label">대표 사진 (글 목록 썸네일·공유 미리보기)</span>
+          <div className="admin-cover">
+            {/* eslint-disable-next-line @next/next/no-img-element -- preview of an uploaded picture */}
+            {coverSrc && <img src={coverSrc} alt="" />}
+            <p className="admin-muted">
+              {post.meta.cover ? "직접 고른 사진" : cover ? "본문의 첫 사진 (자동)" : "사진 없음 — 목록에 썸네일 없이 표시"}
+            </p>
+            <button type="button" className="admin-btn" onClick={() => coverPicker.current?.click()} disabled={busy}>
+              {post.meta.cover ? "바꾸기" : "고르기"}
+            </button>
+            {post.meta.cover && (
+              <button type="button" className="admin-text-btn" onClick={() => updateMeta({ cover: "" })}>
+                자동으로
+              </button>
+            )}
+            <input
+              ref={coverPicker}
+              type="file"
+              accept="image/*"
+              hidden
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                e.target.value = "";
+                if (file) void uploadCover(file);
+              }}
+            />
+          </div>
+        </div>
         {knownTags.filter((t) => !parseTags(tagText).includes(t)).length > 0 && (
           <div className="admin-field-wide admin-tag-suggest">
             {knownTags

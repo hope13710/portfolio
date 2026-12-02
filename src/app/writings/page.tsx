@@ -4,7 +4,7 @@ import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
 import { T } from "@/components/T";
 import { WritingList } from "@/components/WritingList";
-import { getPosts } from "@/lib/writings";
+import { assetUrl, getPosts } from "@/lib/writings";
 
 export const metadata: Metadata = {
   title: "Writings — 강주영",
@@ -29,13 +29,14 @@ export default function WritingsPage() {
 
           {posts.length > 0 ? (
             <WritingList
-              posts={posts.map(({ slug, title, date, summary, location, tags, lang }) => ({
+              posts={posts.map(({ slug, title, date, summary, location, tags, cover, lang }) => ({
                 slug,
                 title,
                 date,
                 summary,
                 location,
                 tags,
+                cover: cover ? assetUrl(cover) : undefined,
                 lang,
               }))}
             />

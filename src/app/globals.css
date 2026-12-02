@@ -2538,3 +2538,75 @@ html:has(.admin-page) {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
+/* List thumbnail: a small square on the right, only for posts with a picture. */
+.writing-list a.has-thumb {
+  grid-template-columns: 7.5em minmax(0, 1fr) 96px;
+}
+
+.writing-list a.has-thumb .writing-list-title,
+.writing-list a.has-thumb .writing-list-summary,
+.writing-list a.has-thumb .writing-list-meta {
+  grid-column: 2;
+}
+
+.writing-thumb {
+  grid-column: 3;
+  grid-row: 1 / span 4;
+  align-self: center;
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+@media (max-width: 600px) {
+  .writing-list a.has-thumb {
+    grid-template-columns: minmax(0, 1fr) 72px;
+    column-gap: 14px;
+  }
+
+  .writing-list a.has-thumb time,
+  .writing-list a.has-thumb .writing-list-title,
+  .writing-list a.has-thumb .writing-list-summary,
+  .writing-list a.has-thumb .writing-list-meta {
+    grid-column: 1;
+  }
+
+  .writing-thumb {
+    grid-column: 2;
+    width: 72px;
+    height: 72px;
+  }
+}
+
+.admin-cover {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-cover img {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+
+.admin-cover p {
+  flex: 1;
+  margin: 0;
+  font-weight: 400;
+  word-break: break-all;
+}
+
+.admin-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
