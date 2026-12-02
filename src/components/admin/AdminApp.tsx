@@ -292,6 +292,32 @@ function Editor({
   // "write" is the Notion-style editor; "markdown" shows the same text as raw Markdown.
   const [tab, setTab] = useState<"write" | "markdown" | "preview">("write");
   const rich = useRef<RichEditorHandle>(null);
+  // Phones: while typing in the body, the tools ride on top of the keyboard, as in Notion.
+  const [typing, setTyping] = useState(false);
+  const [keyboardTop, setKeyboardTop] = useState(0);
+  useEffect(() => {
+    const coarse = window.matchMedia("(pointer: coarse)");
+    const vv = window.visualViewport;
+    const check = () => {
+      const el = document.activeElement as HTMLElement | null;
+      const inBody = !!el && (!!el.closest(".rich-editor") || el.classList.contains("admin-body"));
+      const on = coarse.matches && inBody;
+      setTyping(on);
+      // The visible area's bottom edge is the top of the keyboard.
+      if (on) setKeyboardTop(vv ? vv.offsetTop + vv.height : window.innerHeight);
+    };
+    const later = () => setTimeout(check, 0);
+    document.addEventListener("focusin", check);
+    document.addEventListener("focusout", later);
+    vv?.addEventListener("resize", check);
+    vv?.addEventListener("scroll", check);
+    return () => {
+      document.removeEventListener("focusin", check);
+      document.removeEventListener("focusout", later);
+      vv?.removeEventListener("resize", check);
+      vv?.removeEventListener("scroll", check);
+    };
+  }, []);
   const isRich = tab === "write";
   const resolveSrc = (src: string) => localNow.current[src] ?? (src.startsWith("/") ? `${BASE}${src}` : src);
   const [busy, setBusy] = useState(false);
@@ -480,7 +506,7 @@ function Editor({
   /** Runs a formatting command in whichever editor is open. */
   const format = (richCmd: (c: ReturnType<NonNullable<RichEditorHandle["editor"]>["chain"]>) => { run: () => boolean }, markdown: () => void) => {
     const ed = rich.current?.editor;
-    if (isRich && ed) richCmd(ed.chain().focus());
+    if (isRich && ed) richCmd(ed.chain().focus()).run();
     else markdown();
   };
 
@@ -536,8 +562,52 @@ function Editor({
     }
   };
 
+  const toolButtons = (
+    <>
+      <button type="button" onClick={() => format((c) => c.toggleHeading({ level: 2 }), () => prefixLines("## "))} title="소제목">
+        H
+      </button>
+      <button type="button" onClick={() => format((c) => c.toggleBold(), () => insert("**", "**", "굵게"))} title="굵게">
+        <b>B</b>
+      </button>
+      <button type="button" onClick={() => format((c) => c.toggleItalic(), () => insert("*", "*", "기울임"))} title="기울임">
+        <i>I</i>
+      </button>
+      <button type="button" onClick={() => format((c) => c.toggleBulletList(), () => prefixLines("- "))} title="글머리 목록">
+        • 목록
+      </button>
+      <button type="button" onClick={() => format((c) => c.toggleOrderedList(), () => prefixLines("1. "))} title="번호 목록">
+        1. 번호
+      </button>
+      <button type="button" onClick={() => format((c) => c.sinkListItem("listItem"), () => prefixLines("   "))} title="들여쓰기 (Tab)">
+        → 들여쓰기
+      </button>
+      <button type="button" onClick={() => format((c) => c.liftListItem("listItem"), () => undefined)} title="내어쓰기 (Shift+Tab)" disabled={!isRich}>
+        ← 내어쓰기
+      </button>
+      <button type="button" onClick={() => format((c) => c.toggleBlockquote(), () => prefixLines("> "))} title="인용">
+        ❝ 인용
+      </button>
+      <button type="button" onClick={() => (isRich ? rich.current?.setLink() : insert("[", "](https://)", "링크 글자"))} title="링크">
+        링크
+      </button>
+      <button type="button" onClick={() => picker.current?.click()} disabled={busy} title="사진">
+        사진
+      </button>
+      <button type="button" onClick={() => carouselPicker.current?.click()} disabled={busy} title="사진 여러 장을 넘겨보기로">
+        캐러셀
+      </button>
+      <button type="button" onClick={() => videoPicker.current?.click()} disabled={busy} title={`영상 파일 (${MAX_VIDEO_MB}MB까지)`}>
+        영상 파일
+      </button>
+      <button type="button" onClick={addVideoLink} title="YouTube·Vimeo 링크">
+        영상 링크
+      </button>
+    </>
+  );
+
   return (
-    <section className="admin-editor">
+    <section className={`admin-editor${typing ? " is-typing" : ""}`}>
       <div className="admin-editor-top">
         <button
           type="button"
@@ -685,45 +755,7 @@ function Editor({
         <>
           {/* onMouseDown keeps the editor's selection while a button is pressed. */}
           <div className="admin-toolbar" onMouseDown={(e) => (e.target as HTMLElement).closest("button") && e.preventDefault()}>
-            <button type="button" onClick={() => format((c) => c.toggleHeading({ level: 2 }), () => prefixLines("## "))} title="소제목">
-              H
-            </button>
-            <button type="button" onClick={() => format((c) => c.toggleBold(), () => insert("**", "**", "굵게"))} title="굵게">
-              <b>B</b>
-            </button>
-            <button type="button" onClick={() => format((c) => c.toggleItalic(), () => insert("*", "*", "기울임"))} title="기울임">
-              <i>I</i>
-            </button>
-            <button type="button" onClick={() => format((c) => c.toggleBulletList(), () => prefixLines("- "))} title="글머리 목록">
-              • 목록
-            </button>
-            <button type="button" onClick={() => format((c) => c.toggleOrderedList(), () => prefixLines("1. "))} title="번호 목록">
-              1. 번호
-            </button>
-            <button type="button" onClick={() => format((c) => c.sinkListItem("listItem"), () => prefixLines("   "))} title="들여쓰기 (Tab)">
-              → 들여쓰기
-            </button>
-            <button type="button" onClick={() => format((c) => c.liftListItem("listItem"), () => undefined)} title="내어쓰기 (Shift+Tab)" disabled={!isRich}>
-              ← 내어쓰기
-            </button>
-            <button type="button" onClick={() => format((c) => c.toggleBlockquote(), () => prefixLines("> "))} title="인용">
-              ❝ 인용
-            </button>
-            <button type="button" onClick={() => (isRich ? rich.current?.setLink() : insert("[", "](https://)", "링크 글자"))} title="링크">
-              링크
-            </button>
-            <button type="button" onClick={() => picker.current?.click()} disabled={busy} title="사진">
-              사진
-            </button>
-            <button type="button" onClick={() => carouselPicker.current?.click()} disabled={busy} title="사진 여러 장을 넘겨보기로">
-              캐러셀
-            </button>
-            <button type="button" onClick={() => videoPicker.current?.click()} disabled={busy} title={`영상 파일 (${MAX_VIDEO_MB}MB까지)`}>
-              영상 파일
-            </button>
-            <button type="button" onClick={addVideoLink} title="YouTube·Vimeo 링크">
-              영상 링크
-            </button>
+            {toolButtons}
             <input
               ref={picker}
               type="file"
@@ -759,6 +791,25 @@ function Editor({
               }}
             />
           </div>
+          {typing && (
+            <div
+              className="admin-keybar"
+              style={{ top: keyboardTop }}
+              onMouseDown={(e) => (e.target as HTMLElement).closest("button") && e.preventDefault()}
+            >
+              <div className="admin-keybar-tools">{toolButtons}</div>
+              <button
+                type="button"
+                className="admin-keybar-done"
+                aria-label="키보드 닫기"
+                onClick={() => (document.activeElement as HTMLElement | null)?.blur()}
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </button>
+            </div>
+          )}
           {isRich ? (
             <RichEditor
               ref={rich}

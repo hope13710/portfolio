@@ -2861,3 +2861,80 @@ html:has(.admin-page) {
 .rich-editor:not(:focus) img.ProseMirror-selectednode {
   outline: none;
 }
+
+/* ───────── Admin: tools on top of the phone keyboard (as in Notion) ───────── */
+.admin-keybar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  transform: translateY(-100%);
+  display: flex;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: 0 -6px 18px -12px rgba(0, 0, 0, 0.35);
+}
+
+.admin-keybar-tools {
+  flex: 1;
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 6px 8px;
+  scrollbar-width: none;
+}
+
+.admin-keybar-tools::-webkit-scrollbar {
+  display: none;
+}
+
+.admin-keybar-tools button {
+  flex: none;
+  height: 36px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--fg);
+  font: inherit;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.admin-keybar-tools button:active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.admin-keybar-done {
+  flex: none;
+  width: 46px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-left: 1px solid var(--line);
+  background: none;
+  color: var(--muted);
+}
+
+.admin-keybar-done svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* While typing, the save bar steps aside so only the keyboard tools sit above the keyboard. */
+.admin-editor.is-typing .admin-actions,
+.admin-editor.is-typing .admin-hint {
+  display: none;
+}
+
+.admin-editor.is-typing {
+  padding-bottom: 80px;
+}
