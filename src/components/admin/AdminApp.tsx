@@ -587,7 +587,14 @@ function Editor({
           <span className="admin-label">대표 사진 (글 목록 썸네일·공유 미리보기)</span>
           <div className="admin-cover">
             {/* eslint-disable-next-line @next/next/no-img-element -- preview of an uploaded picture */}
-            {coverSrc && <img src={coverSrc} alt="" />}
+            {coverSrc && (
+              <img
+                key={coverSrc}
+                src={coverSrc}
+                alt=""
+                onError={(e) => (e.currentTarget.style.display = "none")}
+              />
+            )}
             <p className="admin-muted">
               {post.meta.cover ? "직접 고른 사진" : cover ? "본문의 첫 사진 (자동)" : "사진 없음 — 목록에 썸네일 없이 표시"}
             </p>
