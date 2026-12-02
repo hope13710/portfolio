@@ -2953,3 +2953,106 @@ html:has(.admin-page) {
   color: var(--accent);
   font-weight: 600;
 }
+
+/* Blocks nested under another block (Notion-style indent) */
+.post-indent {
+  margin-left: 1.6em;
+}
+
+.writing-body .post-indent > :first-child {
+  margin-top: 0.6em;
+}
+
+/* Lists look the same whether written compact or with blank lines between items, as in Notion. */
+.writing-body li > p {
+  margin: 0;
+}
+
+.writing-body li > p + p,
+.writing-body li > p + .post-indent,
+.writing-body li > :is(ul, ol, blockquote) {
+  margin-top: 0.4em;
+}
+
+.writing-body li + li {
+  margin-top: 0.5em;
+}
+
+/* ───────── Admin: Notion-style block editor (BlockNote) ───────── */
+.block-editor {
+  min-height: 52vh;
+  padding: 14px 0 48px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.block-editor .bn-editor {
+  --bn-font-family: var(--font);
+  font-family: var(--font);
+  background: transparent;
+  color: var(--fg);
+  padding-inline: 48px 18px;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.block-editor .bn-container,
+.block-editor[data-color-scheme] {
+  --bn-colors-editor-background: transparent;
+  --bn-colors-editor-text: var(--fg);
+  --bn-font-family: var(--font);
+}
+
+.block-editor .bn-inline-content code {
+  font-family: var(--mono);
+}
+
+.block-editor [data-content-type="quote"] blockquote {
+  border-left: 3px solid var(--quote-bar);
+  color: var(--muted);
+}
+
+.block-editor .rich-carousel {
+  margin: 4px 0;
+}
+
+.block-editor .post-embed {
+  margin: 4px 0;
+}
+
+.block-editor-loading {
+  min-height: 52vh;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.admin-tool-plus {
+  font-size: 18px !important;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .block-editor .bn-editor {
+    padding-inline: 14px 12px;
+  }
+
+  /* Phones have no hover: blocks are added and moved with the keyboard tools instead of side handles. */
+  .block-editor .bn-side-menu {
+    display: none;
+  }
+}
+
+/* Block menus in the site's accent instead of the library's blue. */
+.bn-suggestion-menu-item[aria-selected="true"],
+.bn-suggestion-menu-item:hover {
+  background: var(--accent-soft) !important;
+  color: var(--fg) !important;
+}
+
+.bn-suggestion-menu-item[aria-selected="true"] .bn-mt-suggestion-menu-item-subtitle,
+.bn-suggestion-menu-item[aria-selected="true"] * {
+  color: inherit;
+}

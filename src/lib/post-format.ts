@@ -22,6 +22,10 @@ import { marked } from "marked";
  *   https://youtu.be/…      a YouTube or Vimeo link on its own line becomes an embedded player
  *
  *   ![](/writings/media/clip.mp4)   a picture link to a video file becomes a video player
+ *
+ *   :::indent               blocks nested under the block above, as in Notion (written by the admin)
+ *   …
+ *   :::
  */
 export type PostMeta = {
   title: string;
@@ -112,6 +116,9 @@ export function renderBody(body: string, basePath: string) {
         .join("");
       return slides ? `\n<div class="post-carousel">${slides}</div>\n` : "";
     })
+    // Notion-style indented blocks: ":::indent … :::" becomes an indented area (nesting allowed).
+    .replace(/^([ \t]*):::indent[ \t]*$/gm, '$1<div class="post-indent">\n')
+    .replace(/^([ \t]*):::[ \t]*$/gm, "\n$1</div>")
     // A YouTube or Vimeo link alone on a line becomes an embedded player.
     .replace(/^(https?:\/\/\S+)[ \t]*$/gm, (line, url: string) => {
       const src = embedUrl(url);

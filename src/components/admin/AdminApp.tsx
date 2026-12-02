@@ -1,8 +1,9 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
-import { RichEditor, type RichEditorHandle } from "@/components/admin/RichEditor";
+import type { Editor as BlockEditorInstance } from "@/components/admin/BlockEditor";
 import { PinIcon } from "@/components/PinIcon";
 import {
   GitHubError,
@@ -23,6 +24,12 @@ import {
 import { type PostMeta, SLUG_PATTERN, coverOf, parsePost, parseTags, renderBody, serializePost } from "@/lib/post-format";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
+// The block editor only runs in the browser.
+const BlockEditor = dynamic(() => import("@/components/admin/BlockEditor"), {
+  ssr: false,
+  loading: () => <p className="admin-muted block-editor-loading">편집기를 불러오는 중…</p>,
+});
 const TEMPLATE = "_template.md";
 
 type Row = { file: string; slug: string; draft: boolean; title: string; date: string; tags: string[] };
@@ -292,7 +299,12 @@ function Editor({
   const [post, setPost] = useState(initial);
   // "write" is the Notion-style editor; "markdown" shows the same text as raw Markdown.
   const [tab, setTab] = useState<"write" | "markdown" | "preview">("write");
-  const rich = useRef<RichEditorHandle>(null);
+  const blocks = useRef<BlockEditorInstance | null>(null);
+  const onEditorReady = useCallback((editor: BlockEditorInstance) => {
+    blocks.current = editor;
+  }, []);
+  // The "/" menu's carousel entry waits here for the photos picked in the file dialog.
+  const carouselWaiter = useRef<((paths: string[]) => void) | null>(null);
   // Phones: while typing in the body, the tools ride on top of the keyboard, as in Notion.
   const [typing, setTyping] = useState(false);
   const [keyboardTop, setKeyboardTop] = useState(0);
@@ -301,7 +313,7 @@ function Editor({
     const vv = window.visualViewport;
     const check = () => {
       const el = document.activeElement as HTMLElement | null;
-      const inBody = !!el && (!!el.closest(".rich-editor") || el.classList.contains("admin-body"));
+      const inBody = !!el && (!!el.closest(".bn-editor") || el.classList.contains("admin-body"));
       const on = coarse.matches && inBody;
       setTyping(on);
       // The visible area's bottom edge is the top of the keyboard.
@@ -465,10 +477,55 @@ function Editor({
   const cover = coverOf(post.meta, post.body);
   const coverSrc = cover ? (localImages[cover] ?? (cover.startsWith("/") ? `${BASE}${cover}` : cover)) : "";
 
+  /** Puts a block after the one with the cursor (or in place of it when that line is empty), as Notion does. */
+  const insertBlock = (block: Record<string, unknown>) => {
+    const ed = blocks.current;
+    if (!ed) return;
+    const current = ed.getTextCursorPosition().block;
+    const empty = current.type === "paragraph" && Array.isArray(current.content) && current.content.length === 0;
+    const [added] = empty ? ed.replaceBlocks([current], [block as never]).insertedBlocks : ed.insertBlocks([block as never], current, "after");
+    if (added) ed.setTextCursorPosition(added, "end");
+    ed.focus();
+  };
+
+  /** Uploads a picture or video for the block editor's own image/video blocks and returns its address. */
+  const uploadForEditor = async (file: File) => {
+    setBusy(true);
+    try {
+      const path = file.type.startsWith("video/") ? await putVideo(file) : await putImage(file);
+      onStatus({ kind: "ok", text: "올렸습니다. 글을 저장하면 함께 반영됩니다." });
+      return path;
+    } catch (error) {
+      onStatus({ kind: "error", text: describe(error) });
+      throw error;
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const pickCarousel = () =>
+    new Promise<string[]>((resolve) => {
+      carouselWaiter.current = resolve;
+      carouselPicker.current?.click();
+    });
+
+  const putVideo = async (file: File) => {
+    if (file.size > MAX_VIDEO_MB * 1024 * 1024) {
+      throw new Error(`영상이 ${MAX_VIDEO_MB}MB보다 큽니다. 긴 영상은 YouTube에 올리고 '영상 링크'로 넣어 주세요.`);
+    }
+    onStatus({ kind: "info", text: "영상을 올리는 중…" });
+    const ext = (file.name.split(".").pop() || "mp4").toLowerCase();
+    const name = `${stamp()}.${ext}`;
+    await writeFile(token, `${MEDIA_DIR}/${name}`, await toBase64(file), `Writings: add video ${name}`);
+    const sitePath = `/writings/media/${name}`;
+    rememberLocal(sitePath, URL.createObjectURL(file));
+    return sitePath;
+  };
+
   const uploadImage = (file: File) =>
     run("사진을 올리는 중…", async () => {
       const path = await putImage(file);
-      if (isRich) rich.current?.insertImage(path);
+      if (isRich) insertBlock({ type: "image", props: { url: path } });
       else {
         collapse();
         insert(`\n![`, `](${path})\n`, "사진 설명", true);
@@ -479,7 +536,10 @@ function Editor({
   const uploadCarousel = (files: File[]) =>
     run(`사진 ${files.length}장을 올리는 중…`, async () => {
       const paths = await putImages(files);
-      if (isRich) rich.current?.insertCarousel(paths);
+      const waiter = carouselWaiter.current;
+      carouselWaiter.current = null;
+      if (waiter) waiter(paths);
+      else if (isRich) insertBlock({ type: "carousel", props: { srcs: JSON.stringify(paths) } });
       else {
         collapse();
         insert(`\n:::carousel\n${paths.map((p) => `![](${p})`).join("\n")}\n:::\n`, "", "", true);
@@ -489,15 +549,8 @@ function Editor({
 
   const uploadVideo = (file: File) =>
     run("영상을 올리는 중…", async () => {
-      if (file.size > MAX_VIDEO_MB * 1024 * 1024) {
-        throw new Error(`영상이 ${MAX_VIDEO_MB}MB보다 큽니다. 긴 영상은 YouTube에 올리고 '영상 링크'로 넣어 주세요.`);
-      }
-      const ext = (file.name.split(".").pop() || "mp4").toLowerCase();
-      const name = `${stamp()}.${ext}`;
-      await writeFile(token, `${MEDIA_DIR}/${name}`, await toBase64(file), `Writings: add video ${name}`);
-      const sitePath = `/writings/media/${name}`;
-      rememberLocal(sitePath, URL.createObjectURL(file));
-      if (isRich) rich.current?.insertImage(sitePath, "영상");
+      const sitePath = await putVideo(file);
+      if (isRich) insertBlock({ type: "video", props: { url: sitePath } });
       else {
         collapse();
         insert(`\n![`, `](${sitePath})\n`, "영상", true);
@@ -512,18 +565,34 @@ function Editor({
       onStatus({ kind: "error", text: "YouTube 또는 Vimeo 주소만 영상으로 넣을 수 있습니다. 다른 주소는 '링크'를 써 주세요." });
       return;
     }
-    if (isRich) rich.current?.insertEmbed(url.trim());
+    if (isRich) insertBlock({ type: "embed", props: { url: url.trim() } });
     else {
       collapse();
       insert(`\n${url.trim()}\n`, "", "", true);
     }
   };
 
-  /** Runs a formatting command in whichever editor is open. */
-  const format = (richCmd: (c: ReturnType<NonNullable<RichEditorHandle["editor"]>["chain"]>) => { run: () => boolean }, markdown: () => void) => {
-    const ed = rich.current?.editor;
-    if (isRich && ed) richCmd(ed.chain().focus()).run();
-    else markdown();
+  /** Runs a command in whichever editor is open. */
+  const format = (blockCmd: (ed: BlockEditorInstance) => void, markdown: () => void) => {
+    const ed = blocks.current;
+    if (isRich && ed) {
+      ed.focus();
+      blockCmd(ed);
+    } else markdown();
+  };
+
+  /** Turns the current block into a type, or back into text if it already is one (Notion's "Turn into"). */
+  const turnInto = (ed: BlockEditorInstance, type: string, props: Record<string, unknown> = {}) => {
+    const block = ed.getTextCursorPosition().block;
+    const same = block.type === type && Object.entries(props).every(([k, v]) => (block.props as Record<string, unknown>)[k] === v);
+    ed.updateBlock(block, (same ? { type: "paragraph" } : { type, props }) as never);
+  };
+
+  const addLink = (ed: BlockEditorInstance) => {
+    const url = window.prompt("링크 주소", "https://")?.trim();
+    if (!url) return;
+    if (ed.getSelectedText()) ed.createLink(url);
+    else ed.insertInlineContent([{ type: "link", href: url, content: url }] as never);
   };
 
   /** Notion-style shortcut: typing " and a space at the start of a line turns it into a quote. */
@@ -580,31 +649,53 @@ function Editor({
 
   const toolButtons = (
     <>
-      <button type="button" onClick={() => format((c) => c.toggleHeading({ level: 2 }), () => prefixLines("## "))} title="소제목">
+      {isRich && (
+        <button
+          type="button"
+          className="admin-tool-plus"
+          onClick={() => {
+            const ed = blocks.current;
+            if (ed) void import("@/components/admin/BlockEditor").then((m) => m.openBlockMenu(ed));
+          }}
+          title="블록 추가 (/)"
+        >
+          +
+        </button>
+      )}
+      <button type="button" onClick={() => format((ed) => turnInto(ed, "heading", { level: 1 }), () => prefixLines("## "))} title="제목">
         H
       </button>
-      <button type="button" onClick={() => format((c) => c.toggleBold(), () => insert("**", "**", "굵게"))} title="굵게">
+      <button type="button" onClick={() => format((ed) => ed.toggleStyles({ bold: true }), () => insert("**", "**", "굵게"))} title="굵게">
         <b>B</b>
       </button>
-      <button type="button" onClick={() => format((c) => c.toggleItalic(), () => insert("*", "*", "기울임"))} title="기울임">
+      <button type="button" onClick={() => format((ed) => ed.toggleStyles({ italic: true }), () => insert("*", "*", "기울임"))} title="기울임">
         <i>I</i>
       </button>
-      <button type="button" onClick={() => format((c) => c.toggleBulletList(), () => prefixLines("- "))} title="글머리 목록">
+      <button type="button" onClick={() => format((ed) => turnInto(ed, "bulletListItem"), () => prefixLines("- "))} title="글머리 목록">
         • 목록
       </button>
-      <button type="button" onClick={() => format((c) => c.toggleOrderedList(), () => prefixLines("1. "))} title="번호 목록">
+      <button type="button" onClick={() => format((ed) => turnInto(ed, "numberedListItem"), () => prefixLines("1. "))} title="번호 목록">
         1. 번호
       </button>
-      <button type="button" onClick={() => format((c) => c.sinkListItem("listItem"), () => prefixLines("   "))} title="들여쓰기 (Tab)">
+      <button
+        type="button"
+        onClick={() => format((ed) => ed.canNestBlock() && ed.nestBlock(), () => prefixLines("   "))}
+        title="들여쓰기 (Tab) — 위 블록 안으로"
+      >
         → 들여쓰기
       </button>
-      <button type="button" onClick={() => format((c) => c.liftListItem("listItem"), () => undefined)} title="내어쓰기 (Shift+Tab)" disabled={!isRich}>
+      <button
+        type="button"
+        onClick={() => format((ed) => ed.canUnnestBlock() && ed.unnestBlock(), () => undefined)}
+        title="내어쓰기 (Shift+Tab)"
+        disabled={!isRich}
+      >
         ← 내어쓰기
       </button>
-      <button type="button" onClick={() => format((c) => c.toggleBlockquote(), () => prefixLines("> "))} title="인용">
+      <button type="button" onClick={() => format((ed) => turnInto(ed, "quote"), () => prefixLines("> "))} title="인용">
         ❝ 인용
       </button>
-      <button type="button" onClick={() => (isRich ? rich.current?.setLink() : insert("[", "](https://)", "링크 글자"))} title="링크">
+      <button type="button" onClick={() => format(addLink, () => insert("[", "](https://)", "링크 글자"))} title="링크">
         링크
       </button>
       <button type="button" onClick={() => picker.current?.click()} disabled={busy} title="사진">
@@ -827,11 +918,12 @@ function Editor({
             </div>
           )}
           {isRich ? (
-            <RichEditor
-              ref={rich}
+            <BlockEditor
               value={post.body}
               resolve={resolveSrc}
-              placeholder={'여기에 쓰세요. "## " 소제목, "- " 목록, "1. " 번호, \'" \' 인용 — 노션처럼 바로 바뀝니다.'}
+              upload={uploadForEditor}
+              pickCarousel={pickCarousel}
+              onReady={onEditorReady}
               onChange={(markdown) => update({ body: markdown })}
             />
           ) : (
