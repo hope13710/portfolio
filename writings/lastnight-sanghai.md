@@ -1,6 +1,7 @@
 ---
 title: 251026 상하이에서의 마지막 밤
-date: 2026-12-02
+date: 2025-10-26
+summary: 2025/10/24-27 다소 즉흥적으로 떠난 상하이 여행 중 느낀 점
 location: Sanghai
 tags: 창업
 lang: ko
