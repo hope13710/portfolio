@@ -2204,6 +2204,8 @@ html:has(.admin-page) {
 
 .admin-fields label {
   display: grid;
+  /* Grid items default to their content's width; let fields shrink to their column. */
+  min-width: 0;
   gap: 6px;
   font-size: 13px;
   font-weight: 600;
@@ -2732,4 +2734,30 @@ html:has(.admin-page) {
     min-width: 0;
     font-size: 13px;
   }
+}
+
+/* Date and select: same height and look in every browser. Safari otherwise gives the date field
+   a fixed minimum width (it ran under the language box) and its own height. */
+.admin-fields input[type="date"].admin-input,
+.admin-fields select.admin-input {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  min-width: 0;
+  height: 46px;
+  line-height: normal;
+  text-align: left;
+}
+
+.admin-fields input[type="date"].admin-input::-webkit-date-and-time-value {
+  text-align: left;
+  margin: 0;
+}
+
+.admin-fields select.admin-input {
+  padding-right: 36px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238d8d96' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
 }
