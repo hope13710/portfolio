@@ -3056,3 +3056,58 @@ html:has(.admin-page) {
 .bn-suggestion-menu-item[aria-selected="true"] * {
   color: inherit;
 }
+
+/* ───────── Nesting as in Notion ───────── */
+/* No vertical guide line beside indented blocks (it read as a quote); indentation alone shows the level. */
+.block-editor .bn-block-group .bn-block-group .bn-block-outer::before {
+  display: none !important;
+}
+
+/* Bullets by level: ● → ○ → ■, then again from ●, drawn at the size the published page uses. */
+.block-editor [data-content-type="bulletListItem"] {
+  --bn-bullet-marker: "●";
+}
+
+.block-editor [data-content-type="bulletListItem"] ~ .bn-block-group [data-content-type="bulletListItem"] {
+  --bn-bullet-marker: "○";
+}
+
+.block-editor [data-content-type="bulletListItem"] ~ .bn-block-group [data-content-type="bulletListItem"] ~ .bn-block-group [data-content-type="bulletListItem"] {
+  --bn-bullet-marker: "■";
+}
+
+.block-editor [data-content-type="bulletListItem"] ~ .bn-block-group [data-content-type="bulletListItem"] ~ .bn-block-group [data-content-type="bulletListItem"] ~ .bn-block-group [data-content-type="bulletListItem"] {
+  --bn-bullet-marker: "●";
+}
+
+.block-editor [data-content-type="bulletListItem"] ~ .bn-block-group [data-content-type="bulletListItem"] ~ .bn-block-group [data-content-type="bulletListItem"] ~ .bn-block-group [data-content-type="bulletListItem"] ~ .bn-block-group [data-content-type="bulletListItem"] {
+  --bn-bullet-marker: "○";
+}
+
+/* A smaller symbol, centred on the first line of the item (editor text is 16px at 1.7 line height). */
+.block-editor [data-content-type="bulletListItem"]::before {
+  font-size: 8px;
+  height: 27px;
+  line-height: 27px;
+  align-items: center;
+}
+
+.writing-body ul {
+  list-style-type: disc;
+}
+
+.writing-body ul ul {
+  list-style-type: circle;
+}
+
+.writing-body ul ul ul {
+  list-style-type: square;
+}
+
+.writing-body ul ul ul ul {
+  list-style-type: disc;
+}
+
+.writing-body ul ul ul ul ul {
+  list-style-type: circle;
+}
