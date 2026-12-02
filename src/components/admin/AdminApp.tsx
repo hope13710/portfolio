@@ -18,6 +18,7 @@ import {
   saveToken,
   verify,
   writeFile,
+  writeFiles,
 } from "@/lib/github";
 import { type PostMeta, SLUG_PATTERN, coverOf, parsePost, parseTags, renderBody, serializePost } from "@/lib/post-format";
 
@@ -414,14 +415,33 @@ function Editor({
   const stamp = () => `${post.slug || "post"}-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`;
 
   /** Uploads a picture (scaled down) and returns its address on the site. */
-  const putImage = async (file: File) => {
-    const { base64, blob } = await shrink(file);
-    const name = `${stamp()}.jpg`;
-    await writeFile(token, `${IMAGES_DIR}/${name}`, base64, `Writings: add picture ${name}`);
-    const sitePath = `/writings/images/${name}`;
-    rememberLocal(sitePath, URL.createObjectURL(blob));
-    return sitePath;
+  /**
+   * Scales pictures down, uploads them together in one commit, and returns their site addresses.
+   * Progress goes to the status line, which stays on screen while scrolling.
+   */
+  const putImages = async (files: File[]) => {
+    const many = files.length > 1;
+    const prepared: { path: string; base64: string; blob: Blob }[] = [];
+    for (const [i, file] of files.entries()) {
+      onStatus({ kind: "info", text: many ? `사진 준비 중… (${i + 1}/${files.length})` : "사진 준비 중…" });
+      const { base64, blob } = await shrink(file);
+      const name = `${stamp()}.jpg`;
+      prepared.push({ path: `${IMAGES_DIR}/${name}`, base64, blob });
+    }
+    await writeFiles(
+      token,
+      prepared,
+      `Writings: add ${many ? `${files.length} pictures` : "picture"} for ${post.slug || "a post"}`,
+      (done, total) => onStatus({ kind: "info", text: many ? `사진 올리는 중… (${done}/${total})` : "사진 올리는 중…" }),
+    );
+    return prepared.map(({ path, blob }) => {
+      const sitePath = path.replace(/^public/, "");
+      rememberLocal(sitePath, URL.createObjectURL(blob));
+      return sitePath;
+    });
   };
+
+  const putImage = async (file: File) => (await putImages([file]))[0];
 
   const run = async (working: string, task: () => Promise<string>) => {
     setBusy(true);
@@ -458,11 +478,7 @@ function Editor({
 
   const uploadCarousel = (files: File[]) =>
     run(`사진 ${files.length}장을 올리는 중…`, async () => {
-      const paths: string[] = [];
-      for (const [i, file] of files.entries()) {
-        onStatus({ kind: "info", text: `사진을 올리는 중… (${i + 1}/${files.length})` });
-        paths.push(await putImage(file));
-      }
+      const paths = await putImages(files);
       if (isRich) rich.current?.insertCarousel(paths);
       else {
         collapse();
@@ -887,7 +903,7 @@ async function shrink(file: File): Promise<{ base64: string; blob: Blob }> {
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
   const blob = await new Promise<Blob>((resolve, reject) =>
-    canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("사진을 변환하지 못했습니다."))), "image/jpeg", 0.85),
+    canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("사진을 변환하지 못했습니다."))), "image/jpeg", 0.8),
   );
   return { base64: await toBase64(blob), blob };
 }

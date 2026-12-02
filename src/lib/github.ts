@@ -116,3 +116,54 @@ function decodeBase64(base64: string) {
   const binary = atob(base64.replace(/\n/g, ""));
   return new TextDecoder().decode(Uint8Array.from(binary, (c) => c.charCodeAt(0)));
 }
+
+/**
+ * Writes several files in ONE commit: uploads their contents in parallel (a few at a time),
+ * then makes a single commit on the branch. Much faster than one commit per file for a batch
+ * of photos, and the site deploys once. Retries if the branch moved meanwhile (e.g. another save).
+ */
+export async function writeFiles(
+  token: string,
+  files: { path: string; base64: string }[],
+  message: string,
+  onProgress?: (done: number, total: number) => void,
+) {
+  const blobs: string[] = new Array(files.length);
+  let done = 0;
+  let next = 0;
+  const worker = async () => {
+    while (next < files.length) {
+      const i = next++;
+      const blob = await call<{ sha: string }>(token, "/git/blobs", {
+        method: "POST",
+        body: JSON.stringify({ content: files[i].base64, encoding: "base64" }),
+      });
+      blobs[i] = blob.sha;
+      onProgress?.(++done, files.length);
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(3, files.length) }, worker));
+
+  for (let attempt = 0; ; attempt++) {
+    const ref = await call<{ object: { sha: string } }>(token, `/git/ref/heads/${REPO.branch}`);
+    const parent = await call<{ tree: { sha: string } }>(token, `/git/commits/${ref.object.sha}`);
+    const tree = await call<{ sha: string }>(token, "/git/trees", {
+      method: "POST",
+      body: JSON.stringify({
+        base_tree: parent.tree.sha,
+        tree: files.map((f, i) => ({ path: f.path, mode: "100644", type: "blob", sha: blobs[i] })),
+      }),
+    });
+    const commit = await call<{ sha: string }>(token, "/git/commits", {
+      method: "POST",
+      body: JSON.stringify({ message, tree: tree.sha, parents: [ref.object.sha] }),
+    });
+    try {
+      await call(token, `/git/refs/heads/${REPO.branch}`, { method: "PATCH", body: JSON.stringify({ sha: commit.sha }) });
+      return;
+    } catch (error) {
+      // 422: the branch moved since we read it; build the commit again on top of the new one.
+      if (!(error instanceof GitHubError && error.status === 422) || attempt >= 2) throw error;
+    }
+  }
+}

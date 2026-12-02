@@ -2938,3 +2938,18 @@ html:has(.admin-page) {
 .admin-editor.is-typing {
   padding-bottom: 80px;
 }
+
+/* Upload progress and messages stay on screen while scrolling the editor. */
+.admin-status {
+  position: sticky;
+  top: calc(var(--header-h) + 8px);
+  z-index: 6;
+  box-shadow: 0 6px 16px -10px rgba(0, 0, 0, 0.3);
+}
+
+.admin-status-info {
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
