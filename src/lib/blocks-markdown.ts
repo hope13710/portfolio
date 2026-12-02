@@ -304,7 +304,12 @@ function mediaBlock(token: Tokens.Paragraph): Block | null {
   const only = (token.tokens ?? []).filter((t) => !(t.type === "text" && !(t as Tokens.Text).text.trim()));
   if (only.length !== 1 || only[0].type !== "image") return null;
   const img = only[0] as Tokens.Image;
-  return { type: VIDEO_FILE.test(img.href) ? "video" : "image", props: { url: img.href, caption: decode(img.text || "") } };
+  // "사진 설명" was the old editor's placeholder, never a real caption.
+  const caption = decode(img.text || "").trim();
+  return {
+    type: VIDEO_FILE.test(img.href) ? "video" : "image",
+    props: { url: img.href, caption: caption === "사진 설명" ? "" : caption },
+  };
 }
 
 function tokensToBlocks(tokens: Token[]): Block[] {

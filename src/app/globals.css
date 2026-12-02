@@ -3111,3 +3111,30 @@ html:has(.admin-page) {
 .writing-body ul ul ul ul ul {
   list-style-type: circle;
 }
+
+/* Picture captions (the description under a picture) */
+.post-figure {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.post-figure figcaption {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* Block selection: hidden while the editor isn't in use, and in the site's accent when it is. */
+.block-editor .bn-editor:not(:focus) .ProseMirror-selectednode::after,
+.block-editor .bn-editor:not(:focus) .ProseMirror-selectednode > *::after,
+.block-editor .bn-editor:not(:focus) .ProseMirror-selectednode > .bn-block-content > *::after {
+  display: none !important;
+}
+
+.block-editor .bn-block-content.ProseMirror-selectednode > *::after,
+.block-editor .ProseMirror-selectednode > .bn-block-content > *::after {
+  background-color: var(--accent-soft) !important;
+  box-shadow: inset 0 0 0 2px var(--accent) !important;
+  border-radius: 8px;
+}

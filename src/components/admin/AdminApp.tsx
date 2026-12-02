@@ -528,7 +528,7 @@ function Editor({
       if (isRich) insertBlock({ type: "image", props: { url: path } });
       else {
         collapse();
-        insert(`\n![`, `](${path})\n`, "사진 설명", true);
+        insert(`\n![`, `](${path})\n`, "", true);
       }
       return "사진을 올렸습니다. 글을 저장하면 함께 반영됩니다.";
     });

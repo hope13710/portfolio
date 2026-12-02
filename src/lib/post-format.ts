@@ -129,6 +129,10 @@ export function renderBody(body: string, basePath: string) {
 
   const html = marked
     .parse(text, { async: false })
+    // A picture on its own line with a description shows it underneath, as the editor (and Notion) does.
+    .replace(/<p>(<img src="[^"]+" alt="([^"]+)"[^>]*>)<\/p>/g, (_, img: string, alt: string) =>
+      VIDEO_FILE.test(img) ? `<p>${img}</p>` : `<figure class="post-figure">${img}<figcaption>${alt}</figcaption></figure>`,
+    )
     // A "picture" that points at a video file becomes a video player.
     .replace(/<img src="([^"]+)" alt="([^"]*)"[^>]*>/g, (tag, src: string, alt: string) =>
       VIDEO_FILE.test(src)
