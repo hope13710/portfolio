@@ -6,6 +6,8 @@ tags: 개인 메모
 lang: ko
 ---
 
+![](/writings/images/lessons-from-two-years-mx61qbvmbbd.jpg)
+
 ### **인생 = 게임이다.**
 
 :::indent
