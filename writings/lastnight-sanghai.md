@@ -1,7 +1,7 @@
 ---
 title: 251026 상하이에서의 마지막 밤
 date: 2025-10-26
-summary: 2025/10/24-27 중국의 AI 파워에 관한 책을 읽고 떠난 여행
+summary: 2025/10/24-27 리카이푸의 <AI 슈퍼파워>를 읽고
 location: Sanghai
 tags: 창업
 lang: ko
