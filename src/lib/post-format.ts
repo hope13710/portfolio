@@ -105,16 +105,35 @@ function embedUrl(url: string) {
   return null;
 }
 
+/**
+ * Carousel frame, as on Instagram: every slide shares one shape. ":::carousel 4:5" fixes it;
+ * with no ratio the first photo decides, kept between 4:5 (portrait) and 1.91:1 (landscape).
+ */
+export const CAROUSEL_RATIOS = ["", "1:1", "4:5", "16:9"] as const;
+export const clampRatio = (r: number) => Math.min(1.91, Math.max(0.8, r));
+export function ratioValue(ratio: string): number | null {
+  const m = ratio.trim().match(/^(\d+(?:\.\d+)?)(?:[:/](\d+(?:\.\d+)?))?$/);
+  if (!m) return null;
+  const value = m[2] ? Number(m[1]) / Number(m[2]) : Number(m[1]);
+  return Number.isFinite(value) && value > 0 ? value : null;
+}
+
 /** Markdown (with the additions above) to HTML for the site and the admin preview. */
 export function renderBody(body: string, basePath: string) {
   const text = body
     .replace(/\r\n/g, "\n")
     // Carousel blocks become raw HTML, which Markdown passes through untouched.
-    .replace(/^:::carousel[ \t]*\n([\s\S]*?)\n:::[ \t]*$/gm, (_, inner: string) => {
+    .replace(/^:::carousel[ \t]*([^\n]*)\n([\s\S]*?)\n:::[ \t]*$/gm, (_, ratio: string, inner: string) => {
       const slides = [...inner.matchAll(/!\[([^\]]*)\]\(([^)\s]+)\)/g)]
-        .map(([, alt, src]) => `<figure><img src="${escapeAttr(src)}" alt="${escapeAttr(alt)}" loading="lazy"></figure>`)
+        .map(
+          ([, alt, src], i) =>
+            `<figure><img src="${escapeAttr(src)}" alt="${escapeAttr(alt)}"${i ? ' loading="lazy"' : ""} draggable="false"></figure>`,
+        )
         .join("");
-      return slides ? `\n<div class="post-carousel">${slides}</div>\n` : "";
+      const value = ratioValue(ratio);
+      // No ratio given: the first photo sets it once loaded (PostEnhancer); until then a 4:5 frame.
+      const frame = value ? ` style="--ratio: ${value.toFixed(4)}" data-ratio="fixed"` : "";
+      return slides ? `\n<div class="post-carousel"${frame}>${slides}</div>\n` : "";
     })
     // Notion-style indented blocks: ":::indent … :::" becomes an indented area (nesting allowed).
     .replace(/^([ \t]*):::indent[ \t]*$/gm, '$1<div class="post-indent">\n')

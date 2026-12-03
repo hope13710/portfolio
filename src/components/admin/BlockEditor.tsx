@@ -7,10 +7,11 @@ import { BlockNoteSchema, defaultBlockSpecs, filterSuggestionItems, insertOrUpda
 import { SuggestionMenu } from "@blocknote/core/extensions";
 import { ko } from "@blocknote/core/locales";
 import { SuggestionMenuController, createReactBlockSpec, getDefaultReactSlashMenuItems, useCreateBlockNote } from "@blocknote/react";
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import { type Block, blocksToMarkdown, markdownToBlocks } from "@/lib/blocks-markdown";
 import { useHtmlAttr } from "@/lib/html-attr";
+import { CAROUSEL_RATIOS, clampRatio, ratioValue } from "@/lib/post-format";
 
 /**
  * Notion-style block editor: every line is a block with a drag handle and "+" on hover, "/" opens the
@@ -21,6 +22,8 @@ import { useHtmlAttr } from "@/lib/html-attr";
 
 // Pictures in posts are written as /writings/images/…; the editor needs a loadable address for them.
 let resolveSrc: (src: string) => string = (s) => s;
+// Asks for more photos and uploads them (set by the editor; used by the carousel's "+").
+let pickPhotos: () => Promise<string[]> = async () => [];
 
 function embedSrc(url: string) {
   const yt = url.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/);
@@ -38,22 +41,134 @@ const parseSrcs = (v: string) => {
   }
 };
 
-const Carousel = createReactBlockSpec(
-  { type: "carousel", propSchema: { srcs: { default: "[]" } }, content: "none" },
-  {
-    render: ({ block }) => {
-      const srcs = parseSrcs(block.props.srcs);
-      return (
-        <div className="rich-carousel" contentEditable={false}>
-          {srcs.map((src) => (
-            // eslint-disable-next-line @next/next/no-img-element -- uploaded picture preview
-            <img key={src} src={resolveSrc(src)} alt="" />
+const RATIO_LABEL: Record<string, string> = { "": "원본", "1:1": "1:1", "4:5": "4:5", "16:9": "16:9" };
+
+/**
+ * The carousel as Instagram shows it while you post: one frame for every photo (the first photo's
+ * shape, or a ratio you pick), swipe or arrows to look through, and a strip to reorder, remove or add.
+ */
+function CarouselBlock({ block, editor }: { block: { props: { srcs: string; ratio: string } }; editor: { updateBlock: (b: unknown, u: unknown) => void; removeBlocks: (b: unknown[]) => void } }) {
+  const srcs = parseSrcs(block.props.srcs);
+  const ratio = block.props.ratio || "";
+  const [index, setIndex] = useState(0);
+  const [natural, setNatural] = useState<number | null>(null);
+  const track = useRef<HTMLDivElement>(null);
+  const frame = ratioValue(ratio) ?? natural ?? 0.8;
+  const current = Math.min(index, srcs.length - 1);
+
+  const save = (next: { srcs?: string[]; ratio?: string }) =>
+    editor.updateBlock(block, { props: { srcs: JSON.stringify(next.srcs ?? srcs), ratio: next.ratio ?? ratio } });
+  const go = (i: number) => {
+    const el = track.current;
+    if (el) el.scrollTo({ left: i * el.clientWidth, behavior: "smooth" });
+    setIndex(i);
+  };
+  const move = (delta: number) => {
+    const to = current + delta;
+    if (to < 0 || to >= srcs.length) return;
+    const list = [...srcs];
+    [list[current], list[to]] = [list[to], list[current]];
+    save({ srcs: list });
+    requestAnimationFrame(() => go(to));
+  };
+  const remove = () => {
+    const list = srcs.filter((_, i) => i !== current);
+    if (!list.length) editor.removeBlocks([block]);
+    else {
+      save({ srcs: list });
+      setIndex(Math.max(0, current - 1));
+    }
+  };
+  const add = async () => {
+    const more = await pickPhotos();
+    if (more.length) save({ srcs: [...srcs, ...more] });
+  };
+  // Buttons inside the editor shouldn't move the text cursor.
+  const keep = (e: React.MouseEvent) => e.preventDefault();
+
+  return (
+    <div className="carousel-editor" contentEditable={false}>
+      <div className="post-carousel-wrap">
+        <div
+          ref={track}
+          className="post-carousel"
+          style={{ "--ratio": frame } as React.CSSProperties}
+          onScroll={(e) => {
+            const el = e.currentTarget;
+            if (el.clientWidth) setIndex(Math.round(el.scrollLeft / el.clientWidth));
+          }}
+        >
+          {srcs.map((src, i) => (
+            <figure key={src}>
+              {/* eslint-disable-next-line @next/next/no-img-element -- uploaded picture preview */}
+              <img
+                src={resolveSrc(src)}
+                alt=""
+                draggable={false}
+                onLoad={i === 0 ? (e) => setNatural(clampRatio(e.currentTarget.naturalWidth / e.currentTarget.naturalHeight)) : undefined}
+              />
+            </figure>
           ))}
-          <span>캐러셀 · {srcs.length}장</span>
         </div>
-      );
-    },
-  },
+        {srcs.length > 1 && (
+          <>
+            <span className="post-carousel-count">
+              {current + 1}/{srcs.length}
+            </span>
+            <button type="button" className="post-carousel-btn post-carousel-prev" aria-label="이전" onMouseDown={keep} onClick={() => go(current - 1)} disabled={current === 0}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+            </button>
+            <button type="button" className="post-carousel-btn post-carousel-next" aria-label="다음" onMouseDown={keep} onClick={() => go(current + 1)} disabled={current === srcs.length - 1}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+            </button>
+            <div className="post-carousel-dots" aria-hidden="true">
+              {srcs.map((src, i) => (
+                <span key={src} data-on={i === current ? "" : undefined} />
+              ))}
+            </div>
+          </>
+        )}
+      </div>
+
+      <div className="carousel-tools">
+        <div className="carousel-ratios" role="group" aria-label="비율">
+          {CAROUSEL_RATIOS.map((r) => (
+            <button key={r} type="button" aria-pressed={ratio === r} onMouseDown={keep} onClick={() => save({ ratio: r })}>
+              {RATIO_LABEL[r]}
+            </button>
+          ))}
+        </div>
+        <div className="carousel-order">
+          <button type="button" onMouseDown={keep} onClick={() => move(-1)} disabled={current === 0} title="앞으로">
+            ←
+          </button>
+          <button type="button" onMouseDown={keep} onClick={() => move(1)} disabled={current === srcs.length - 1} title="뒤로">
+            →
+          </button>
+          <button type="button" className="carousel-remove" onMouseDown={keep} onClick={remove} title="이 사진 빼기">
+            빼기
+          </button>
+        </div>
+      </div>
+
+      <div className="carousel-thumbs">
+        {srcs.map((src, i) => (
+          <button key={src} type="button" aria-current={i === current} onMouseDown={keep} onClick={() => go(i)} title={`${i + 1}번째 사진`}>
+            {/* eslint-disable-next-line @next/next/no-img-element -- thumbnail */}
+            <img src={resolveSrc(src)} alt="" draggable={false} />
+          </button>
+        ))}
+        <button type="button" className="carousel-add" onMouseDown={keep} onClick={add} title="사진 추가">
+          +
+        </button>
+      </div>
+    </div>
+  );
+}
+
+const Carousel = createReactBlockSpec(
+  { type: "carousel", propSchema: { srcs: { default: "[]" }, ratio: { default: "" } }, content: "none" },
+  { render: ({ block, editor }) => <CarouselBlock block={block as never} editor={editor as never} /> },
 );
 
 const Embed = createReactBlockSpec(
@@ -97,6 +212,7 @@ export type BlockEditorProps = {
 
 export default function BlockEditor({ value, onChange, resolve, upload, pickCarousel, onReady }: BlockEditorProps) {
   resolveSrc = resolve;
+  pickPhotos = pickCarousel;
   const theme = useHtmlAttr("theme", "light") as "light" | "dark";
   const initial = useMemo(() => markdownToBlocks(value), []); // eslint-disable-line react-hooks/exhaustive-deps
 

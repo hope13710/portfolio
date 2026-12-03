@@ -130,7 +130,8 @@ function blockBody(block: Block): string {
       return props.url ? `![${escapeText(String(props.caption || ""))}](${props.url})` : "";
     case "carousel": {
       const srcs = parseList(props.srcs);
-      return srcs.length ? `:::carousel\n${srcs.map((s) => `![](${s})`).join("\n")}\n:::` : "";
+      const ratio = String(props.ratio || "").trim();
+      return srcs.length ? `:::carousel${ratio ? ` ${ratio}` : ""}\n${srcs.map((s) => `![](${s})`).join("\n")}\n:::` : "";
     }
     case "embed":
       return String(props.url || "");
@@ -212,9 +213,10 @@ export function blocksToMarkdown(blocks: Block[]): string {
 function protect(markdown: string) {
   return markdown
     .replace(/\r\n/g, "\n")
-    .replace(/^([ \t]*):::carousel[ \t]*\n([\s\S]*?)\n[ \t]*:::[ \t]*$/gm, (_, pad: string, inner: string) => {
+    .replace(/^([ \t]*):::carousel[ \t]*([^\n]*)\n([\s\S]*?)\n[ \t]*:::[ \t]*$/gm, (_, pad: string, ratio: string, inner: string) => {
       const srcs = [...inner.matchAll(/!\[[^\]]*\]\(([^)\s]+)\)/g)].map((m) => m[1]);
-      return `\n${pad}<div data-bn="carousel" data-v="${encodeURIComponent(JSON.stringify(srcs))}"></div>\n`;
+      const value = encodeURIComponent(JSON.stringify({ srcs, ratio: ratio.trim() }));
+      return `\n${pad}<div data-bn="carousel" data-v="${value}"></div>\n`;
     })
     // Blank lines around each marker: an HTML line would otherwise swallow the text right after it.
     .replace(/^([ \t]*):::indent[ \t]*$/gm, '\n$1<div data-bn="indent-open"></div>\n')
@@ -332,7 +334,10 @@ function tokensToBlocks(tokens: Token[]): Block[] {
         stack.push(parent.children);
       } else if (m.kind === "indent-close") {
         if (stack.length > 1) stack.pop();
-      } else if (m.kind === "carousel") here().push({ type: "carousel", props: { srcs: m.value } });
+      } else if (m.kind === "carousel") {
+        const { srcs, ratio } = JSON.parse(m.value) as { srcs: string[]; ratio: string };
+        here().push({ type: "carousel", props: { srcs: JSON.stringify(srcs), ratio } });
+      }
       else if (m.kind === "embed") here().push({ type: "embed", props: { url: m.value } });
       continue;
     }
