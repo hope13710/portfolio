@@ -955,6 +955,7 @@ function Editor({
       ) : (
         <article className="admin-preview" lang={post.meta.lang}>
           <h1 className="writing-title">{post.meta.title || "제목 없음"}</h1>
+          {post.meta.summary.trim() && <p className="writing-summary">{post.meta.summary}</p>}
           <p className="writing-date">
             {post.meta.date.replaceAll("-", ".")}
             {post.meta.location && (

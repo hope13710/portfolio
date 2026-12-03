@@ -52,6 +52,7 @@ export default async function PostPage({ params }: Props) {
             </Link>
           </p>
           <h1 className="writing-title">{post.title}</h1>
+          {post.summary && <p className="writing-summary">{post.summary}</p>}
           <p className="writing-date">
             <time dateTime={post.date}>{formatDate(post.date)}</time>
             {post.location && (

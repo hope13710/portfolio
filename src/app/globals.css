@@ -1846,6 +1846,18 @@ html:has(.writing-page) {
   text-wrap: balance;
 }
 
+/* The post's one-line summary, read as a subtitle under the title. */
+.writing-summary {
+  margin: 12px 0 0;
+  font-size: clamp(17px, 2vw, 19px);
+  line-height: 1.55;
+  font-weight: 450;
+  color: var(--muted);
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+  text-wrap: pretty;
+}
+
 .writing-date {
   display: block;
   margin-top: 12px;
