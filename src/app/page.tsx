@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 import { Frame, FrameCycle, FrameSlider } from "@/components/Frame";
 import { GalleryButton } from "@/components/GalleryButton";
@@ -20,10 +21,11 @@ const navItems = [
 
 export default function Home() {
   const lastNo = stages.length + 1;
+  const hasPosts = getPosts().length > 0;
 
   return (
     <>
-      <SiteHeader brandHref={`#${profileIntro.id}`} writings={getPosts().length > 0} />
+      <SiteHeader brandHref={`#${profileIntro.id}`} writings={hasPosts} />
 
       <StageNav items={navItems} />
 
@@ -195,13 +197,23 @@ export default function Home() {
                   ))}
                 </ul>
               </div>
-              <a className="contact-email" href={`mailto:${contact.email}`} data-reveal>
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <rect x="3" y="5" width="18" height="14" rx="2.5" />
-                  <path d="M4 7l8 6 8-6" />
-                </svg>
-                {contact.email}
-              </a>
+              <div className="contact-actions" data-reveal>
+                <a className="contact-email" href={`mailto:${contact.email}`}>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="14" rx="2.5" />
+                    <path d="M4 7l8 6 8-6" />
+                  </svg>
+                  {contact.email}
+                </a>
+                {hasPosts && (
+                  <Link className="contact-writings" href="/writings/">
+                    <T t={{ ko: "글 보러 가기", en: "Read my writings" }} />
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                  </Link>
+                )}
+              </div>
             </div>
 
             <figure className="stage-media contact-media" data-reveal>

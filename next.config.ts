@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-// GitHub Pages serves the site under /portfolio; Vercel serves it at the root.
+// On github.io the site lives under /portfolio; on the custom domain (and Vercel) at the root.
 // The deploy workflow sets NEXT_PUBLIC_BASE_PATH, so no change is needed when moving to Vercel.
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 

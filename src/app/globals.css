@@ -1065,11 +1065,54 @@ html[data-lang="en"] .intro-body {
 
 /* The one call to action: a pill in the same shape as the header controls and stage links,
    filled so it reads as the button to press. */
+/* Email (main action) and the way to the writings (secondary), side by side. */
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.contact-writings {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 17px 10px 20px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--fg);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.contact-writings svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.2s ease;
+}
+
+.contact-writings:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.contact-writings:hover svg {
+  transform: translateX(2px);
+}
+
 .contact-email {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  margin-top: 24px;
   padding: 11px 20px 11px 17px;
   border-radius: 999px;
   background: var(--fg);
@@ -1817,6 +1860,23 @@ html:has(.writing-page) {
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   color: var(--muted);
+}
+
+.not-found-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin: 40px 0 0;
+  font-size: 15px;
+}
+
+.not-found-links a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.not-found-links a:hover {
+  color: var(--accent);
 }
 
 .writing-back {
