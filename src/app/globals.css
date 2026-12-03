@@ -265,6 +265,11 @@ a {
   font-weight: 700;
 }
 
+.stage-nav-count i {
+  margin: 0 0.4em;
+  font-style: normal;
+}
+
 .stage-nav-count:hover {
   color: var(--fg);
 }
@@ -1306,7 +1311,8 @@ html.js .stage[data-active] [data-reveal] {
 
   .stage {
     place-items: start center;
-    padding: calc(var(--header-h) + 20px) calc(var(--gutter) + 14px) 40px var(--gutter);
+    /* Extra room on the right so the stage dots and the "1 / 6" counter never touch the text. */
+    padding: calc(var(--header-h) + 20px) calc(var(--gutter) + 30px) 40px var(--gutter);
   }
 
   .stage-inner {
@@ -1343,12 +1349,17 @@ html.js .stage[data-active] [data-reveal] {
   /* On phones the counter is the way into the list: a larger target with a hint of a frame. */
   .stage-nav-count {
     margin-top: 6px;
-    margin-right: 4px;
-    padding: 6px 7px;
+    margin-right: 3px;
+    padding: 5px 6px;
     border: 1px solid var(--line);
     border-radius: 999px;
     background: var(--bg);
     font-size: 10px;
+  }
+
+  /* A compact "1/6" on phones keeps the counter clear of the text column. */
+  .stage-nav-count i {
+    margin: 0 0.15em;
   }
 
   .stage-sheet-panel {

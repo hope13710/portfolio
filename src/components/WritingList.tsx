@@ -41,7 +41,8 @@ export function WritingList({ posts }: { posts: ListItem[] }) {
 
   return (
     <>
-      {tags.length > 0 && (
+      {/* Filtering only means something once posts carry two or more different tags. */}
+      {tags.length > 1 && (
         <div className="writing-tags writing-filter" role="group" aria-label="Tags">
           <button type="button" aria-pressed={tag === null} onClick={() => choose(null)}>
             <T t={{ ko: "전체", en: "All" }} />

@@ -64,7 +64,9 @@ export function StageNav({ items }: { items: Item[] }) {
         aria-label={`${active + 1} / ${items.length}`}
         onClick={() => sheet.current?.showModal()}
       >
-        <span>{active + 1}</span> / {items.length}
+        <span>{active + 1}</span>
+        <i>/</i>
+        {items.length}
       </button>
 
       <dialog
