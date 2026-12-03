@@ -57,6 +57,7 @@ const fileName = (slug: string, draft: boolean) => `${draft ? "_" : ""}${slug}.m
 
 function describe(error: unknown) {
   if (error instanceof GitHubError) {
+    if (error.status === 0) return error.message;
     if (error.status === 401) return "로그인 키가 맞지 않거나 만료되었습니다. 다시 로그인해 주세요.";
     if (error.status === 403) return `권한이 없습니다: ${error.message}`;
     if (error.status === 409) return "다른 곳에서 먼저 수정되었습니다. 목록으로 돌아가 다시 열어 주세요.";

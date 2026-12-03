@@ -40,16 +40,22 @@ export class GitHubError extends Error {
 }
 
 async function call<T>(token: string, path: string, init: RequestInit = {}): Promise<T> {
-  const res = await fetch(`${API}${path}`, {
-    ...init,
-    cache: "no-store",
-    headers: {
-      Accept: "application/vnd.github+json",
-      Authorization: `Bearer ${token}`,
-      "X-GitHub-Api-Version": "2022-11-28",
-      ...(init.body ? { "Content-Type": "application/json" } : {}),
-    },
-  });
+  let res: Response;
+  try {
+    res = await fetch(`${API}${path}`, {
+      ...init,
+      cache: "no-store",
+      headers: {
+        Accept: "application/vnd.github+json",
+        Authorization: `Bearer ${token}`,
+        "X-GitHub-Api-Version": "2022-11-28",
+        ...(init.body ? { "Content-Type": "application/json" } : {}),
+      },
+    });
+  } catch {
+    // The request never got an answer (Safari reports this as "Load failed").
+    throw new GitHubError("네트워크 연결이 끊겨 GitHub에 닿지 못했습니다. 잠시 뒤 다시 시도해 주세요.", 0);
+  }
   if (!res.ok) {
     let detail = "";
     try {
@@ -118,7 +124,7 @@ function decodeBase64(base64: string) {
 }
 
 /**
- * Writes several files in ONE commit: uploads their contents in parallel (a few at a time),
+ * Writes several files in ONE commit: uploads their contents one after another,
  * then makes a single commit on the branch. Much faster than one commit per file for a batch
  * of photos, and the site deploys once. Retries if the branch moved meanwhile (e.g. another save).
  */
@@ -128,21 +134,28 @@ export async function writeFiles(
   message: string,
   onProgress?: (done: number, total: number) => void,
 ) {
-  const blobs: string[] = new Array(files.length);
-  let done = 0;
-  let next = 0;
-  const worker = async () => {
-    while (next < files.length) {
-      const i = next++;
-      const blob = await call<{ sha: string }>(token, "/git/blobs", {
-        method: "POST",
-        body: JSON.stringify({ content: files[i].base64, encoding: "base64" }),
-      });
-      blobs[i] = blob.sha;
-      onProgress?.(++done, files.length);
+  // One file at a time: several large uploads at once get cut off on iPhone Safari ("Load failed").
+  // A dropped upload is retried a few times before giving up.
+  const blobs: string[] = [];
+  for (const [i, file] of files.entries()) {
+    for (let attempt = 1; ; attempt++) {
+      try {
+        const blob = await call<{ sha: string }>(token, "/git/blobs", {
+          method: "POST",
+          body: JSON.stringify({ content: file.base64, encoding: "base64" }),
+        });
+        blobs.push(blob.sha);
+        break;
+      } catch (error) {
+        const retriable =
+          error instanceof GitHubError &&
+          (error.status === 0 || error.status >= 500 || (error.status === 403 && /rate limit/i.test(error.message)));
+        if (!retriable || attempt >= 4) throw error;
+        await new Promise((r) => setTimeout(r, 1500 * attempt));
+      }
     }
-  };
-  await Promise.all(Array.from({ length: Math.min(3, files.length) }, worker));
+    onProgress?.(i + 1, files.length);
+  }
 
   for (let attempt = 0; ; attempt++) {
     const ref = await call<{ object: { sha: string } }>(token, `/git/ref/heads/${REPO.branch}`);
