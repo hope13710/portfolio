@@ -63,21 +63,86 @@ function CarouselBlock({ block, editor }: { block: { props: { srcs: string; rati
     if (el) el.scrollTo({ left: i * el.clientWidth, behavior: "smooth" });
     setIndex(i);
   };
-  const move = (delta: number) => {
-    const to = current + delta;
-    if (to < 0 || to >= srcs.length) return;
-    const list = [...srcs];
-    [list[current], list[to]] = [list[to], list[current]];
-    save({ srcs: list });
-    requestAnimationFrame(() => go(to));
-  };
-  const remove = () => {
-    const list = srcs.filter((_, i) => i !== current);
+  const remove = (at: number) => {
+    const list = srcs.filter((_, i) => i !== at);
     if (!list.length) editor.removeBlocks([block]);
     else {
       save({ srcs: list });
-      setIndex(Math.max(0, current - 1));
+      setIndex(Math.max(0, Math.min(current, list.length - 1)));
     }
+  };
+
+  /*
+   * Reordering, as in Instagram: press and hold a thumbnail (or drag it with a mouse), slide it to
+   * its new place, let go. A quick tap just shows that photo.
+   */
+  const strip = useRef<HTMLDivElement>(null);
+  const press = useRef<{ i: number; x: number; y: number; touch: boolean; timer?: number } | null>(null);
+  const [drag, setDrag] = useState<{ src: string; order: string[] } | null>(null);
+  const dragging = useRef(false);
+  const begin = (i: number) => {
+    dragging.current = true;
+    setDrag({ src: srcs[i], order: [...srcs] });
+    navigator.vibrate?.(12);
+  };
+  // While dragging on a phone, stop the page from scrolling under the finger.
+  useEffect(() => {
+    const el = strip.current;
+    if (!el) return;
+    const block = (e: TouchEvent) => dragging.current && e.preventDefault();
+    el.addEventListener("touchmove", block, { passive: false });
+    return () => el.removeEventListener("touchmove", block);
+  }, []);
+  const onDown = (e: React.PointerEvent, i: number) => {
+    const touch = e.pointerType !== "mouse";
+    press.current = { i, x: e.clientX, y: e.clientY, touch };
+    if (touch) press.current.timer = window.setTimeout(() => begin(i), 350);
+    try {
+      strip.current?.setPointerCapture(e.pointerId);
+    } catch {
+      // Not every pointer can be captured; moves still reach the strip.
+    }
+  };
+  const onMove = (e: React.PointerEvent) => {
+    const p = press.current;
+    if (!p) return;
+    if (!dragging.current) {
+      const moved = Math.hypot(e.clientX - p.x, e.clientY - p.y) > 8;
+      if (moved && p.touch) {
+        window.clearTimeout(p.timer); // a swipe, not a long press
+        press.current = null;
+      } else if (moved) begin(p.i);
+      return;
+    }
+    setDrag((d) => {
+      if (!d) return d;
+      const tiles = [...(strip.current?.querySelectorAll<HTMLElement>("[data-thumb]") ?? [])];
+      const others = d.order.filter((s) => s !== d.src);
+      let at = others.length;
+      for (let k = 0, j = 0; k < tiles.length; k++) {
+        if (tiles[k].dataset.thumb === d.src) continue;
+        const r = tiles[k].getBoundingClientRect();
+        if (e.clientX < r.left + r.width / 2) {
+          at = j;
+          break;
+        }
+        j++;
+      }
+      const order = [...others.slice(0, at), d.src, ...others.slice(at)];
+      return order.join() === d.order.join() ? d : { ...d, order };
+    });
+  };
+  const onUp = () => {
+    const p = press.current;
+    window.clearTimeout(p?.timer);
+    press.current = null;
+    if (dragging.current && drag) {
+      dragging.current = false;
+      const to = drag.order.indexOf(drag.src);
+      if (drag.order.join() !== srcs.join()) save({ srcs: drag.order });
+      setDrag(null);
+      requestAnimationFrame(() => go(to));
+    } else if (p) go(p.i);
   };
   const add = async () => {
     const more = await pickPhotos();
@@ -138,28 +203,47 @@ function CarouselBlock({ block, editor }: { block: { props: { srcs: string; rati
             </button>
           ))}
         </div>
-        <div className="carousel-order">
-          <button type="button" onMouseDown={keep} onClick={() => move(-1)} disabled={current === 0} title="앞으로">
-            ←
-          </button>
-          <button type="button" onMouseDown={keep} onClick={() => move(1)} disabled={current === srcs.length - 1} title="뒤로">
-            →
-          </button>
-          <button type="button" className="carousel-remove" onMouseDown={keep} onClick={remove} title="이 사진 빼기">
-            빼기
-          </button>
-        </div>
+        <span className="carousel-hint">{typeof window !== "undefined" && matchMedia("(pointer: coarse)").matches ? "길게 눌러 순서 바꾸기" : "끌어서 순서 바꾸기"}</span>
       </div>
 
-      <div className="carousel-thumbs">
-        {srcs.map((src, i) => (
-          <button key={src} type="button" aria-current={i === current} onMouseDown={keep} onClick={() => go(i)} title={`${i + 1}번째 사진`}>
+      <div
+        ref={strip}
+        className={`carousel-thumbs${drag ? " is-dragging" : ""}`}
+        onPointerMove={onMove}
+        onPointerUp={onUp}
+        onPointerCancel={onUp}
+      >
+        {(drag ? drag.order : srcs).map((src, i) => (
+          <div
+            key={src}
+            data-thumb={src}
+            role="button"
+            tabIndex={0}
+            className={`carousel-thumb${drag?.src === src ? " is-lifted" : ""}`}
+            aria-current={!drag && i === current}
+            aria-label={`${i + 1}번째 사진`}
+            onPointerDown={(e) => onDown(e, i)}
+            onKeyDown={(e) => e.key === "Enter" && go(i)}
+            onContextMenu={(e) => e.preventDefault()}
+          >
             {/* eslint-disable-next-line @next/next/no-img-element -- thumbnail */}
             <img src={resolveSrc(src)} alt="" draggable={false} />
-          </button>
+            {!drag && i === current && (
+              <button
+                type="button"
+                className="carousel-thumb-remove"
+                aria-label="이 사진 빼기"
+                onPointerDown={(e) => e.stopPropagation()}
+                onMouseDown={keep}
+                onClick={() => remove(i)}
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
+              </button>
+            )}
+          </div>
         ))}
-        <button type="button" className="carousel-add" onMouseDown={keep} onClick={add} title="사진 추가">
-          +
+        <button type="button" className="carousel-add" onMouseDown={keep} onClick={add} title="사진 추가" aria-label="사진 추가">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14" /></svg>
         </button>
       </div>
     </div>

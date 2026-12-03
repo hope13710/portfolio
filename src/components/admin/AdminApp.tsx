@@ -4,6 +4,8 @@ import dynamic from "next/dynamic";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 import type { Editor as BlockEditorInstance } from "@/components/admin/BlockEditor";
+import { Icon, type IconName } from "@/components/admin/Icon";
+import { PostEnhancer } from "@/components/PostEnhancer";
 import { PinIcon } from "@/components/PinIcon";
 import {
   GitHubError,
@@ -77,6 +79,12 @@ export function AdminApp() {
   const [rows, setRows] = useState<Row[] | null>(null);
   const [editing, setEditing] = useState<Draft | null>(null);
   const [status, setStatus] = useState<{ kind: "info" | "error" | "ok"; text: string } | null>(null);
+  // Success messages fade away on their own, like Notion's; errors and progress stay.
+  useEffect(() => {
+    if (status?.kind !== "ok") return;
+    const t = window.setTimeout(() => setStatus((s) => (s === status ? null : s)), 3200);
+    return () => window.clearTimeout(t);
+  }, [status]);
 
   // Read the saved token after mount (localStorage is not available while rendering on the server).
   useEffect(() => setToken(loadToken()), []);
@@ -150,15 +158,17 @@ export function AdminApp() {
 
   return (
     <div className="admin">
-      <header className="admin-bar">
-        <a className="brand" href={`${BASE}/`}>
-          JUYEONG KANG
-        </a>
-        <span className="admin-bar-title">Writings 관리</span>
-        <button type="button" className="admin-text-btn" onClick={signOut}>
-          로그아웃
-        </button>
-      </header>
+      {!editing && (
+        <header className="admin-bar">
+          <a className="brand" href={`${BASE}/`}>
+            JUYEONG KANG
+          </a>
+          <span className="admin-bar-title">Writings 관리</span>
+          <button type="button" className="admin-text-btn" onClick={signOut}>
+            로그아웃
+          </button>
+        </header>
+      )}
 
       {status && (
         <p className={`admin-status admin-status-${status.kind}`} role={status.kind === "error" ? "alert" : "status"}>
@@ -300,6 +310,13 @@ function Editor({
   const [post, setPost] = useState(initial);
   // "write" is the Notion-style editor; "markdown" shows the same text as raw Markdown.
   const [tab, setTab] = useState<"write" | "markdown" | "preview">("write");
+  const [menuOpen, setMenuOpen] = useState(false);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const close = (e: MouseEvent) => !(e.target as HTMLElement).closest(".ad-menu") && setMenuOpen(false);
+    document.addEventListener("mousedown", close);
+    return () => document.removeEventListener("mousedown", close);
+  }, [menuOpen]);
   const blocks = useRef<BlockEditorInstance | null>(null);
   const onEditorReady = useCallback((editor: BlockEditorInstance) => {
     blocks.current = editor;
@@ -648,263 +665,263 @@ function Editor({
     }
   };
 
-  const toolButtons = (
+  // Rendered once, outside any toolbar, so a picker never disappears while it is open.
+  const filePickers = (
     <>
-      {isRich && (
-        <button
-          type="button"
-          className="admin-tool-plus"
-          onClick={() => {
-            const ed = blocks.current;
-            if (ed) void import("@/components/admin/BlockEditor").then((m) => m.openBlockMenu(ed));
-          }}
-          title="블록 추가 (/)"
-        >
-          +
-        </button>
-      )}
-      <button type="button" onClick={() => format((ed) => turnInto(ed, "heading", { level: 1 }), () => prefixLines("## "))} title="제목">
-        H
-      </button>
-      <button type="button" onClick={() => format((ed) => ed.toggleStyles({ bold: true }), () => insert("**", "**", "굵게"))} title="굵게">
-        <b>B</b>
-      </button>
-      <button type="button" onClick={() => format((ed) => ed.toggleStyles({ italic: true }), () => insert("*", "*", "기울임"))} title="기울임">
-        <i>I</i>
-      </button>
-      <button type="button" onClick={() => format((ed) => turnInto(ed, "bulletListItem"), () => prefixLines("- "))} title="글머리 목록">
-        • 목록
-      </button>
-      <button type="button" onClick={() => format((ed) => turnInto(ed, "numberedListItem"), () => prefixLines("1. "))} title="번호 목록">
-        1. 번호
-      </button>
-      <button
-        type="button"
-        onClick={() => format((ed) => ed.canNestBlock() && ed.nestBlock(), () => prefixLines("   "))}
-        title="들여쓰기 (Tab) — 위 블록 안으로"
-      >
-        → 들여쓰기
-      </button>
-      <button
-        type="button"
-        onClick={() => format((ed) => ed.canUnnestBlock() && ed.unnestBlock(), () => undefined)}
-        title="내어쓰기 (Shift+Tab)"
-        disabled={!isRich}
-      >
-        ← 내어쓰기
-      </button>
-      <button type="button" onClick={() => format((ed) => turnInto(ed, "quote"), () => prefixLines("> "))} title="인용">
-        ❝ 인용
-      </button>
-      <button type="button" onClick={() => format(addLink, () => insert("[", "](https://)", "링크 글자"))} title="링크">
-        링크
-      </button>
-      <button type="button" onClick={() => picker.current?.click()} disabled={busy} title="사진">
-        사진
-      </button>
-      <button type="button" onClick={() => carouselPicker.current?.click()} disabled={busy} title="사진 여러 장을 넘겨보기로">
-        캐러셀
-      </button>
-      <button type="button" onClick={() => videoPicker.current?.click()} disabled={busy} title={`영상 파일 (${MAX_VIDEO_MB}MB까지)`}>
-        영상 파일
-      </button>
-      <button type="button" onClick={addVideoLink} title="YouTube·Vimeo 링크">
-        영상 링크
-      </button>
+      <input
+        ref={picker}
+        type="file"
+        accept="image/*"
+        hidden
+        onChange={(e) => {
+          const file = e.target.files?.[0];
+          e.target.value = "";
+          if (file) void uploadImage(file);
+        }}
+      />
+      <input
+        ref={carouselPicker}
+        type="file"
+        accept="image/*"
+        multiple
+        hidden
+        onChange={(e) => {
+          const files = [...(e.target.files ?? [])];
+          e.target.value = "";
+          if (files.length) void uploadCarousel(files);
+        }}
+      />
+      <input
+        ref={videoPicker}
+        type="file"
+        accept="video/mp4,video/webm,video/quicktime"
+        hidden
+        onChange={(e) => {
+          const file = e.target.files?.[0];
+          e.target.value = "";
+          if (file) void uploadVideo(file);
+        }}
+      />
     </>
   );
 
+  const leave = () => {
+    if (!dirty || window.confirm("저장하지 않은 내용이 있습니다. 나갈까요?")) {
+      onStatus(null);
+      onDone();
+    }
+  };
+
+  // Tools shown on the phone keyboard (and above the Markdown text), as icons like Notion's.
+  const tool = (icon: IconName, title: string, onClick: () => void, opts: { disabled?: boolean; className?: string } = {}) => (
+    <button type="button" title={title} aria-label={title} onClick={onClick} disabled={opts.disabled} className={opts.className}>
+      <Icon name={icon} />
+    </button>
+  );
+  const toolButtons = (
+    <>
+      {isRich &&
+        tool("plus", "블록 추가", () => {
+          const ed = blocks.current;
+          if (ed) void import("@/components/admin/BlockEditor").then((m) => m.openBlockMenu(ed));
+        }, { className: "ad-tool-strong" })}
+      {tool("heading", "제목", () => format((ed) => turnInto(ed, "heading", { level: 1 }), () => prefixLines("## ")))}
+      {tool("bold", "굵게", () => format((ed) => ed.toggleStyles({ bold: true }), () => insert("**", "**", "굵게")))}
+      {tool("italic", "기울임", () => format((ed) => ed.toggleStyles({ italic: true }), () => insert("*", "*", "기울임")))}
+      {tool("list", "글머리 목록", () => format((ed) => turnInto(ed, "bulletListItem"), () => prefixLines("- ")))}
+      {tool("numbered", "번호 목록", () => format((ed) => turnInto(ed, "numberedListItem"), () => prefixLines("1. ")))}
+      {tool("indent", "들여쓰기 (Tab)", () => format((ed) => ed.canNestBlock() && ed.nestBlock(), () => prefixLines("   ")))}
+      {tool("outdent", "내어쓰기 (Shift+Tab)", () => format((ed) => ed.canUnnestBlock() && ed.unnestBlock(), () => undefined), { disabled: !isRich })}
+      {tool("quote", "인용", () => format((ed) => turnInto(ed, "quote"), () => prefixLines("> ")))}
+      {tool("link", "링크", () => format(addLink, () => insert("[", "](https://)", "링크 글자")))}
+      <span className="ad-tool-sep" aria-hidden="true" />
+      {tool("image", "사진", () => picker.current?.click(), { disabled: busy })}
+      {tool("gallery", "캐러셀 (사진 여러 장)", () => carouselPicker.current?.click(), { disabled: busy })}
+      {tool("video", `영상 파일 (${MAX_VIDEO_MB}MB까지)`, () => videoPicker.current?.click(), { disabled: busy })}
+      {tool("play", "YouTube·Vimeo 영상", addVideoLink)}
+    </>
+  );
+  const keepFocus = (e: React.MouseEvent) => (e.target as HTMLElement).closest("button") && e.preventDefault();
+
+  const status = post.file ? (post.draft ? "임시저장" : "공개 중") : "새 글";
+  const publishLabel = post.file && !post.draft ? "업데이트" : "공개";
+  const secondaryLabel = post.draft || !post.file ? "임시저장" : "비공개로 전환";
+
+  const prop = (icon: IconName, label: string, value: React.ReactNode, wide = false) => (
+    <div className={`ad-prop${wide ? " ad-prop-wide" : ""}`}>
+      <span className="ad-prop-label">
+        <Icon name={icon} />
+        {label}
+      </span>
+      <div className="ad-prop-value">{value}</div>
+    </div>
+  );
+  const suggestions = knownTags.filter((t) => !parseTags(tagText).includes(t));
+
   return (
     <section className={`admin-editor${typing ? " is-typing" : ""}`}>
-      <div className="admin-editor-top">
-        <button
-          type="button"
-          className="admin-text-btn"
-          onClick={() => {
-            if (!dirty || window.confirm("저장하지 않은 내용이 있습니다. 나갈까요?")) {
-              onStatus(null);
-              onDone();
-            }
-          }}
-        >
-          ← 글 목록
-        </button>
-        <span className={`admin-badge${post.draft ? "" : " admin-badge-live"}`}>
-          {post.file ? (post.draft ? "임시저장" : "공개 중") : "새 글"}
-        </span>
-      </div>
-
+      {filePickers}
       <input
-        className="admin-title-input"
-        placeholder="제목"
-        value={post.meta.title}
-        onChange={(e) => updateMeta({ title: e.target.value })}
+        ref={coverPicker}
+        type="file"
+        accept="image/*"
+        hidden
+        onChange={(e) => {
+          const file = e.target.files?.[0];
+          e.target.value = "";
+          if (file) void uploadCover(file);
+        }}
       />
 
-      <div className="admin-fields">
-        <label>
-          <span>날짜</span>
-          <input type="date" className="admin-input" value={post.meta.date} onChange={(e) => updateMeta({ date: e.target.value })} />
-        </label>
-        <label>
-          <span>언어</span>
-          <select className="admin-input" value={post.meta.lang} onChange={(e) => updateMeta({ lang: e.target.value as "ko" | "en" })}>
+      {/* Top bar, as in Notion: back and where you are on the left; view, publish and ⋯ on the right. */}
+      <header className="ad-topbar">
+        <button type="button" className="ad-icon-btn" onClick={leave} aria-label="글 목록" title="글 목록">
+          <Icon name="back" />
+        </button>
+        <div className="ad-crumb">
+          <span className="ad-crumb-root">Writings</span>
+          <span aria-hidden="true">/</span>
+          <span className="ad-crumb-title">{post.meta.title || "제목 없음"}</span>
+          {dirty && <span className="ad-dot" title="저장 안 됨" aria-label="저장 안 됨" />}
+          <span className={`ad-state${post.file && !post.draft ? " ad-state-live" : ""}`}>
+            {dirty ? `${status} · 저장 안 됨` : status}
+          </span>
+        </div>
+        <div className="ad-views" role="tablist" aria-label="보기">
+          {(
+            [
+              ["write", "pencil", "편집"],
+              ["markdown", "code", "마크다운"],
+              ["preview", "eye", "미리보기"],
+            ] as const
+          ).map(([key, icon, label]) => (
+            <button key={key} type="button" role="tab" aria-selected={tab === key} title={label} onClick={() => setTab(key)}>
+              <Icon name={icon} />
+              <span className="ad-views-label">{label}</span>
+            </button>
+          ))}
+        </div>
+        <button type="button" className="ad-secondary" onClick={() => save(true)} disabled={!canSave}>
+          {secondaryLabel}
+        </button>
+        <button type="button" className="ad-primary" onClick={() => save(false)} disabled={!canSave}>
+          {publishLabel}
+        </button>
+        <div className="ad-menu">
+          <button type="button" className="ad-icon-btn" aria-label="더 보기" aria-expanded={menuOpen} onClick={() => setMenuOpen((o) => !o)}>
+            <Icon name="more" />
+          </button>
+          {menuOpen && (
+            <div className="ad-menu-list" role="menu" onClick={() => setMenuOpen(false)}>
+              <button type="button" role="menuitem" onClick={() => save(true)} disabled={!canSave}>
+                <Icon name={post.draft || !post.file ? "save" : "lock"} />
+                {secondaryLabel}
+              </button>
+              {post.file && (
+                <button type="button" role="menuitem" className="ad-danger" onClick={remove} disabled={busy}>
+                  <Icon name="trash" />
+                  삭제
+                </button>
+              )}
+            </div>
+          )}
+        </div>
+      </header>
+
+      <input className="admin-title-input" placeholder="제목 없음" value={post.meta.title} onChange={(e) => updateMeta({ title: e.target.value })} />
+
+      {/* Properties, as on a Notion page: icon and name on the left, the value on the right. */}
+      <div className="ad-props">
+        {prop("calendar", "날짜", <input type="date" className="ad-prop-input" value={post.meta.date} onChange={(e) => updateMeta({ date: e.target.value })} />)}
+        {prop(
+          "globe",
+          "언어",
+          <select className="ad-prop-input" value={post.meta.lang} onChange={(e) => updateMeta({ lang: e.target.value as "ko" | "en" })}>
             <option value="ko">한국어</option>
             <option value="en">English</option>
-          </select>
-        </label>
-        <label className="admin-field-wide">
-          <span>주소</span>
-          <div className="admin-slug">
-            <span>/writings/</span>
-            <input
-              className="admin-input"
-              placeholder="go-global"
-              value={post.slug}
-              onChange={(e) => update({ slug: e.target.value.toLowerCase().replace(/\s+/g, "-") })}
-            />
-          </div>
-          {post.slug !== "" && slugError && <em className="admin-field-error">{slugError}</em>}
-        </label>
-        <label className="admin-field-wide">
-          <span>요약 (목록에 보이는 한 줄, 선택)</span>
-          <input className="admin-input" value={post.meta.summary} onChange={(e) => updateMeta({ summary: e.target.value })} />
-        </label>
-        <label>
-          <span>장소 (선택)</span>
-          <input
-            className="admin-input"
-            placeholder="San Francisco"
-            value={post.meta.location}
-            onChange={(e) => updateMeta({ location: e.target.value })}
-          />
-        </label>
-        <label>
-          <span>태그 (쉼표로 구분)</span>
-          <input
-            className="admin-input"
-            placeholder="창업, 글로벌"
-            value={tagText}
-            onChange={(e) => {
-              setTagText(e.target.value);
-              setDirty(true);
-            }}
-          />
-        </label>
-        <div className="admin-field-wide admin-cover-field">
-          <span className="admin-label">대표 사진 (글 목록 썸네일·공유 미리보기)</span>
-          <div className="admin-cover">
-            {/* eslint-disable-next-line @next/next/no-img-element -- preview of an uploaded picture */}
-            {coverSrc && (
-              <img
-                key={coverSrc}
-                src={coverSrc}
-                alt=""
-                onError={(e) => (e.currentTarget.style.display = "none")}
+          </select>,
+        )}
+        {prop(
+          "link",
+          "주소",
+          <>
+            <div className="ad-slug">
+              <span>/writings/</span>
+              <input
+                className="ad-prop-input"
+                placeholder="비어 있음"
+                value={post.slug}
+                onChange={(e) => update({ slug: e.target.value.toLowerCase().replace(/\s+/g, "-") })}
               />
+            </div>
+            {post.slug !== "" && slugError && <em className="admin-field-error">{slugError}</em>}
+          </>,
+        )}
+        {prop("text", "요약", <input className="ad-prop-input" placeholder="비어 있음 — 목록에 보일 한 줄" value={post.meta.summary} onChange={(e) => updateMeta({ summary: e.target.value })} />)}
+        {prop("pin", "장소", <input className="ad-prop-input" placeholder="비어 있음" value={post.meta.location} onChange={(e) => updateMeta({ location: e.target.value })} />)}
+        {prop(
+          "hash",
+          "태그",
+          <>
+            <input
+              className="ad-prop-input"
+              placeholder="비어 있음 — 쉼표로 구분"
+              value={tagText}
+              onChange={(e) => {
+                setTagText(e.target.value);
+                setDirty(true);
+              }}
+            />
+            {suggestions.length > 0 && (
+              <div className="admin-tag-suggest">
+                {suggestions.map((t) => (
+                  <button
+                    key={t}
+                    type="button"
+                    onClick={() => {
+                      setTagText([...parseTags(tagText), t].join(", "));
+                      setDirty(true);
+                    }}
+                  >
+                    + #{t}
+                  </button>
+                ))}
+              </div>
             )}
-            <p className="admin-muted">
-              {post.meta.cover ? "직접 고른 사진" : cover ? "본문의 첫 사진 (자동)" : "사진 없음 — 목록에 썸네일 없이 표시"}
-            </p>
-            <button type="button" className="admin-btn" onClick={() => coverPicker.current?.click()} disabled={busy}>
+          </>,
+        )}
+        {prop(
+          "image",
+          "대표 사진",
+          <div className="admin-cover">
+            {coverSrc && (
+              // eslint-disable-next-line @next/next/no-img-element -- preview of an uploaded picture
+              <img key={coverSrc} src={coverSrc} alt="" onError={(e) => (e.currentTarget.style.display = "none")} />
+            )}
+            <p className="admin-muted">{post.meta.cover ? "직접 고른 사진" : cover ? "본문 첫 사진 (자동)" : "비어 있음"}</p>
+            <button type="button" className="ad-ghost" onClick={() => coverPicker.current?.click()} disabled={busy}>
               {post.meta.cover ? "바꾸기" : "고르기"}
             </button>
             {post.meta.cover && (
-              <button type="button" className="admin-text-btn" onClick={() => updateMeta({ cover: "" })}>
+              <button type="button" className="ad-ghost" onClick={() => updateMeta({ cover: "" })}>
                 자동으로
               </button>
             )}
-            <input
-              ref={coverPicker}
-              type="file"
-              accept="image/*"
-              hidden
-              onChange={(e) => {
-                const file = e.target.files?.[0];
-                e.target.value = "";
-                if (file) void uploadCover(file);
-              }}
-            />
-          </div>
-        </div>
-        {knownTags.filter((t) => !parseTags(tagText).includes(t)).length > 0 && (
-          <div className="admin-field-wide admin-tag-suggest">
-            {knownTags
-              .filter((t) => !parseTags(tagText).includes(t))
-              .map((t) => (
-                <button
-                  key={t}
-                  type="button"
-                  onClick={() => {
-                    setTagText([...parseTags(tagText), t].join(", "));
-                    setDirty(true);
-                  }}
-                >
-                  + #{t}
-                </button>
-              ))}
-          </div>
+          </div>,
         )}
       </div>
-
-      <div className="admin-tabs" role="tablist">
-        <button type="button" role="tab" aria-selected={tab === "write"} onClick={() => setTab("write")}>
-          편집
-        </button>
-        <button type="button" role="tab" aria-selected={tab === "markdown"} onClick={() => setTab("markdown")}>
-          마크다운
-        </button>
-        <button type="button" role="tab" aria-selected={tab === "preview"} onClick={() => setTab("preview")}>
-          미리보기
-        </button>
-      </div>
+      {!canSave && !busy && <p className="admin-muted admin-hint">공개하려면 제목, 날짜, 주소가 필요합니다.</p>}
 
       {tab !== "preview" ? (
         <>
-          {/* onMouseDown keeps the editor's selection while a button is pressed. */}
-          <div className="admin-toolbar" onMouseDown={(e) => (e.target as HTMLElement).closest("button") && e.preventDefault()}>
-            {toolButtons}
-            <input
-              ref={picker}
-              type="file"
-              accept="image/*"
-              hidden
-              onChange={(e) => {
-                const file = e.target.files?.[0];
-                e.target.value = "";
-                if (file) void uploadImage(file);
-              }}
-            />
-            <input
-              ref={carouselPicker}
-              type="file"
-              accept="image/*"
-              multiple
-              hidden
-              onChange={(e) => {
-                const files = [...(e.target.files ?? [])];
-                e.target.value = "";
-                if (files.length) void uploadCarousel(files);
-              }}
-            />
-            <input
-              ref={videoPicker}
-              type="file"
-              accept="video/mp4,video/webm,video/quicktime"
-              hidden
-              onChange={(e) => {
-                const file = e.target.files?.[0];
-                e.target.value = "";
-                if (file) void uploadVideo(file);
-              }}
-            />
-          </div>
+          {/* Notion has no toolbar above the page; it appears only for the raw Markdown view. */}
+          {!isRich && (
+            <div className="admin-toolbar" onMouseDown={keepFocus}>
+              {toolButtons}
+            </div>
+          )}
           {typing && (
-            <div
-              className="admin-keybar"
-              style={{ top: keyboardTop }}
-              onMouseDown={(e) => (e.target as HTMLElement).closest("button") && e.preventDefault()}
-            >
+            <div className="admin-keybar" style={{ top: keyboardTop }} onMouseDown={keepFocus}>
               <div className="admin-keybar-tools">{toolButtons}</div>
               <button
                 type="button"
@@ -912,9 +929,7 @@ function Editor({
                 aria-label="키보드 닫기"
                 onClick={() => (document.activeElement as HTMLElement | null)?.blur()}
               >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M6 9l6 6 6-6" />
-                </svg>
+                <Icon name="chevronDown" />
               </button>
             </div>
           )}
@@ -928,13 +943,13 @@ function Editor({
               onChange={(markdown) => update({ body: markdown })}
             />
           ) : (
-          <textarea
-            ref={body}
-            className="admin-body"
-            placeholder={'본문을 쓰세요. 빈 줄로 문단을 나눕니다.\n" 다음에 스페이스를 치면 인용문이 됩니다.'}
-            value={post.body}
-            onChange={(e) => onBodyChange(e.target.value, e.target)}
-          />
+            <textarea
+              ref={body}
+              className="admin-body"
+              placeholder={'본문을 쓰세요. 빈 줄로 문단을 나눕니다.\n" 다음에 스페이스를 치면 인용문이 됩니다.'}
+              value={post.body}
+              onChange={(e) => onBodyChange(e.target.value, e.target)}
+            />
           )}
         </>
       ) : (
@@ -952,7 +967,8 @@ function Editor({
               </>
             )}
           </p>
-          <div className="writing-body" dangerouslySetInnerHTML={{ __html: preview }} />
+          <div id="admin-preview-body" className="writing-body" dangerouslySetInnerHTML={{ __html: preview }} />
+          <PostEnhancer rootId="admin-preview-body" key={preview} />
           {parseTags(tagText).length > 0 && (
             <p className="writing-tags">
               {parseTags(tagText).map((t) => (
@@ -961,24 +977,6 @@ function Editor({
             </p>
           )}
         </article>
-      )}
-
-      <div className="admin-actions">
-        {post.file && (
-          <button type="button" className="admin-btn admin-btn-danger" onClick={remove} disabled={busy}>
-            삭제
-          </button>
-        )}
-        <span className="admin-actions-gap" />
-        <button type="button" className="admin-btn" onClick={() => save(true)} disabled={!canSave}>
-          {post.draft || !post.file ? "임시저장" : "비공개로 전환"}
-        </button>
-        <button type="button" className="admin-btn admin-btn-primary" onClick={() => save(false)} disabled={!canSave}>
-          {post.file && !post.draft ? "수정 내용 공개" : "공개하기"}
-        </button>
-      </div>
-      {!canSave && !busy && (
-        <p className="admin-muted admin-hint">저장하려면 제목, 날짜, 주소가 필요합니다.</p>
       )}
     </section>
   );
