@@ -2603,6 +2603,38 @@ html:has(.admin-page) {
   background: var(--accent);
 }
 
+/* Each picture's caption lives in its figure; the enhancer shows the one on screen under the dots. */
+.post-carousel figcaption {
+  display: none;
+}
+
+.post-carousel-caption {
+  min-height: 1.5em;
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* Editor: the caption field under the carousel, borderless like Notion's. */
+.carousel-caption-input {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  outline: none;
+}
+
+.carousel-caption-input::placeholder {
+  color: var(--faint);
+}
+
 .writing-tags {
   display: flex;
   flex-wrap: wrap;

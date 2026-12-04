@@ -14,8 +14,8 @@ import { marked } from "marked";
  *   ---
  *   Markdown body, plus three additions:
  *
- *   :::carousel             several pictures the reader swipes through
- *   ![](/writings/images/a.jpg)
+ *   :::carousel             several pictures the reader swipes through; the text in [] is that
+ *   ![첫 사진 설명](/writings/images/a.jpg)   picture's caption (optional)
  *   ![](/writings/images/b.jpg)
  *   :::
  *
@@ -118,16 +118,35 @@ export function ratioValue(ratio: string): number | null {
   return Number.isFinite(value) && value > 0 ? value : null;
 }
 
+/** A carousel picture's caption, written into its Markdown description: one line, with [ ] \\ escaped. */
+export const escapeCaption = (text: string) =>
+  text
+    .replace(/\s*\n\s*/g, " ")
+    .trim()
+    .replace(/([\\[\]])/g, "\\$1");
+
+/** The pictures inside a ":::carousel" block, each with its caption ("" when none). */
+export function carouselSlides(inner: string) {
+  // A caption may hold escaped \[ \] or, typed by hand, a balanced [pair].
+  return [...inner.matchAll(/!\[((?:\\.|\[[^\]]*\]|[^\]\\])*)\]\(([^)\s]+)\)/g)].map(([, alt, src]) => {
+    const caption = alt.replace(/\\(.)/g, "$1").trim();
+    // "사진 설명" was once the editor's placeholder text and is not a real caption.
+    return { src, caption: caption === "사진 설명" ? "" : caption };
+  });
+}
+
 /** Markdown (with the additions above) to HTML for the site and the admin preview. */
 export function renderBody(body: string, basePath: string) {
   const text = body
     .replace(/\r\n/g, "\n")
     // Carousel blocks become raw HTML, which Markdown passes through untouched.
     .replace(/^:::carousel[ \t]*([^\n]*)\n([\s\S]*?)\n:::[ \t]*$/gm, (_, ratio: string, inner: string) => {
-      const slides = [...inner.matchAll(/!\[([^\]]*)\]\(([^)\s]+)\)/g)]
+      const slides = carouselSlides(inner)
         .map(
-          ([, alt, src], i) =>
-            `<figure><img src="${escapeAttr(src)}" alt="${escapeAttr(alt)}"${i ? ' loading="lazy"' : ""} draggable="false"></figure>`,
+          ({ src, caption }, i) =>
+            `<figure><img src="${escapeAttr(src)}" alt="${escapeAttr(caption)}"${i ? ' loading="lazy"' : ""} draggable="false">${
+              caption ? `<figcaption>${escapeAttr(caption)}</figcaption>` : ""
+            }</figure>`,
         )
         .join("");
       const value = ratioValue(ratio);

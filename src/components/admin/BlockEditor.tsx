@@ -9,7 +9,7 @@ import { ko } from "@blocknote/core/locales";
 import { SuggestionMenuController, createReactBlockSpec, getDefaultReactSlashMenuItems, useCreateBlockNote } from "@blocknote/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 
-import { type Block, blocksToMarkdown, markdownToBlocks } from "@/lib/blocks-markdown";
+import { type Block, blocksToMarkdown, markdownToBlocks, parseCaptions } from "@/lib/blocks-markdown";
 import { useHtmlAttr } from "@/lib/html-attr";
 import { CAROUSEL_RATIOS, clampRatio, ratioValue } from "@/lib/post-format";
 
@@ -47,17 +47,23 @@ const RATIO_LABEL: Record<string, string> = { "": "원본", "1:1": "1:1", "4:5":
  * The carousel as Instagram shows it while you post: one frame for every photo (the first photo's
  * shape, or a ratio you pick), swipe or arrows to look through, and a strip to reorder, remove or add.
  */
-function CarouselBlock({ block, editor }: { block: { props: { srcs: string; ratio: string } }; editor: { updateBlock: (b: unknown, u: unknown) => void; removeBlocks: (b: unknown[]) => void } }) {
+function CarouselBlock({ block, editor }: { block: { props: { srcs: string; ratio: string; captions: string } }; editor: { updateBlock: (b: unknown, u: unknown) => void; removeBlocks: (b: unknown[]) => void } }) {
   const srcs = parseSrcs(block.props.srcs);
   const ratio = block.props.ratio || "";
+  const captions = parseCaptions(block.props.captions);
   const [index, setIndex] = useState(0);
   const [natural, setNatural] = useState<number | null>(null);
   const track = useRef<HTMLDivElement>(null);
   const frame = ratioValue(ratio) ?? natural ?? 0.8;
   const current = Math.min(index, srcs.length - 1);
 
-  const save = (next: { srcs?: string[]; ratio?: string }) =>
-    editor.updateBlock(block, { props: { srcs: JSON.stringify(next.srcs ?? srcs), ratio: next.ratio ?? ratio } });
+  const save = (next: { srcs?: string[]; ratio?: string; captions?: Record<string, string> }) => {
+    const list = next.srcs ?? srcs;
+    const all = next.captions ?? captions;
+    // Keep only captions of pictures still in the carousel, and none that are empty.
+    const kept = Object.fromEntries(list.filter((src) => all[src]?.trim()).map((src) => [src, all[src]]));
+    editor.updateBlock(block, { props: { srcs: JSON.stringify(list), ratio: next.ratio ?? ratio, captions: JSON.stringify(kept) } });
+  };
   const go = (i: number) => {
     const el = track.current;
     if (el) el.scrollTo({ left: i * el.clientWidth, behavior: "smooth" });
@@ -168,7 +174,7 @@ function CarouselBlock({ block, editor }: { block: { props: { srcs: string; rati
               {/* eslint-disable-next-line @next/next/no-img-element -- uploaded picture preview */}
               <img
                 src={resolveSrc(src)}
-                alt=""
+                alt={captions[src] ?? ""}
                 draggable={false}
                 onLoad={i === 0 ? (e) => setNatural(clampRatio(e.currentTarget.naturalWidth / e.currentTarget.naturalHeight)) : undefined}
               />
@@ -194,6 +200,23 @@ function CarouselBlock({ block, editor }: { block: { props: { srcs: string; rati
           </>
         )}
       </div>
+
+      {srcs.length > 0 && (
+        <input
+          className="carousel-caption-input"
+          value={captions[srcs[current]] ?? ""}
+          placeholder={srcs.length > 1 ? `${current + 1}번째 사진 설명 (선택)` : "사진 설명 (선택)"}
+          aria-label={`${current + 1}번째 사진 설명`}
+          enterKeyHint="done"
+          onChange={(e) => save({ captions: { ...captions, [srcs[current]]: e.target.value } })}
+          // Keys typed here belong to the caption, not to the editor around it.
+          onKeyDown={(e) => {
+            e.stopPropagation();
+            if (e.key === "Enter") e.currentTarget.blur();
+          }}
+          onPaste={(e) => e.stopPropagation()}
+        />
+      )}
 
       <div className="carousel-tools">
         <div className="carousel-ratios" role="group" aria-label="비율">
@@ -251,7 +274,7 @@ function CarouselBlock({ block, editor }: { block: { props: { srcs: string; rati
 }
 
 const Carousel = createReactBlockSpec(
-  { type: "carousel", propSchema: { srcs: { default: "[]" }, ratio: { default: "" } }, content: "none" },
+  { type: "carousel", propSchema: { srcs: { default: "[]" }, ratio: { default: "" }, captions: { default: "{}" } }, content: "none" },
   { render: ({ block, editor }) => <CarouselBlock block={block as never} editor={editor as never} /> },
 );
 

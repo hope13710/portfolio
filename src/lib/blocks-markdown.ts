@@ -1,5 +1,7 @@
 import { marked, type Token, type Tokens } from "marked";
 
+import { carouselSlides, escapeCaption } from "./post-format";
+
 /**
  * Converts between the admin's Notion-style blocks (BlockNote's document shape) and the Markdown
  * posts are stored in. Every block can have children, as in Notion:
@@ -131,12 +133,25 @@ function blockBody(block: Block): string {
     case "carousel": {
       const srcs = parseList(props.srcs);
       const ratio = String(props.ratio || "").trim();
-      return srcs.length ? `:::carousel${ratio ? ` ${ratio}` : ""}\n${srcs.map((s) => `![](${s})`).join("\n")}\n:::` : "";
+      const captions = parseCaptions(props.captions);
+      return srcs.length
+        ? `:::carousel${ratio ? ` ${ratio}` : ""}\n${srcs.map((s) => `![${escapeCaption(captions[s] ?? "")}](${s})`).join("\n")}\n:::`
+        : "";
     }
     case "embed":
       return String(props.url || "");
     default:
       return guardLineStart(text);
+  }
+}
+
+/** Carousel captions, keyed by picture address so they follow a picture when it is moved. */
+export function parseCaptions(value: unknown): Record<string, string> {
+  try {
+    const parsed = JSON.parse(String(value || "{}"));
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+  } catch {
+    return {};
   }
 }
 
@@ -214,8 +229,10 @@ function protect(markdown: string) {
   return markdown
     .replace(/\r\n/g, "\n")
     .replace(/^([ \t]*):::carousel[ \t]*([^\n]*)\n([\s\S]*?)\n[ \t]*:::[ \t]*$/gm, (_, pad: string, ratio: string, inner: string) => {
-      const srcs = [...inner.matchAll(/!\[[^\]]*\]\(([^)\s]+)\)/g)].map((m) => m[1]);
-      const value = encodeURIComponent(JSON.stringify({ srcs, ratio: ratio.trim() }));
+      const slides = carouselSlides(inner);
+      const srcs = slides.map((x) => x.src);
+      const captions = Object.fromEntries(slides.filter((x) => x.caption).map((x) => [x.src, x.caption]));
+      const value = encodeURIComponent(JSON.stringify({ srcs, ratio: ratio.trim(), captions }));
       return `\n${pad}<div data-bn="carousel" data-v="${value}"></div>\n`;
     })
     // Blank lines around each marker: an HTML line would otherwise swallow the text right after it.
@@ -335,8 +352,8 @@ function tokensToBlocks(tokens: Token[]): Block[] {
       } else if (m.kind === "indent-close") {
         if (stack.length > 1) stack.pop();
       } else if (m.kind === "carousel") {
-        const { srcs, ratio } = JSON.parse(m.value) as { srcs: string[]; ratio: string };
-        here().push({ type: "carousel", props: { srcs: JSON.stringify(srcs), ratio } });
+        const { srcs, ratio, captions } = JSON.parse(m.value) as { srcs: string[]; ratio: string; captions?: Record<string, string> };
+        here().push({ type: "carousel", props: { srcs: JSON.stringify(srcs), ratio, captions: JSON.stringify(captions ?? {}) } });
       }
       else if (m.kind === "embed") here().push({ type: "embed", props: { url: m.value } });
       continue;

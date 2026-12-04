@@ -7,7 +7,8 @@ import { clampRatio } from "@/lib/post-format";
 /**
  * Turns each picture carousel in a post into an Instagram-style viewer: one frame shape for every
  * slide (the first photo's, kept between 4:5 and 1.91:1, unless the post fixes one), swipe to move,
- * dots underneath, "1/4" in the corner and arrows on hover for mouse users.
+ * dots underneath, "1/4" in the corner, arrows on hover for mouse users, and the caption of the
+ * picture on screen below.
  * Without JavaScript the carousel still scrolls sideways.
  */
 export function PostEnhancer({ rootId }: { rootId: string }) {
@@ -44,7 +45,20 @@ export function enhanceCarousel(track: HTMLElement) {
   wrap.className = "post-carousel-wrap";
   track.replaceWith(wrap);
   wrap.appendChild(track);
-  if (slides.length < 2) return;
+
+  // Captions: the one for the picture on screen shows under the carousel.
+  const captions = slides.map((s) => s.querySelector("figcaption")?.textContent ?? "");
+  let caption: HTMLParagraphElement | null = null;
+  if (captions.some(Boolean)) {
+    caption = document.createElement("p");
+    caption.className = "post-carousel-caption";
+    caption.setAttribute("aria-live", "polite");
+    caption.textContent = captions[0];
+  }
+  if (slides.length < 2) {
+    if (caption) wrap.after(caption);
+    return;
+  }
 
   const button = (label: string, cls: string, path: string) => {
     const b = document.createElement("button");
@@ -65,6 +79,7 @@ export function enhanceCarousel(track: HTMLElement) {
   dots.setAttribute("aria-hidden", "true");
   slides.forEach(() => dots.appendChild(document.createElement("span")));
   wrap.appendChild(dots);
+  if (caption) wrap.appendChild(caption);
 
   const index = () =>
     track.clientWidth ? Math.min(slides.length - 1, Math.max(0, Math.round(track.scrollLeft / track.clientWidth))) : 0;
@@ -74,6 +89,7 @@ export function enhanceCarousel(track: HTMLElement) {
     prev.disabled = i === 0;
     next.disabled = i === slides.length - 1;
     [...dots.children].forEach((d, j) => d.toggleAttribute("data-on", j === i));
+    if (caption) caption.textContent = captions[i];
   };
   const go = (delta: number) => track.scrollTo({ left: (index() + delta) * track.clientWidth, behavior: "smooth" });
   prev.addEventListener("click", () => go(-1));
