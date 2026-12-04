@@ -148,8 +148,8 @@ export const stages: Stage[] = [
       {
         value: { ko: "창의상\u200B(인사사령관상)", en: "Creativity Award" },
         detail: {
-          ko: "육군본부 주최 · 395팀(851명) 참가 · 본선 25팀 진출, 경쟁률 15.8:1",
-          en: "Presented by the ROK Army Personnel Command · 395 teams (851 people) entered · one of 25 finalists, 15.8:1",
+          ko: "육군본부 주최 · 359팀(851명) 참가 · 본선 25팀 진출, 경쟁률 14.4:1",
+          en: "Hosted by ROK Army Headquarters · 359 teams (851 people) entered · one of 25 finalists, 14.4:1",
         },
       },
       {
