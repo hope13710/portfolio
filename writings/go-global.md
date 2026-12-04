@@ -15,7 +15,7 @@ lang: ko
 ![](/writings/images/go-global-mx8p3k4xbkb.jpg)
 :::
 
-:::carousel
+:::carousel 4:5
 ![](/writings/images/go-global-mx8tz3kt8h0.jpg)
 ![](/writings/images/go-global-mx8tz3p6d8o.jpg)
 ![](/writings/images/go-global-mx8tz3toneg.jpg)
