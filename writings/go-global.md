@@ -15,6 +15,29 @@ lang: ko
 ![](/writings/images/go-global-mx8p3k4xbkb.jpg)
 :::
 
+:::carousel
+![](/writings/images/go-global-mx8tz3kt8h0.jpg)
+![](/writings/images/go-global-mx8tz3p6d8o.jpg)
+![](/writings/images/go-global-mx8tz3toneg.jpg)
+![](/writings/images/go-global-mx8tz3xdz1e.jpg)
+![](/writings/images/go-global-mx8tz411n71.jpg)
+![](/writings/images/go-global-mx8tz424n9h.jpg)
+![](/writings/images/go-global-mx8tz469v91.jpg)
+![](/writings/images/go-global-mx8tz4bmgt1.jpg)
+![](/writings/images/go-global-mx8tz4fiitv.jpg)
+![](/writings/images/go-global-mx8tz4jl1ea.jpg)
+![](/writings/images/go-global-mx8tz4muvj2.jpg)
+![](/writings/images/go-global-mx8tz4qwkjy.jpg)
+![](/writings/images/go-global-mx8tz4utmqf.jpg)
+![](/writings/images/go-global-mx8tz4ynq09.jpg)
+![](/writings/images/go-global-mx8tz55uzge.jpg)
+![](/writings/images/go-global-mx8tz59se50.jpg)
+![](/writings/images/go-global-mx8tz5cypln.jpg)
+![](/writings/images/go-global-mx8tz5gwalr.jpg)
+![](/writings/images/go-global-mx8tz5kgj2y.jpg)
+![](/writings/images/go-global-mx8tz5oiz5l.jpg)
+:::
+
 1. **이제는 Day 1부터 글로벌로 해야 한다는 얘기를 너무 많이 들었는데 직접 세계의 명문대 학생들과 테크 기업 창업자, 인큐베이터 관계자분들을 만나고 얘기를 들으니 더욱 와 닿는다.**
    - 내가 경쟁해야 할 상대는 대한민국 인재들이 아니라, 지금 지구 반대편 스탠포드, MIT, 하버드 등에서 잠도 안 자고 노력하는 일류 천재들이다.
    - 그들과 경쟁하는 걸 넘어 그들을 이기기 위해서는 거인의 어깨 위에 올라가야 한다. 무언가는 달라야 한다. (멘토, 전문 지식, PR, AI 기술 등 레버리지)
