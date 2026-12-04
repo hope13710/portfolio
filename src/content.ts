@@ -44,6 +44,8 @@ export type Picture = {
   alt: L;
   /** CSS object-position, used when the frame crops the image. */
   position?: string;
+  /** CSS aspect-ratio overriding the frame's own, so an image with text near its edges shows whole. */
+  ratio?: string;
 };
 
 export type Stage = {
@@ -185,9 +187,10 @@ export const stages: Stage[] = [
     media: {
       main: {
         src: kracerMain,
+        ratio: "16 / 9",
         alt: {
-          ko: "kracer — 차세대 AI 교육·평가 운영체제 (배경 사진: 대한민국 육군)",
-          en: "kracer, a next-generation AI platform for training and assessment (background photo: ROK Army)",
+          ko: "kracer — 버려지던 훈련 데이터에서, 매년 성장하는 ‘나의 국방 리포트’로. 평가 데이터를 다음 교육으로 잇는 차세대 AI 교육·평가 운영체제 (사진: 대한민국 육군)",
+          en: "kracer: from discarded training data to a personal defense report that grows every year. A next-generation AI platform that feeds assessment data into the next round of training (photo: ROK Army)",
         },
       },
     },

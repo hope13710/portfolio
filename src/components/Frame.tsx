@@ -19,7 +19,7 @@ type FrameProps = {
 export function Frame({ picture, variant, sizes, priority, zoomable }: FrameProps & { picture: Picture }) {
   const lang = useHtmlAttr("lang", "ko") as "ko" | "en";
   const frame = (
-    <div className={`frame frame-${variant}`}>
+    <div className={`frame frame-${variant}`} style={picture.ratio ? { aspectRatio: picture.ratio } : undefined}>
       <Image
         src={picture.src}
         alt={picture.alt[lang]}
