@@ -10,11 +10,11 @@ lang: ko
 ![상하이에 위치한 Alibaba R&D Center를 방문했다.](/writings/images/post-mx5y5221chc.jpg)
 
 :::carousel 4:5
-![‘AI 未来街区(AI 미래 거리)’ 표지와 배달 오토바이](/writings/images/lastnight-shanghai-mx8v0k2s8g6.jpg)
-![차창 밖으로 스쳐 간 상하이의 고층 빌딩들](/writings/images/lastnight-shanghai-mx8v0jial4e.jpg)
+![‘AI 未来街区(AI 미래 거리)‘](/writings/images/lastnight-shanghai-mx8v0k2s8g6.jpg)
+![차창 밖 상하이의 고층 빌딩들](/writings/images/lastnight-shanghai-mx8v0jial4e.jpg)
 ![Alibaba Group 로비](/writings/images/lastnight-shanghai-mx8v0js48nt.jpg)
-![‘AI 垃圾桶’이라고 적힌 AI 쓰레기통](/writings/images/lastnight-shanghai-mx8v0jxar8e.jpg)
-![라운지처럼 꾸민 미래형 콘셉트카 전시](/writings/images/lastnight-shanghai-mx8v0k6qruk.jpg)
+![AI 쓰레기통](/writings/images/lastnight-shanghai-mx8v0jxar8e.jpg)
+![미래형 콘셉트카 전시](/writings/images/lastnight-shanghai-mx8v0k6qruk.jpg)
 ![Alipay+ 사옥 입구](/writings/images/lastnight-shanghai-mx8v0k9b2m4.jpg)
 ![이젤 앞에서 바다를 그리는 화가의 초상](/writings/images/lastnight-shanghai-mx8v0kedmp3.jpg)
 ![빈센트 반 고흐의 〈아를의 침실〉](/writings/images/lastnight-shanghai-mx8v0kj1ozk.jpg)
@@ -24,7 +24,7 @@ lang: ko
 ![육교 위에서 내려다본 상하이 도심](/writings/images/lastnight-shanghai-mx8v0l678mz.jpg)
 ![예원(豫园) 일대의 옛 거리](/writings/images/lastnight-shanghai-mx8v0lc9j8y.jpg)
 ![와이탄에서 바라본 루자쭈이(陆家嘴). 동방명주와 상하이 타워](/writings/images/lastnight-shanghai-mx8v0lg6ryg.jpg)
-![POP MART 매장 앞 교차로의 밤](/writings/images/lastnight-shanghai-mx8v0lle4s6.jpg)
+![POP MART 매장 앞 교차로](/writings/images/lastnight-shanghai-mx8v0lle4s6.jpg)
 ![Alipay Lab(支付宝空间站)](/writings/images/lastnight-shanghai-mx8v0lpv1h4.jpg)
 ![Alipay Lab에 전시된 상패와 인증서들](/writings/images/lastnight-shanghai-mx8v0ltzjvl.jpg)
 ![Alipay 캐릭터 굿즈 진열대](/writings/images/lastnight-shanghai-mx8v0lzjfsl.jpg)
@@ -33,7 +33,7 @@ lang: ko
 ![Forest Young, 〈The ‘Don’t Look, Don’t Listen, Don’t Speak’ Leadership series〉(2020)](/writings/images/lastnight-shanghai-mx8v0mdtrj3.jpg)
 ![“Push yourself harder and harder, but don’t lash out at others more and more.”](/writings/images/lastnight-shanghai-mx8v0mht9cn.jpg)
 ![Han Beishi(韩北石), 〈Let There Be Light〉(2018)](/writings/images/lastnight-shanghai-mx8v0mmyqzy.jpg)
-![벽에 적힌 ‘MAKE MONEY’](/writings/images/lastnight-shanghai-mx8v0mqmx5c.jpg)
+![‘MAKE MONEY’](/writings/images/lastnight-shanghai-mx8v0mqmx5c.jpg)
 ![카페와 갤러리를 겸한 PEARLONA](/writings/images/lastnight-shanghai-mx8v0mup6qj.jpg)
 :::
 
