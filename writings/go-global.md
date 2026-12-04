@@ -10,10 +10,12 @@ lang: ko
 ![New York의 Times Square 전경](/writings/images/go-global-mx5xlkdq6e0.jpg)
 
 :::carousel 16:9
-![구글, 페이팔, 드롭박스 등을 초기에 발굴•투자한 글로벌 액셀러레이터 Plug and Play에서 Sastra Robotics의 aronin을 만나 이야기를 나누었다.](/writings/images/go-global-mx8okwxh662.jpg)
+![구글, 페이팔, 드롭박스 등을 초기에 발굴•투자한 글로벌 액셀러레이터 Plug and Play에서 Sastra Robotics의 Aronin을 만나 이야기를 나누었다.](/writings/images/go-global-mx8okwxh662.jpg)
 ![Plug and Play 방문증. Aronin을 만나러 간 날](/writings/images/go-global-mx8okx2weo9.jpg)
 ![Plug and Play 로비. 파트너 기업들의 로고가 벽을 가득 채우고 있다](/writings/images/go-global-mx8p3k4xbkb.jpg)
 :::
+
+Plug and Play, U of T Hatchery, Martin Trust Center for MIT Entrepreneurship 등에서 나눈 대화는 [Go Global에서 만난 사람들](../go-global-interviews/)에 따로 정리했다.
 
 :::carousel 4:5
 ![샌프란시스코 도심의 Waymo 자율주행 택시를 주 이동 수단으로 이용했다.](/writings/images/go-global-mx8tz3kt8h0.jpg)
