@@ -1957,16 +1957,36 @@ html:has(.writing-page) {
   margin-bottom: 0;
 }
 
-.writing-body h2 {
-  margin: 2.2em 0 0;
-  font-size: 22px;
+/*
+ * Heading scale, shared with the editor (.block-editor below) so a heading looks the same size in both.
+ * Editor 제목1/2/3 are saved as ##/###/#### and shown here as h2/h3/h4.
+ */
+.writing-body,
+.block-editor {
+  --h1: 1.45em;
+  --h2: 1.2em;
+  --h3: 1.06em;
+}
+
+.writing-body h2,
+.writing-body h3,
+.writing-body h4 {
+  margin: 1.9em 0 0;
   line-height: 1.4;
+  font-weight: 700;
   letter-spacing: -0.02em;
 }
 
+.writing-body h2 {
+  font-size: var(--h1);
+}
+
 .writing-body h3 {
-  margin: 1.8em 0 0;
-  font-size: 18px;
+  font-size: var(--h2);
+}
+
+.writing-body h4 {
+  font-size: var(--h3);
 }
 
 .writing-body ul,
@@ -3120,8 +3140,24 @@ html:has(.admin-page) {
   background: transparent;
   color: var(--fg);
   padding-inline: 48px 18px;
-  font-size: 16px;
-  line-height: 1.7;
+  /* Same reading size as a published post (.writing-body), so what you write is what readers see. */
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.block-editor [data-content-type="heading"] {
+  --level: var(--h1);
+  padding-top: 0.9em;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+
+.block-editor [data-content-type="heading"][data-level="2"] {
+  --level: var(--h2);
+}
+
+.block-editor [data-content-type="heading"][data-level="3"] {
+  --level: var(--h3);
 }
 
 .block-editor .bn-container,
@@ -3164,6 +3200,7 @@ html:has(.admin-page) {
 @media (max-width: 600px) {
   .block-editor .bn-editor {
     padding-inline: 14px 12px;
+    font-size: 16px;
   }
 
   /* Phones have no hover: blocks are added and moved with the keyboard tools instead of side handles. */
