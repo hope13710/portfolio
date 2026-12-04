@@ -3341,6 +3341,18 @@ html:has(.admin-page) {
   user-select: none;
 }
 
+/*
+ * The editor lays blocks out as flex items, which grow to fit their content: a long thumbnail strip
+ * would widen the carousel (and the whole page on a phone). Hold it to the column; the strip scrolls.
+ */
+.block-editor [data-content-type="carousel"],
+.block-editor [data-content-type="carousel"] > *,
+.carousel-editor {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
 /* In the editor the arrows stay visible so you always know you can move. */
 .carousel-editor .post-carousel-btn:not(:disabled) {
   opacity: 1;
