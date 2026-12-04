@@ -40,10 +40,8 @@ lang: ko
 
 :::carousel 4:5
 ![무라카미 다카시 × BLACKPINK 협업 슬리퍼 ‘Ohana Full Bloom’](/writings/images/go-global-mx8uioqj18b.jpg)
-![Nathan Phillips Square의 TORONTO 사인과 Toronto City Hall](/writings/images/go-global-mx8vbx4mqwk.jpg)
 ![눈 내리는 Yonge-Dundas Square](/writings/images/go-global-mx8vbxr1gz8.jpg)
 ![얼음에 덮인 겨울의 Niagara Falls](/writings/images/go-global-mx8vbxdlxz5.jpg)
-![Niagara Falls 앞에서](/writings/images/go-global-mx8vbxk6p3s.jpg)
 ![눈 내린 토론토 코리아타운](/writings/images/go-global-mx8uiovujuv.jpg)
 ![CN Tower](/writings/images/go-global-mx8vbxmw51w.jpg)
 ![MIT Museum의 기후 시뮬레이터 En-ROADS. 2100년 기온 상승 +3.4°C](/writings/images/go-global-mx8uip05zm7.jpg)
