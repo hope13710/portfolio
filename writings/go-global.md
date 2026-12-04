@@ -16,7 +16,7 @@ lang: ko
 :::
 
 :::carousel 4:5
-![샌프란시스코 도심의 Waymo 자율주행 택시](/writings/images/go-global-mx8tz3kt8h0.jpg)
+![샌프란시스코 도심의 Waymo 자율주행 택시를 주 이동 수단으로 이용했다.](/writings/images/go-global-mx8tz3kt8h0.jpg)
 ![Presidio에서 바라본 금문교](/writings/images/go-global-mx8tz3p6d8o.jpg)
 ![The Walt Disney Family Museum. 에미상 트로피를 든 월트 디즈니](/writings/images/go-global-mx8tz3toneg.jpg)
 ![“You can dream, create, design and build the most wonderful place in the world, but it requires people to make the dream a reality.” — 월트 디즈니](/writings/images/go-global-mx8tz3xdz1e.jpg)
