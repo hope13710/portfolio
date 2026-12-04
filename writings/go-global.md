@@ -40,6 +40,10 @@ lang: ko
 
 :::carousel 4:5
 ![무라카미 다카시 × BLACKPINK 협업 슬리퍼 ‘Ohana Full Bloom’](/writings/images/go-global-mx8uioqj18b.jpg)
+![](/writings/images/go-global-mx8vbx4mqwk.jpg)
+![](/writings/images/go-global-mx8vbxr1gz8.jpg)
+![](/writings/images/go-global-mx8vbxdlxz5.jpg)
+![](/writings/images/go-global-mx8vbxk6p3s.jpg)
 ![눈 내린 토론토 코리아타운](/writings/images/go-global-mx8uiovujuv.jpg)
 ![MIT Museum의 기후 시뮬레이터 En-ROADS. 2100년 기온 상승 +3.4°C](/writings/images/go-global-mx8uip05zm7.jpg)
 ![MIT Museum ‘AI: Mind the Gap’ 전시](/writings/images/go-global-mx8uip4xwgv.jpg)
@@ -51,6 +55,7 @@ lang: ko
 ![뉴욕증권거래소(NYSE)](/writings/images/go-global-mx8uiq1oo5o.jpg)
 ![트럼프 타워 아트리움](/writings/images/go-global-mx8uiq62omi.jpg)
 ![전망대에서 내려다본 뉴욕의 밤](/writings/images/go-global-mx8uiqa8sc7.jpg)
+![](/writings/images/go-global-mx8vbxmw51w.jpg)
 :::
 
 ---
