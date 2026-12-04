@@ -10,8 +10,9 @@ lang: ko
 ![New York의 Times Square 전경](/writings/images/go-global-mx5xlkdq6e0.jpg)
 
 :::carousel 16:9
-![구글, 페이팔, 드롭박스 등을 초기에 발굴•투자한 글로벌 액셀러레이터 Plug and Play에서 Sastra Robotics의 aronin을 만나 이야기를 나누었다. ](/writings/images/go-global-mx8okwxh662.jpg)
+![구글, 페이팔, 드롭박스 등을 초기에 발굴•투자한 글로벌 액셀러레이터 Plug and Play에서 Sastra Robotics의 aronin을 만나 이야기를 나누었다.](/writings/images/go-global-mx8okwxh662.jpg)
 ![](/writings/images/go-global-mx8okx2weo9.jpg)
+![](/writings/images/go-global-mx8p3k4xbkb.jpg)
 :::
 
 1. **이제는 Day 1부터 글로벌로 해야 한다는 얘기를 너무 많이 들었는데 직접 세계의 명문대 학생들과 테크 기업 창업자, 인큐베이터 관계자분들을 만나고 얘기를 들으니 더욱 와 닿는다.**
