@@ -19,7 +19,7 @@ lang: ko
 ![이젤 앞에서 바다를 그리는 화가의 초상](/writings/images/lastnight-shanghai-mx8v0kedmp3.jpg)
 ![빈센트 반 고흐의 〈아를의 침실〉](/writings/images/lastnight-shanghai-mx8v0kj1ozk.jpg)
 ![천이페이(陈逸飞)의 말: “진정한 예술가는 예술적 재능뿐 아니라 깊은 사회적 양심을 지녀야 한다.”](/writings/images/lastnight-shanghai-mx8v0kocxim.jpg)
-![스테이크와 주황빛 퓌레, 구운 당근과 케일을 곁들인 곡물 샐러드. 저녁을 먹으며 독서 노트를 다시 읽었다](/writings/images/lastnight-shanghai-mx8v0kt7c0c.jpg)
+![스테이크, 구운 당근과 케일을 곁들인 곡물 샐러드](/writings/images/lastnight-shanghai-mx8v0kt7c0c.jpg)
 ![와이탄(外滩)의 야경](/writings/images/lastnight-shanghai-mx8v0kxenu4.jpg)
 ![육교 위에서 내려다본 상하이 도심](/writings/images/lastnight-shanghai-mx8v0l678mz.jpg)
 ![예원(豫园) 일대의 옛 거리](/writings/images/lastnight-shanghai-mx8v0lc9j8y.jpg)
