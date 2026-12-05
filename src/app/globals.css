@@ -2016,6 +2016,21 @@ html:has(.writing-page) {
   border-radius: 12px;
 }
 
+/* An organization's logo (a file named logo-…) heads its section: small, on a white card so
+   dark wordmarks stay legible in dark mode, like the sponsor logos on the portfolio. */
+.writing-body img[src*="/writings/images/logo-"] {
+  display: block;
+  box-sizing: content-box;
+  width: auto;
+  height: 40px;
+  max-width: calc(100% - 34px);
+  object-fit: contain;
+  padding: 12px 16px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
 .writing-body hr {
   border: 0;
   border-top: 1px solid var(--line);

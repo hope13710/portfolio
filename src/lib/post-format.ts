@@ -89,11 +89,13 @@ const escapeAttr = (value: string) =>
   value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 const VIDEO_FILE = /\.(mp4|webm|mov|m4v)(\?|$)/i;
+const LOGO_FILE = /\/logo-[^/]*$/;
 
 /** The post's picture for the list and link previews: the chosen cover, else the first picture in the text. */
 export function coverOf(meta: PostMeta, body: string) {
   if (meta.cover) return meta.cover;
-  for (const [, src] of body.matchAll(/!\[[^\]]*\]\(([^)\s]+)\)/g)) if (!VIDEO_FILE.test(src)) return src;
+  // Logos (files named logo-…) mark a section; they are never the post's picture.
+  for (const [, src] of body.matchAll(/!\[[^\]]*\]\(([^)\s]+)\)/g)) if (!VIDEO_FILE.test(src) && !LOGO_FILE.test(src)) return src;
   return "";
 }
 
