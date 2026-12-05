@@ -26,7 +26,7 @@ Plug and Play, U of T Hatchery, Martin Trust Center for MIT Entrepreneurship 등
 ![직접 타 본 Tesla Robotaxi.](/writings/images/go-global-mx8tz424n9h.jpg)
 ![스탠퍼드 대학교 캠퍼스](/writings/images/go-global-mx8tz469v91.jpg)
 ![실리콘밸리의 발상지, 팰로앨토의 HP Garage](/writings/images/go-global-mx8tz4bmgt1.jpg)
-![마운틴뷰 Google 본사](/writings/images/go-global-mx8tz4fiitv.jpg)
+![마운틴뷰 Google 본사 앞에서](/writings/images/go-global-google-hq.jpg)
 ![혁신적 검색 순위 알고리즘 PageRank와 구글의 탄생을 기념하는 IEEE Milestone 동판](/writings/images/go-global-mx8tz4jl1ea.jpg)
 ![산타클라라 인텔 본사](/writings/images/go-global-mx8tz4muvj2.jpg)
 ![Intel Museum. “Don’t be encumbered by history. Go off and do something wonderful.” — 로버트 노이스](/writings/images/go-global-mx8tz4qwkjy.jpg)
