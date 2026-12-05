@@ -1,5 +1,5 @@
 ---
-title: Go Global에서 만난 사람들
+title: 샌프란시스코, 토론토, 보스턴에서 만난 사람들
 date: 2026-01-10
 summary: Plug and Play, U of T Hatchery, STARS Lab, Martin Trust Center for MIT Entrepreneurship에서 나눈 대화와 배운 것들
 location: San Francisco · Toronto · Boston
@@ -44,9 +44,9 @@ AI 시대에 가장 중요한 건 **끊임없이 배우는 것**이라고 했다
 
 ---
 
-## 4. Martin Trust Center for MIT Entrepreneurship · Ecosystem Builder & Entrepreneur in Residence
+## 4. Martin Trust Center for MIT Entrepreneurship · Ben Soltoff (Ecosystem Builder & Entrepreneur in Residence)
 
-Martin Trust Center는 MIT 창업 교육의 중심이다. 정규 수업과 비교과 프로그램을 함께 운영한다. 인터뷰이는 기후·에너지 분야를 맡아 학생 창업가를 코칭하는 Ecosystem Builder이자 Entrepreneur in Residence이고, *Disciplined Entrepreneurship*의 기후·에너지 버전을 쓴 사람이다.
+Martin Trust Center는 MIT 창업 교육의 중심이다. 정규 수업과 비교과 프로그램을 함께 운영한다. Ben Soltoff는 기후·에너지 분야를 맡아 학생 창업가를 코칭하는 Ecosystem Builder이자 Entrepreneur in Residence이고, *Disciplined Entrepreneurship*의 기후·에너지 버전인 *Disciplined Entrepreneurship for Climate and Energy Ventures*를 쓴 저자다.
 
 **창업은 배울 수 있는 기술(craft)이다.** 타고나는 예술도, 정답이 있는 과학도 아니다. 그래서 MIT는 약 12년 전 정립된 *Disciplined Entrepreneurship* 프레임워크로 창업을 가르친다.
 
