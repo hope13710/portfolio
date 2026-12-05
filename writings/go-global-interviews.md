@@ -15,7 +15,7 @@ lang: ko
 
 ![](/writings/images/logo-sastra-robotics.png)
 
-![](/writings/images/go-global-interviews-mx9tpxkorye.jpg)
+![](/writings/images/go-global-interviews-mx9u82xdkk8.jpg)
 
 Aronin은 Sastra Robotics의 창업자다. Sastra Robotics는 피지컬 AI로 터치스크린 기기를 직접 눌러 테스트하는 로봇을 만든다. 로봇이 카메라로 화면을 '보고', 사람이 손으로 하던 테스트 케이스를 대신 실행한다. 사람이 45분에서 1시간 걸리던 작업이 2분 안으로 줄어든다.
 
@@ -35,6 +35,11 @@ Aronin은 Sastra Robotics의 창업자다. Sastra Robotics는 피지컬 AI로 �
 
 ![](/writings/images/logo-hatchery.png)
 
+:::carousel 16:9
+![](/writings/images/go-global-interviews-mx9uathdwr9.jpg)
+![](/writings/images/go-global-interviews-mx9uatlotj4.jpg)
+:::
+
 The Entrepreneurship Hatchery는 2012년에 만들어진 토론토 대학교 공과대학 소속 창업 기관이다. 매년 약 200개 팀이 지원하고, 그중 40\~50개 팀을 뽑는다. 팀마다 학생이 보통 2\~3명 이상이다. 지금까지 150개 이상의 회사를 출범시켜 캐나다에 700개 이상의 일자리를 만들었다. 대표적인 사례는 우주 통신 기업 Kepler Communications이고, 공동 창업자를 찾아 주는 도구 같은 학생 서비스도 운영한다.
 
 AI 시대에 창업가에게 가장 중요한 걸 묻자 답은 분명했다. **만들기 전에 문제를 먼저 이해하라.** 이제 소프트웨어는 아주 빠르게 만들 수 있다. 하지만 스타트업의 90%는 아무도 원하지 않는 걸 만들어서 실패한다. 그래서 누구의 어떤 문제를 푸는지 먼저 정하고, 만들기 전에 고객과 이야기해서 실제로 돈을 낼 사람이 있는지 확인해야 한다. **'비타민'이 아니라 '진통제'가 되어야 한다.**
@@ -46,6 +51,8 @@ Hatchery의 목표는 학생들이 졸업할 때 학위만이 아니라 **스스
 ## 3. U of T STARS Lab
 
 ![](/writings/images/logo-stars-lab.png)
+
+![](/writings/images/go-global-interviews-mx9u9ed7n5v.jpg)
 
 Hatchery 옆에 있는 STARS Lab은 회사가 아니라 대학 연구실이다. 로봇 팔 같은 로봇 조작(Robot Manipulation)을 중심으로 인지(Perception), 위치 추정(Localization) 연구를 한다. 창업이나 비즈니스 지원은 전부 Hatchery가 맡고, 연구실은 학문과 연구에 집중한다.
 
