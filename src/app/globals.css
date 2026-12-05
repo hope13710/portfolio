@@ -3838,6 +3838,12 @@ input[type="date"].ad-prop-input {
   text-align: left;
 }
 
+/* iPhone Safari centres the date inside its own inner box unless told otherwise. */
+input[type="date"].ad-prop-input::-webkit-date-and-time-value {
+  text-align: left;
+  margin: 0;
+}
+
 .ad-slug {
   display: flex;
   align-items: center;
