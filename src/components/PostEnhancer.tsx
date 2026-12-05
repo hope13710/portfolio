@@ -96,5 +96,74 @@ export function enhanceCarousel(track: HTMLElement) {
   next.addEventListener("click", () => go(1));
   track.addEventListener("scroll", update, { passive: true });
   update();
-  return () => track.removeEventListener("scroll", update);
+  const stopScrub = scrubDots(dots, track, slides.length, index);
+  return () => {
+    track.removeEventListener("scroll", update);
+    stopScrub();
+  };
+}
+
+/**
+ * As on Instagram: press and hold the dots (or start dragging along them), then slide left or
+ * right to flip through the pictures quickly; lift to stay on the one shown.
+ */
+function scrubDots(dots: HTMLElement, track: HTMLElement, total: number, index: () => number) {
+  const HOLD_MS = 250;
+  const STEP_PX = 18; // finger travel per picture
+  let drag: { id: number; x: number; y: number; from: number; on: boolean; timer: number } | null = null;
+
+  const show = (i: number) => {
+    // Jump without the smooth scroll so fast scrubbing keeps up with the finger.
+    track.style.scrollBehavior = "auto";
+    track.scrollLeft = i * track.clientWidth;
+    track.style.scrollBehavior = "";
+  };
+  const start = () => {
+    if (!drag || drag.on) return;
+    drag.on = true;
+    drag.from = index();
+    dots.setAttribute("data-scrubbing", "");
+    navigator.vibrate?.(8);
+  };
+  const end = () => {
+    if (!drag) return;
+    window.clearTimeout(drag.timer);
+    drag = null;
+    dots.removeAttribute("data-scrubbing");
+  };
+
+  const down = (e: PointerEvent) => {
+    if (e.button !== 0) return;
+    dots.setPointerCapture(e.pointerId);
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, from: index(), on: false, timer: window.setTimeout(start, HOLD_MS) };
+  };
+  const move = (e: PointerEvent) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x;
+    if (!drag.on) {
+      // A clear sideways drag starts scrubbing at once; anything else waits for the hold.
+      if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(e.clientY - drag.y)) {
+        start();
+        if (drag) drag.x = e.clientX;
+      }
+      return;
+    }
+    e.preventDefault();
+    const i = Math.min(total - 1, Math.max(0, drag.from + Math.round(dx / STEP_PX)));
+    if (i !== index()) show(i);
+  };
+
+  dots.addEventListener("pointerdown", down);
+  dots.addEventListener("pointermove", move);
+  dots.addEventListener("pointerup", end);
+  dots.addEventListener("pointercancel", end);
+  dots.addEventListener("lostpointercapture", end);
+  return () => {
+    end();
+    dots.removeEventListener("pointerdown", down);
+    dots.removeEventListener("pointermove", move);
+    dots.removeEventListener("pointerup", end);
+    dots.removeEventListener("pointercancel", end);
+    dots.removeEventListener("lostpointercapture", end);
+  };
 }

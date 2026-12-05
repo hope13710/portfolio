@@ -2598,12 +2598,24 @@ html:has(.admin-page) {
   pointer-events: none;
 }
 
+/* The dots row is also a scrubber (hold and slide to flip through pictures), so its touch area
+   reaches well past the 6px dots and the page doesn't scroll under the finger. */
 .post-carousel-dots {
   display: flex;
   justify-content: center;
+  align-items: center;
   gap: 4px;
-  height: 6px;
-  margin-top: 10px;
+  margin-top: 0;
+  padding: 10px 0 4px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  cursor: grab;
+}
+
+.post-carousel-dots[data-scrubbing] {
+  cursor: grabbing;
 }
 
 .post-carousel-dots span {
@@ -2611,7 +2623,11 @@ html:has(.admin-page) {
   height: 6px;
   border-radius: 999px;
   background: var(--line);
-  transition: background-color 0.2s ease;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.post-carousel-dots[data-scrubbing] span {
+  transform: scale(1.35);
 }
 
 .post-carousel-dots span[data-on] {
