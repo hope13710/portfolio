@@ -983,10 +983,13 @@ function Editor({
   );
 }
 
-/** Scales a picture down to at most 1600px wide and re-encodes it as JPEG to keep the repository small. */
+/**
+ * Scales a picture down to at most 1600px on its longer side and re-encodes it as JPEG, so a tall
+ * phone photo doesn't weigh 1MB+ and long posts stay quick to open on mobile data.
+ */
 async function shrink(file: File): Promise<{ base64: string; blob: Blob }> {
   const bitmap = await createImageBitmap(file);
-  const scale = Math.min(1, 1600 / bitmap.width);
+  const scale = Math.min(1, 1600 / Math.max(bitmap.width, bitmap.height));
   const canvas = document.createElement("canvas");
   canvas.width = Math.round(bitmap.width * scale);
   canvas.height = Math.round(bitmap.height * scale);
