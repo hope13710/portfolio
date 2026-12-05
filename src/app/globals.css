@@ -2018,7 +2018,9 @@ html:has(.writing-page) {
 
 /* An organization's logo (a file named logo-…) heads its section: small, on a white card so
    dark wordmarks stay legible in dark mode, like the sponsor logos on the portfolio. */
-.writing-body img[src*="/writings/images/logo-"] {
+.writing-body img[src*="/writings/images/logo-"],
+/* The editor shows them the same way, so what you edit matches the post. */
+.block-editor img.bn-visual-media[src*="/writings/images/logo-"] {
   display: block;
   box-sizing: content-box;
   width: auto;
