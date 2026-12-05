@@ -179,7 +179,10 @@ export function renderBody(body: string, basePath: string) {
         ? `<video src="${src}" controls playsinline preload="metadata" aria-label="${alt}"></video>`
         : tag,
     );
-  return withBasePath(html, basePath);
+  // Every picture after the first loads only as the reader nears it, so a long post opens quickly.
+  let pictures = 0;
+  const lazy = html.replace(/<img (?![^>]*\bloading=)/g, (tag) => (pictures++ ? '<img loading="lazy" decoding="async" ' : tag));
+  return withBasePath(lazy, basePath);
 }
 
 /** A file name that is safe as a web address: lowercase letters, digits and single hyphens. */

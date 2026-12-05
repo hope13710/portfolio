@@ -106,7 +106,15 @@ export function WritingSearch({ exclude }: { exclude?: string }) {
             load();
           }}
           onFocus={load}
-          placeholder={lang === "ko" ? "다른 글 검색" : "Search other writings"}
+          placeholder={
+            exclude
+              ? lang === "ko"
+                ? "다른 글 검색"
+                : "Search other writings"
+              : lang === "ko"
+                ? "글 검색"
+                : "Search writings"
+          }
           aria-label={lang === "ko" ? "글 검색" : "Search writings"}
           enterKeyHint="search"
         />

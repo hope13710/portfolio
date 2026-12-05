@@ -16,7 +16,9 @@ export const dynamicParams = false;
 
 export function generateStaticParams() {
   const posts = getPosts();
-  return posts.length > 0 ? posts.map((post) => ({ slug: post.slug })) : [{ slug: "_none" }];
+  return posts.length > 0
+    ? posts.map((post) => ({ slug: post.slug }))
+    : [{ slug: "_none" }];
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -31,9 +33,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: post.summary,
       url: "./",
       // Relative to the site address (metadataBase), so the base path is kept; falls back to the site picture.
-      ...(post.cover ? { images: [post.cover.replace(/^\//, "")] } : {}),
+      // A post's openGraph replaces the site's, so a post without pictures names the site picture itself.
+      images: [post.cover ? post.cover.replace(/^\//, "") : "og.png"],
     },
-    ...(post.cover ? { twitter: { card: "summary_large_image", images: [post.cover.replace(/^\//, "")] } } : {}),
+    twitter: {
+      card: "summary_large_image",
+      images: [post.cover ? post.cover.replace(/^\//, "") : "og.png"],
+    },
   };
 }
 
@@ -66,7 +72,11 @@ export default async function PostPage({ params }: Props) {
               </>
             )}
           </p>
-          <div id="post-body" className="writing-body" dangerouslySetInnerHTML={{ __html: post.html }} />
+          <div
+            id="post-body"
+            className="writing-body"
+            dangerouslySetInnerHTML={{ __html: post.html }}
+          />
           <PostEnhancer rootId="post-body" />
           {post.tags.length > 0 && (
             <p className="writing-tags">
