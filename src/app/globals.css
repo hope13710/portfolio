@@ -4010,3 +4010,107 @@ input[type="date"].ad-prop-input {
     display: none;
   }
 }
+
+/* ───────── Search at the foot of the list and of each post ───────── */
+.writing-search {
+  margin: 56px 0 0;
+}
+
+.writing-search-field {
+  position: relative;
+  display: block;
+}
+
+.writing-search-field svg {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  margin-top: -9px;
+  fill: none;
+  stroke: var(--faint);
+  stroke-width: 2;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.writing-search-field input {
+  width: 100%;
+  height: 46px;
+  padding: 0 16px 0 42px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--fg);
+  /* 16px keeps iPhone Safari from zooming in on focus. */
+  font: inherit;
+  font-size: 16px;
+  transition: border-color 0.2s ease;
+}
+
+.writing-search-field input::placeholder {
+  color: var(--faint);
+}
+
+.writing-search-field input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.writing-search-results {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.writing-search-results li {
+  border-bottom: 1px solid var(--line);
+}
+
+.writing-search-results a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 12px;
+  row-gap: 4px;
+  padding: 14px 0;
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.writing-search-title {
+  font-size: 16px;
+  font-weight: 650;
+  transition: color 0.2s ease;
+}
+
+.writing-search-results a:hover .writing-search-title {
+  color: var(--accent);
+}
+
+.writing-search-results time {
+  padding-top: 2px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--faint);
+}
+
+.writing-search-snippet {
+  grid-column: 1 / -1;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.writing-search-snippet mark {
+  background: none;
+  color: var(--accent);
+  font-weight: 650;
+}
+
+.writing-search-empty {
+  margin: 14px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}

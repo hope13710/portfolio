@@ -4,6 +4,7 @@ import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
 import { T } from "@/components/T";
 import { WritingList } from "@/components/WritingList";
+import { WritingSearch } from "@/components/WritingSearch";
 import { assetUrl, getPosts } from "@/lib/writings";
 
 export const metadata: Metadata = {
@@ -45,6 +46,8 @@ export default function WritingsPage() {
               <T t={{ ko: "첫 글을 준비하고 있습니다.", en: "The first post is on its way." }} />
             </p>
           )}
+
+          {posts.length > 1 && <WritingSearch />}
 
           <p className="writing-back">
             <Link href="/">

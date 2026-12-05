@@ -6,6 +6,7 @@ import { PinIcon } from "@/components/PinIcon";
 import { PostEnhancer } from "@/components/PostEnhancer";
 import { SiteHeader } from "@/components/SiteHeader";
 import { T } from "@/components/T";
+import { WritingSearch } from "@/components/WritingSearch";
 import { formatDate, getPost, getPosts } from "@/lib/writings";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -76,6 +77,7 @@ export default async function PostPage({ params }: Props) {
               ))}
             </p>
           )}
+          <WritingSearch exclude={post.slug} />
           <p className="writing-back">
             <Link href="/writings/">
               ← <T t={{ ko: "글 목록", en: "All writings" }} />
