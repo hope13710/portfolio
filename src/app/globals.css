@@ -2664,6 +2664,21 @@ html:has(.admin-page) {
   outline: none;
 }
 
+/*
+ * Tapping the carousel selects it as a block, and the editor then hides its own cursor and text
+ * highlight everywhere inside (ProseMirror-hideselection), which also hid them in this field: on a
+ * phone you couldn't see where you were typing. Give the field its own cursor and highlight back.
+ */
+.carousel-editor .carousel-caption-input {
+  caret-color: var(--accent);
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.carousel-editor .carousel-caption-input::selection {
+  background: var(--accent-soft);
+}
+
 .carousel-caption-input::placeholder {
   color: var(--faint);
 }
