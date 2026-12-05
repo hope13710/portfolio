@@ -15,7 +15,7 @@ lang: ko
 ![Plug and Play 로비. 파트너 기업들의 로고가 벽을 가득 채우고 있다](/writings/images/go-global-mx8p3k4xbkb.jpg)
 :::
 
-Plug and Play, U of T Hatchery, Martin Trust Center for MIT Entrepreneurship 등에서 나눈 대화는 [샌프란시스코, 토론토, 보스턴에서 만난 사람들](../go-global-interviews/)에 따로 정리했다.
+Plug and Play, U of T Hatchery, Martin Trust Center for MIT Entrepreneurship 등에서 나눈 대화는 [실리콘밸리, 토론토, 보스턴에서 만난 사람들](../go-global-interviews/)에 따로 정리했다.
 
 :::carousel 4:5
 ![샌프란시스코 도심의 Waymo 자율주행 택시를 주 이동 수단으로 이용했다.](/writings/images/go-global-mx8tz3kt8h0.jpg)

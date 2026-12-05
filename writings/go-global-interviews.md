@@ -1,8 +1,8 @@
 ---
-title: 샌프란시스코, 토론토, 보스턴에서 만난 사람들
+title: 실리콘밸리, 토론토, 보스턴에서 만난 사람들
 date: 2026-01-10
 summary: Plug and Play, U of T Hatchery, STARS Lab, Martin Trust Center for MIT Entrepreneurship에서 나눈 대화와 배운 것들
-location: San Francisco · Toronto · Boston
+location: Silicon Valley · Toronto · Boston
 tags: 개인 메모
 lang: ko
 ---
