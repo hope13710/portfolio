@@ -250,8 +250,8 @@ export const stages: Stage[] = [
       {
         src: enactusGallery04,
         alt: {
-          ko: "2025.06 ㈜캥스터즈 조정흠 부대표 초청 특강 — 캠퍼스타운 역대 최대 참석",
-          en: "Jun 2025 · Talk by Kangsters VP Jo Jeong-heum — Campus Town’s best-attended talk",
+          ko: "2025.06 ㈜캥스터즈 조정흠 부대표 초청 특강",
+          en: "Jun 2025 · Talk by Kangsters VP Jo Jeong-heum",
         },
       },
       {
