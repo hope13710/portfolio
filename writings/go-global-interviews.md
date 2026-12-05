@@ -6,6 +6,7 @@ location: Silicon Valley · Toronto · Boston
 tags: 개인 메모
 lang: ko
 ---
+
 3주간 미국과 캐나다를 돌며 창업자, 액셀러레이터, 대학 창업 기관, 연구실 사람들을 만났다. 질문은 대부분 비슷했다. 어떻게 창업 생태계가 돌아가는지, 그리고 **AI 시대에 창업가에게 가장 중요한 것은 무엇인지.** 훨씬 많은 사람들과 이야기를 나눴지만, 여기에는 공개 인터뷰와 콘텐츠 제작에 동의해 준 분들과의 대화만 정리해 둔다.
 
 ---
@@ -13,6 +14,8 @@ lang: ko
 ## 1. Plug and Play · Aronin (Sastra Robotics)
 
 ![](/writings/images/logo-sastra-robotics.png)
+
+![](/writings/images/go-global-interviews-mx9tpxkorye.jpg)
 
 Aronin은 Sastra Robotics의 창업자다. Sastra Robotics는 피지컬 AI로 터치스크린 기기를 직접 눌러 테스트하는 로봇을 만든다. 로봇이 카메라로 화면을 '보고', 사람이 손으로 하던 테스트 케이스를 대신 실행한다. 사람이 45분에서 1시간 걸리던 작업이 2분 안으로 줄어든다.
 
@@ -53,6 +56,11 @@ AI 시대에 가장 중요한 건 **끊임없이 배우는 것**이라고 했다
 ## 4. Martin Trust Center for MIT Entrepreneurship · Ben Soltoff (Ecosystem Builder & Entrepreneur in Residence)
 
 ![](/writings/images/logo-martin-trust-center.png)
+
+:::carousel 16:9
+![](/writings/images/go-global-interviews-mx9tx9s31zg.jpg)
+![](/writings/images/go-global-interviews-mx9tugy0kis.jpg)
+:::
 
 Martin Trust Center는 MIT 창업 교육의 중심이다. 정규 수업과 비교과 프로그램을 함께 운영한다. Ben Soltoff는 기후·에너지 분야를 맡아 학생 창업가를 코칭하는 Ecosystem Builder이자 Entrepreneur in Residence이고, *Disciplined Entrepreneurship*의 기후·에너지 버전인 *Disciplined Entrepreneurship for Climate and Energy Ventures*를 쓴 저자다.
 
