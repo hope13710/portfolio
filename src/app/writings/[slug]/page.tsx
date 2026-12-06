@@ -24,6 +24,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = getPost((await params).slug);
   if (!post) return {};
+  const share = post.cover ? post.cover.replace(/^\//, "") : `writings/${post.slug}/card.png`;
   return {
     title: `${post.title} — 강주영`,
     description: post.summary,
@@ -33,13 +34,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: post.summary,
       url: "./",
       // Relative to the site address (metadataBase), so the base path is kept; falls back to the site picture.
-      // A post's openGraph replaces the site's, so a post without pictures names the site picture itself.
-      images: [post.cover ? post.cover.replace(/^\//, "") : "og.png"],
+      // A post without pictures gets a card with its own title, drawn at build time (card.png/route.tsx).
+      images: [share],
     },
-    twitter: {
-      card: "summary_large_image",
-      images: [post.cover ? post.cover.replace(/^\//, "") : "og.png"],
-    },
+    twitter: { card: "summary_large_image", images: [share] },
   };
 }
 

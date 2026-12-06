@@ -7,9 +7,15 @@ import { WritingList } from "@/components/WritingList";
 import { WritingSearch } from "@/components/WritingSearch";
 import { assetUrl, getPosts } from "@/lib/writings";
 
+const title = "Writings — 강주영";
+const description = "강주영이 만들고, 배우고, 생각한 것들.";
+
 export const metadata: Metadata = {
-  title: "Writings — 강주영",
-  description: "강주영이 만들고, 배우고, 생각한 것들.",
+  title,
+  description,
+  // Its own preview when shared, not the portfolio's (card.png/route.tsx draws the picture).
+  openGraph: { type: "website", title, description, url: "./", images: ["writings/card.png"] },
+  twitter: { card: "summary_large_image", title, description, images: ["writings/card.png"] },
 };
 
 /** A plain list of posts: date and title, newest first. */
