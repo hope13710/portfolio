@@ -14,8 +14,7 @@ lang: ko
 
 콘텐츠는 무한히 늘어날 수 있다. 사람의 하루는 여전히 24시간이다.
 
-숫자로 보면 분명하다. 2025년 한 해 동안 스트리밍 서비스에는 하루 평균 10만 6천 곡이 새로 올라왔다. ([Luminate](https://luminatedata.com/wp-content/uploads/2026/01/2025-Year-End-Music-Report-1.2026.pdf))\
-2023년에는 스트리밍 서비스에 있는 곡 1억 8,400만 곡 중 4,560만 곡이 1년 내내 한 번도 재생되지 않았다. ([Luminate](https://luminatedata.com/reports/yearend-music-industry-report/))
+숫자로 보면 분명하다. 2025년 한 해 동안 스트리밍 서비스에는 하루 평균 10만 6천 곡이 새로 올라왔다. ([Luminate](https://luminatedata.com/wp-content/uploads/2026/01/2025-Year-End-Music-Report-1.2026.pdf)) 2023년에는 스트리밍 서비스에 있는 곡 1억 8,400만 곡 중 4,560만 곡이 1년 내내 한 번도 재생되지 않았다. ([Luminate](https://luminatedata.com/reports/yearend-music-industry-report/))
 
 AI는 이 흐름을 더 빠르게 만들었다. 2026년 6월 기준으로 Deezer에 매일 올라오는 곡의 절반 이상이 AI로 만든 곡이다. 그런데 이 곡들이 전체 재생에서 차지하는 비중은 1\~3%에 그친다. 공급은 폭발했지만 사람들의 귀는 그쪽으로 가지 않았다.
 
