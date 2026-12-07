@@ -468,6 +468,7 @@ export const contact = {
     ],
   },
   email: "hope13710@gmail.com",
+  linkedin: "https://www.linkedin.com/in/juyeong-kang-b82746304",
   /** One picture for the next stage: a direction, not an achievement, so its caption stays plain. */
   photo: {
     src: sfGoldenGate,

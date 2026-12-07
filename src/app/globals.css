@@ -1144,6 +1144,31 @@ html[data-lang="en"] .intro-body {
   transform: translateY(-1px);
 }
 
+/* LinkedIn: a round icon button the height of the email button, outlined like "Read my writings". */
+.contact-linkedin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--fg);
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.contact-linkedin svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.contact-linkedin:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
 .contact-foot {
   margin-top: clamp(28px, 6vh, 64px);
   padding-top: 18px;
