@@ -1,12 +1,12 @@
 ---
-title: 성공한 창업자는 왜 명문대 출신이 많을까
+title: 많은 성공한 창업자들의 공통점이 뭘까?
 date: 2026-12-08
 summary: 명문대가 창업자에게 주는 이점들
 tags: 개인 메모
 lang: ko
 ---
 
-느낌이 아니라 숫자로 확인되는 현상이다.
+그건 바로 대다수가 소위 말하는 명문대, top tier school 출신이라는 점이다. 그래서 알아봤는데 느낌이 아니라 숫자로 확인되는 현상이다.
 
 ![억만장자를 가장 많이 배출한 대학 (Visual Capitalist, Salas-Díaz & Young 2024)](/writings/images/why-top-school-founders-billionaires.jpg)
 
