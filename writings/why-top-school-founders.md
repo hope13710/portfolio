@@ -24,7 +24,7 @@ lang: ko
 
 #### **1. 네트워크**
 
-![](/writings/images/why-top-school-founders-mxedlq294tw.jpg)
+![‘페이팔 마피아’. 페이팔 출신들이 이후 테슬라, 링크드인, 유튜브, 옐프, 팔란티어를 만들거나 키웠다. (Fortune, 2007)](/writings/images/why-top-school-founders-mxedlq294tw.jpg)
 
 명문대에는 먼저 창업한 선배들과 동문 VC, 액셀러레이터가 있다. 이들이 후배를 끌어준다. 어떤 투자사가 요즘 무엇을 보는지, 어디서 사람을 구하는지 같은 정보도 이 안에서 먼저 돈다. 그 중심에는 대학 동아리와 동문회가 있다.
 
@@ -32,7 +32,7 @@ lang: ko
 
 #### 2. 열정 있는 동료 집단
 
-![](/writings/images/why-top-school-founders-mxedqhd8eia.jpg)
+![에어비앤비 공동창업자 브라이언 체스키, 네이선 블레차르지크, 조 게비아. 체스키와 게비아는 로드아일랜드 디자인스쿨(RISD) 동문이다.](/writings/images/why-top-school-founders-mxedqhd8eia.jpg)
 
 공동창업을 한다는 것은 결혼과 같다. 창업에서 가장 어려운 일 중 하나는 공동창업자를 구하는 것이다. 명문대에는 열정 있고 똑똑한 사람들이 한곳에 모여 있다. 그래서 함께 창업할 사람을 찾기가 쉽다. 또 매일 함께 지내는 동료들의 수준이 곧 나의 준거 기준이 된다.
 
