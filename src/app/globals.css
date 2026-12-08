@@ -2266,15 +2266,22 @@ html:has(.admin-page) {
   border-top: 1px solid var(--line);
 }
 
-.admin-list li button {
+.admin-list li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-bottom: 1px solid var(--line);
+}
+
+.admin-list li > .admin-row-main {
+  flex: 1;
+  min-width: 0;
   display: grid;
   grid-template-columns: 7em minmax(0, 1fr) auto;
   align-items: center;
   gap: 14px;
-  width: 100%;
   padding: 16px 4px;
   border: 0;
-  border-bottom: 1px solid var(--line);
   background: none;
   color: var(--fg);
   font: inherit;
@@ -2282,8 +2289,46 @@ html:has(.admin-page) {
   cursor: pointer;
 }
 
-.admin-list li button:hover .admin-list-title {
+.admin-list li > .admin-row-main:hover .admin-list-title {
   color: var(--accent);
+}
+
+.admin-filter {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.admin-filter button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-filter button:hover {
+  color: var(--fg);
+}
+
+.admin-filter button[aria-selected="true"] {
+  border-color: transparent;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.admin-filter-count {
+  font-family: var(--mono);
+  font-size: 12px;
+  opacity: 0.75;
 }
 
 .admin-list-date {
@@ -2480,7 +2525,7 @@ html:has(.admin-page) {
     grid-template-columns: 1fr 1fr;
   }
 
-  .admin-list li button {
+  .admin-list li > .admin-row-main {
     grid-template-columns: minmax(0, 1fr) auto;
   }
 

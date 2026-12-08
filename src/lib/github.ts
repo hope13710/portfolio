@@ -134,6 +134,20 @@ export async function writeFiles(
   message: string,
   onProgress?: (done: number, total: number) => void,
 ) {
+  await commitChanges(token, files, [], message, onProgress);
+}
+
+/**
+ * Writes and deletes files in ONE commit, the same way as writeFiles. Used to publish, unpublish
+ * or delete a post together with the photos only it used, so the site deploys once.
+ */
+export async function commitChanges(
+  token: string,
+  files: { path: string; base64: string }[],
+  deletes: string[],
+  message: string,
+  onProgress?: (done: number, total: number) => void,
+) {
   // One file at a time: several large uploads at once get cut off on iPhone Safari ("Load failed").
   // A dropped upload is retried a few times before giving up.
   const blobs: string[] = [];
@@ -164,7 +178,11 @@ export async function writeFiles(
       method: "POST",
       body: JSON.stringify({
         base_tree: parent.tree.sha,
-        tree: files.map((f, i) => ({ path: f.path, mode: "100644", type: "blob", sha: blobs[i] })),
+        tree: [
+          ...files.map((f, i) => ({ path: f.path, mode: "100644", type: "blob", sha: blobs[i] })),
+          // A null sha removes the file from the tree.
+          ...deletes.map((path) => ({ path, mode: "100644", type: "blob", sha: null })),
+        ],
       }),
     });
     const commit = await call<{ sha: string }>(token, "/git/commits", {

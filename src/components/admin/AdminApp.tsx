@@ -13,6 +13,7 @@ import {
   MEDIA_DIR,
   POSTS_DIR,
   REPO,
+  commitChanges,
   deleteFile,
   encodeText,
   listDir,
@@ -34,7 +35,56 @@ const BlockEditor = dynamic(() => import("@/components/admin/BlockEditor"), {
 });
 const TEMPLATE = "_template.md";
 
-type Row = { file: string; slug: string; draft: boolean; title: string; date: string; tags: string[] };
+type Row = {
+  file: string;
+  sha: string;
+  slug: string;
+  draft: boolean;
+  title: string;
+  date: string;
+  tags: string[];
+  /** Repository paths of the photos and videos the post uses (public/writings/...). */
+  media: string[];
+};
+
+type Filter = "all" | "live" | "draft";
+const FILTER_KEY = "admin-list-filter";
+
+/** Repository paths of the photos and videos a post's text points to. */
+function mediaOf(text: string): string[] {
+  const found = text.match(/\/writings\/(?:images|media)\/[^\s)"'<>\]]+/g) ?? [];
+  return [...new Set(found.map((url) => `public${decodeURI(url)}`))];
+}
+
+/**
+ * Deletes a post in one commit. If some of its photos or videos are used by no other post,
+ * asks whether to delete them too, so they do not stay reachable on the site.
+ * Returns the message to show, or null if the person cancelled.
+ */
+async function deletePost(
+  token: string,
+  post: { file: string; slug: string; title: string },
+  media: string[],
+  usedElsewhere: Set<string>,
+): Promise<string | null> {
+  if (!window.confirm(`"${post.title || post.slug}" 글을 삭제할까요? 되돌릴 수 없습니다.`)) return null;
+  let orphans = media.filter((path) => !usedElsewhere.has(path));
+  if (orphans.length) {
+    // Only files that are really there; a post can point to one that was already removed.
+    const existing = new Set(
+      (await Promise.all([listDir(token, IMAGES_DIR), listDir(token, MEDIA_DIR)])).flat().map((e) => e.path),
+    );
+    orphans = orphans.filter((path) => existing.has(path));
+  }
+  const withMedia =
+    orphans.length > 0 &&
+    window.confirm(
+      `이 글에서만 쓰는 사진·영상이 ${orphans.length}개 있습니다. 함께 삭제할까요?\n\n` +
+        "확인: 함께 삭제 (사이트에서도 사라집니다)\n취소: 파일은 남겨 두기",
+    );
+  await commitChanges(token, [], [`${POSTS_DIR}/${post.file}`, ...(withMedia ? orphans : [])], `Writings: delete ${post.slug}`);
+  return withMedia ? `삭제했습니다. 사진·영상 ${orphans.length}개도 함께 지웠습니다.` : "삭제했습니다.";
+}
 
 /** Videos go into the repository as they are, so keep them small; longer ones belong on YouTube. */
 const MAX_VIDEO_MB = 25;
@@ -97,10 +147,20 @@ export function AdminApp() {
       );
       const loaded = await Promise.all(
         entries.map(async (e) => {
-          const { meta } = parsePost((await readFile(t, e.path)).text);
+          const { text } = await readFile(t, e.path);
+          const { meta } = parsePost(text);
           const draft = e.name.startsWith("_");
           const slug = e.name.replace(/^_/, "").replace(/\.md$/, "");
-          return { file: e.name, slug, draft, title: meta.title || slug, date: meta.date, tags: meta.tags };
+          return {
+            file: e.name,
+            sha: e.sha,
+            slug,
+            draft,
+            title: meta.title || slug,
+            date: meta.date,
+            tags: meta.tags,
+            media: mediaOf(text),
+          };
         }),
       );
       setRows(loaded.sort((a, b) => b.date.localeCompare(a.date)));
@@ -147,6 +207,47 @@ export function AdminApp() {
     }
   };
 
+  /** Photos and videos used by every post except `file`. */
+  const mediaElsewhere = (file: string | null) =>
+    new Set((rows ?? []).filter((r) => r.file !== file).flatMap((r) => r.media));
+
+  /** Publishes a draft or turns a live post back into a draft, straight from the list. */
+  const toggle = async (row: Row) => {
+    const target = fileName(row.slug, !row.draft);
+    if ((rows ?? []).some((r) => r.file === target)) {
+      setStatus({ kind: "error", text: `${target} 파일이 이미 있습니다. 글을 열어 주소를 바꿔 주세요.` });
+      return;
+    }
+    setStatus({ kind: "info", text: row.draft ? "공개하는 중…" : "임시저장으로 바꾸는 중…" });
+    try {
+      const { text } = await readFile(token, `${POSTS_DIR}/${row.file}`);
+      await commitChanges(
+        token,
+        [{ path: `${POSTS_DIR}/${target}`, base64: encodeText(text) }],
+        [`${POSTS_DIR}/${row.file}`],
+        `Writings: ${row.draft ? "publish" : "save draft"} ${row.slug}`,
+      );
+      setStatus({
+        kind: "ok",
+        text: row.draft ? "공개했습니다. 1~2분 뒤 사이트에 반영됩니다." : "임시저장으로 바꿨습니다. 사이트에서 내려갑니다.",
+      });
+      void refresh(token);
+    } catch (error) {
+      setStatus({ kind: "error", text: describe(error) });
+    }
+  };
+
+  const removeRow = async (row: Row) => {
+    try {
+      const message = await deletePost(token, row, row.media, mediaElsewhere(row.file));
+      if (!message) return;
+      setStatus({ kind: "ok", text: message });
+      void refresh(token);
+    } catch (error) {
+      setStatus({ kind: "error", text: describe(error) });
+    }
+  };
+
   const create = () =>
     setEditing({
       file: null,
@@ -182,6 +283,8 @@ export function AdminApp() {
           initial={editing}
           takenSlugs={(rows ?? []).filter((r) => r.file !== editing.file).map((r) => r.slug)}
           knownTags={[...new Set((rows ?? []).flatMap((r) => r.tags))]}
+          savedMedia={(rows ?? []).find((r) => r.file === editing.file)?.media ?? []}
+          mediaElsewhere={mediaElsewhere(editing.file)}
           onStatus={setStatus}
           onDone={(message) => {
             setEditing(null);
@@ -190,7 +293,7 @@ export function AdminApp() {
           }}
         />
       ) : (
-        <PostList rows={rows} onOpen={open} onCreate={create} />
+        <PostList rows={rows} onOpen={open} onCreate={create} onToggle={toggle} onDelete={removeRow} />
       )}
     </div>
   );
@@ -262,7 +365,54 @@ function Login({ onSignIn }: { onSignIn: (token: string) => void }) {
   );
 }
 
-function PostList({ rows, onOpen, onCreate }: { rows: Row[] | null; onOpen: (row: Row) => void; onCreate: () => void }) {
+function PostList({
+  rows,
+  onOpen,
+  onCreate,
+  onToggle,
+  onDelete,
+}: {
+  rows: Row[] | null;
+  onOpen: (row: Row) => void;
+  onCreate: () => void;
+  onToggle: (row: Row) => void;
+  onDelete: (row: Row) => void;
+}) {
+  const [filter, setFilter] = useState<Filter>("all");
+  // The last tab picked is remembered in this browser.
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(FILTER_KEY);
+      if (saved === "live" || saved === "draft") setFilter(saved);
+    } catch {
+      // Storage blocked: start on "all".
+    }
+  }, []);
+  const pick = (next: Filter) => {
+    setFilter(next);
+    try {
+      localStorage.setItem(FILTER_KEY, next);
+    } catch {
+      // Storage blocked: the tab still works for this visit.
+    }
+  };
+
+  const [menu, setMenu] = useState<string | null>(null);
+  useEffect(() => {
+    if (!menu) return;
+    const close = (e: MouseEvent) => !(e.target as HTMLElement).closest(".ad-menu") && setMenu(null);
+    document.addEventListener("mousedown", close);
+    return () => document.removeEventListener("mousedown", close);
+  }, [menu]);
+
+  const counts = {
+    all: rows?.length ?? 0,
+    live: rows?.filter((r) => !r.draft).length ?? 0,
+    draft: rows?.filter((r) => r.draft).length ?? 0,
+  };
+  const shown = (rows ?? []).filter((r) => filter === "all" || (filter === "draft") === r.draft);
+  const empty = { all: "아직 글이 없습니다.", live: "공개한 글이 없습니다.", draft: "임시저장한 글이 없습니다." };
+
   return (
     <section className="admin-list">
       <div className="admin-list-head">
@@ -271,19 +421,62 @@ function PostList({ rows, onOpen, onCreate }: { rows: Row[] | null; onOpen: (row
           + 새 글
         </button>
       </div>
+      <div className="admin-filter" role="tablist" aria-label="글 상태">
+        {(
+          [
+            ["all", "전체"],
+            ["live", "공개"],
+            ["draft", "임시저장"],
+          ] as const
+        ).map(([key, label]) => (
+          <button key={key} type="button" role="tab" aria-selected={filter === key} onClick={() => pick(key)}>
+            {label}
+            {rows && <span className="admin-filter-count">{counts[key]}</span>}
+          </button>
+        ))}
+      </div>
       {rows === null ? (
         <p className="admin-muted">불러오는 중…</p>
-      ) : rows.length === 0 ? (
-        <p className="admin-muted">아직 글이 없습니다.</p>
+      ) : shown.length === 0 ? (
+        <p className="admin-muted">{empty[filter]}</p>
       ) : (
         <ul>
-          {rows.map((row) => (
+          {shown.map((row) => (
             <li key={row.file}>
-              <button type="button" onClick={() => onOpen(row)}>
+              <button type="button" className="admin-row-main" onClick={() => onOpen(row)}>
                 <span className="admin-list-date">{row.date.replaceAll("-", ".")}</span>
                 <span className="admin-list-title">{row.title}</span>
                 <span className={`admin-badge${row.draft ? "" : " admin-badge-live"}`}>{row.draft ? "임시저장" : "공개"}</span>
               </button>
+              <div className="ad-menu">
+                <button
+                  type="button"
+                  className="ad-icon-btn"
+                  aria-label={`${row.title} 더 보기`}
+                  aria-expanded={menu === row.file}
+                  onClick={() => setMenu((m) => (m === row.file ? null : row.file))}
+                >
+                  <Icon name="more" />
+                </button>
+                {menu === row.file && (
+                  <div className="ad-menu-list" role="menu" onClick={() => setMenu(null)}>
+                    {!row.draft && (
+                      <button type="button" role="menuitem" onClick={() => window.open(`${BASE}/writings/${row.slug}/`, "_blank", "noopener")}>
+                        <Icon name="eye" />
+                        사이트에서 보기
+                      </button>
+                    )}
+                    <button type="button" role="menuitem" onClick={() => onToggle(row)}>
+                      <Icon name={row.draft ? "globe" : "lock"} />
+                      {row.draft ? "공개하기" : "임시저장으로 전환"}
+                    </button>
+                    <button type="button" role="menuitem" className="ad-danger" onClick={() => onDelete(row)}>
+                      <Icon name="trash" />
+                      삭제
+                    </button>
+                  </div>
+                )}
+              </div>
             </li>
           ))}
         </ul>
@@ -297,6 +490,8 @@ function Editor({
   initial,
   takenSlugs,
   knownTags,
+  savedMedia,
+  mediaElsewhere,
   onStatus,
   onDone,
 }: {
@@ -304,6 +499,8 @@ function Editor({
   initial: Draft;
   takenSlugs: string[];
   knownTags: string[];
+  savedMedia: string[];
+  mediaElsewhere: Set<string>;
   onStatus: (s: { kind: "info" | "error" | "ok"; text: string } | null) => void;
   onDone: (message?: string) => void;
 }) {
@@ -652,13 +849,18 @@ function Editor({
   };
 
   const remove = async () => {
-    if (!post.file || !post.sha) return;
-    if (!window.confirm(`"${post.meta.title || post.slug}" 글을 삭제할까요? 되돌릴 수 없습니다.`)) return;
+    if (!post.file) return;
     setBusy(true);
     try {
-      await deleteFile(token, `${POSTS_DIR}/${post.file}`, post.sha, `Writings: delete ${post.slug}`);
+      // What the saved file uses plus anything added in this session (uploads are committed right away).
+      const media = [...new Set([...savedMedia, ...mediaOf(serializePost(post.meta, post.body))])];
+      const message = await deletePost(token, { file: post.file, slug: post.slug, title: post.meta.title }, media, mediaElsewhere);
+      if (!message) {
+        setBusy(false);
+        return;
+      }
       setDirty(false);
-      onDone("삭제했습니다.");
+      onDone(message);
     } catch (error) {
       onStatus({ kind: "error", text: describe(error) });
       setBusy(false);
