@@ -335,8 +335,8 @@ export const stages: Stage[] = [
       {
         value: { ko: "MOU 체결", en: "MOU signed" },
         detail: {
-          ko: "(사)한국미혼모가족협회와 업무협약 · 언론 보도",
-          en: "With the Korean Unwed Mothers’ Families Association · in the news",
+          ko: "(사)한국미혼모가족협회와 업무협약",
+          en: "With the Korean Unwed Mothers’ Families Association",
         },
       },
       {
