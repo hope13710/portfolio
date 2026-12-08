@@ -16,6 +16,7 @@ import {
   commitChanges,
   deleteFile,
   encodeText,
+  lastChanged,
   listDir,
   loadToken,
   readFile,
@@ -43,9 +44,29 @@ type Row = {
   title: string;
   date: string;
   tags: string[];
+  summary: string;
+  /** The post's picture (cover or first photo), as written in the post. */
+  cover: string;
+  /** When the file last changed (ISO), filled in after the list shows. */
+  changed?: string;
   /** Repository paths of the photos and videos the post uses (public/writings/...). */
   media: string[];
 };
+
+/** "방금", "3시간 전", "5일 전"; older than a month shows the date. */
+function ago(iso: string) {
+  const minutes = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
+  if (minutes < 1) return "방금";
+  if (minutes < 60) return `${minutes}분 전`;
+  const hours = Math.round(minutes / 60);
+  if (hours < 24) return `${hours}시간 전`;
+  const days = Math.round(hours / 24);
+  if (days < 31) return `${days}일 전`;
+  return iso.slice(0, 10).replaceAll("-", ".");
+}
+
+/** Site paths need the base path; full URLs (other sites) are used as they are. */
+const imageUrl = (src: string) => (src.startsWith("/") ? `${BASE}${src}` : src);
 
 type Filter = "all" | "live" | "draft";
 const FILTER_KEY = "admin-list-filter";
@@ -148,7 +169,7 @@ export function AdminApp() {
       const loaded = await Promise.all(
         entries.map(async (e) => {
           const { text } = await readFile(t, e.path);
-          const { meta } = parsePost(text);
+          const { meta, body } = parsePost(text);
           const draft = e.name.startsWith("_");
           const slug = e.name.replace(/^_/, "").replace(/\.md$/, "");
           return {
@@ -159,11 +180,26 @@ export function AdminApp() {
             title: meta.title || slug,
             date: meta.date,
             tags: meta.tags,
+            summary: meta.summary,
+            cover: coverOf(meta, body),
             media: mediaOf(text),
           };
         }),
       );
       setRows(loaded.sort((a, b) => b.date.localeCompare(a.date)));
+      // Last-changed times come after the list is on screen; a failure just leaves them out.
+      void Promise.all(
+        loaded.map(async (row) => {
+          try {
+            return [row.file, await lastChanged(t, `${POSTS_DIR}/${row.file}`)] as const;
+          } catch {
+            return [row.file, ""] as const;
+          }
+        }),
+      ).then((times) => {
+        const byFile = new Map(times);
+        setRows((current) => current?.map((r) => ({ ...r, changed: byFile.get(r.file) || r.changed })) ?? current);
+      });
     } catch (error) {
       setRows([]);
       setStatus({ kind: "error", text: describe(error) });
@@ -444,8 +480,21 @@ function PostList({
           {shown.map((row) => (
             <li key={row.file}>
               <button type="button" className="admin-row-main" onClick={() => onOpen(row)}>
-                <span className="admin-list-date">{row.date.replaceAll("-", ".")}</span>
-                <span className="admin-list-title">{row.title}</span>
+                <span className="admin-thumb" aria-hidden="true">
+                  {row.cover && (
+                    // A picture that fails to load (not deployed yet, or gone) leaves the plain tile.
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={imageUrl(row.cover)} alt="" loading="lazy" onError={(e) => (e.currentTarget.style.visibility = "hidden")} />
+                  )}
+                </span>
+                <span className="admin-row-text">
+                  <span className="admin-list-title">{row.title}</span>
+                  {row.summary && <span className="admin-list-summary">{row.summary}</span>}
+                  <span className="admin-list-date">
+                    {row.date.replaceAll("-", ".")}
+                    {row.changed && ` · ${ago(row.changed)} 수정`}
+                  </span>
+                </span>
                 <span className={`admin-badge${row.draft ? "" : " admin-badge-live"}`}>{row.draft ? "임시저장" : "공개"}</span>
               </button>
               <div className="ad-menu">

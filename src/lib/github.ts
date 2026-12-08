@@ -100,6 +100,15 @@ export async function writeFile(token: string, path: string, base64: string, mes
   return res.content.sha;
 }
 
+/** When a file was last changed on the branch (ISO time), or "" if GitHub has no history for it. */
+export async function lastChanged(token: string, path: string) {
+  const commits = await call<{ commit: { committer: { date: string } } }[]>(
+    token,
+    `/commits?sha=${REPO.branch}&per_page=1&path=${encodeURIComponent(path)}`,
+  );
+  return commits[0]?.commit.committer.date ?? "";
+}
+
 export async function deleteFile(token: string, path: string, sha: string, message: string) {
   await call(token, `/contents/${encodePath(path)}`, {
     method: "DELETE",
