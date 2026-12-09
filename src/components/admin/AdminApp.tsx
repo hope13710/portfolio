@@ -1059,10 +1059,11 @@ function Editor({
           {(
             [
               ["write", "pencil", "편집"],
+              // The Markdown view lives in the ⋯ menu; it shows here only while it is open.
               ["markdown", "code", "마크다운"],
               ["preview", "eye", "미리보기"],
             ] as const
-          ).map(([key, icon, label]) => (
+          ).filter(([key]) => key !== "markdown" || tab === "markdown").map(([key, icon, label]) => (
             <button key={key} type="button" role="tab" aria-selected={tab === key} title={label} onClick={() => setTab(key)}>
               <Icon name={icon} />
               <span className="ad-views-label">{label}</span>
@@ -1081,6 +1082,10 @@ function Editor({
           </button>
           {menuOpen && (
             <div className="ad-menu-list" role="menu" onClick={() => setMenuOpen(false)}>
+              <button type="button" role="menuitem" onClick={() => setTab(tab === "markdown" ? "write" : "markdown")}>
+                <Icon name={tab === "markdown" ? "pencil" : "code"} />
+                {tab === "markdown" ? "편집기로 돌아가기" : "마크다운으로 보기"}
+              </button>
               <button type="button" role="menuitem" onClick={() => save(true)} disabled={!canSave}>
                 <Icon name={post.draft || !post.file ? "save" : "lock"} />
                 {secondaryLabel}
