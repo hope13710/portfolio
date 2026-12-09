@@ -2032,7 +2032,7 @@ html:has(.writing-page) {
   margin-right: 0;
   padding: 2px 0 2px 16px;
   border-left: 3px solid var(--quote-bar);
-  color: var(--muted);
+  color: var(--fg);
 }
 
 .writing-body img {
@@ -3362,7 +3362,7 @@ html:has(.admin-page) {
 
 .block-editor [data-content-type="quote"] blockquote {
   border-left: 3px solid var(--quote-bar);
-  color: var(--muted);
+  color: var(--fg);
 }
 
 .block-editor .rich-carousel {

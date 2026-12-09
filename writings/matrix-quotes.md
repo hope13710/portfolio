@@ -2,7 +2,7 @@
 title: 매트릭스 (The Matrix, 1999)
 date: 2026-12-09
 summary: 현실과 꿈, 진실과 선택에 관한 영화 <매트릭스>의 대사들.
-tags: 영화 노트
+tags: 개인 메모
 lang: ko
 ---
 
