@@ -42,6 +42,8 @@ const PATHS: Record<string, React.ReactNode> = {
     </>
   ),
   chevronDown: <path d="M6 9l6 6 6-6" />,
+  undo: <path d="M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11" />,
+  redo: <path d="m15 14 5-5-5-5M20 9H9.5a5.5 5.5 0 0 0 0 11H13" />,
   back: <path d="M19 12H5M12 19l-7-7 7-7" />,
   calendar: (
     <>

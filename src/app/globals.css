@@ -4246,3 +4246,60 @@ input[type="date"].ad-prop-input::-webkit-date-and-time-value {
   font-size: 14px;
   color: var(--muted);
 }
+
+/* Notion-style text colours from the editor (<span class="tc-red bg-yellow">). */
+:root {
+  --tc-gray: #9b9a97; --tc-brown: #64473a; --tc-red: #e03e3e; --tc-orange: #d9730d; --tc-yellow: #dfab01;
+  --tc-green: #4d6461; --tc-blue: #0b6e99; --tc-purple: #6940a5; --tc-pink: #ad1a72;
+  --bg-gray: #ebeced; --bg-brown: #e9e5e3; --bg-red: #fbe4e4; --bg-orange: #f6e9d9; --bg-yellow: #fbf3db;
+  --bg-green: #ddedea; --bg-blue: #ddebf1; --bg-purple: #eae4f2; --bg-pink: #f4dfeb;
+}
+html[data-theme="dark"] {
+  --tc-gray: #bebdb8; --tc-brown: #a27763; --tc-red: #ec4040; --tc-orange: #e3790d; --tc-yellow: #dfab01;
+  --tc-green: #6b8b87; --tc-blue: #0e87bc; --tc-purple: #8552d7; --tc-pink: #da208f;
+  --bg-gray: #3f3f3d; --bg-brown: #4a362c; --bg-red: #5c2626; --bg-orange: #5a3a12; --bg-yellow: #59460f;
+  --bg-green: #2f3d3b; --bg-blue: #133f52; --bg-purple: #3d2a5c; --bg-pink: #55203f;
+}
+.tc-gray { color: var(--tc-gray); } .tc-brown { color: var(--tc-brown); } .tc-red { color: var(--tc-red); }
+.tc-orange { color: var(--tc-orange); } .tc-yellow { color: var(--tc-yellow); } .tc-green { color: var(--tc-green); }
+.tc-blue { color: var(--tc-blue); } .tc-purple { color: var(--tc-purple); } .tc-pink { color: var(--tc-pink); }
+:is(.bg-gray, .bg-brown, .bg-red, .bg-orange, .bg-yellow, .bg-green, .bg-blue, .bg-purple, .bg-pink) { border-radius: 3px; padding: 0 2px; }
+.bg-gray { background: var(--bg-gray); } .bg-brown { background: var(--bg-brown); } .bg-red { background: var(--bg-red); }
+.bg-orange { background: var(--bg-orange); } .bg-yellow { background: var(--bg-yellow); } .bg-green { background: var(--bg-green); }
+.bg-blue { background: var(--bg-blue); } .bg-purple { background: var(--bg-purple); } .bg-pink { background: var(--bg-pink); }
+
+/* Undo / redo above the block editor (on phones they sit in the keyboard bar instead). */
+.admin-history {
+  position: sticky;
+  top: 8px;
+  z-index: 5;
+  display: flex;
+  justify-content: flex-end;
+  gap: 2px;
+  margin: 4px 0 -4px;
+  pointer-events: none;
+}
+.admin-history > * {
+  pointer-events: auto;
+}
+.admin-history button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 17px;
+  cursor: pointer;
+}
+.admin-history button:hover {
+  background: var(--accent-soft);
+  color: var(--fg);
+}
+@media (hover: none) {
+  .admin-history {
+    display: none;
+  }
+}

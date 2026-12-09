@@ -11,7 +11,15 @@ import { carouselSlides, escapeCaption } from "./post-format";
  * Pictures, videos, carousels and YouTube/Vimeo links use the same Markdown as before.
  */
 
-export type Styles = { bold?: boolean; italic?: boolean; underline?: boolean; strike?: boolean; code?: boolean };
+export type Styles = {
+  bold?: boolean;
+  italic?: boolean;
+  underline?: boolean;
+  strike?: boolean;
+  code?: boolean;
+  textColor?: string;
+  backgroundColor?: string;
+};
 export type StyledText = { type: "text"; text: string; styles: Styles };
 export type LinkContent = { type: "link"; href: string; content: StyledText[] };
 export type Inline = StyledText | LinkContent;
@@ -76,18 +84,51 @@ function runsToMarkdown(runs: StyledText[]): string {
   return out + pending;
 }
 
+/** Notion's colours, as BlockNote names them. Coloured text is saved as <span class="tc-red bg-yellow">…</span>. */
+export const COLORS = ["gray", "brown", "red", "orange", "yellow", "green", "blue", "purple", "pink"];
+
+function colorClass(styles: Styles | undefined) {
+  const tc = styles?.textColor;
+  const bg = styles?.backgroundColor;
+  return [tc && COLORS.includes(tc) ? `tc-${tc}` : "", bg && COLORS.includes(bg) ? `bg-${bg}` : ""].filter(Boolean).join(" ");
+}
+
+/** Runs → Markdown, wrapping each stretch of one colour in a span (outside the bold/italic marks). */
+function coloredToMarkdown(runs: StyledText[]): string {
+  let out = "";
+  let group: StyledText[] = [];
+  let cls = "";
+  const flush = () => {
+    if (!group.length) return;
+    const md = runsToMarkdown(group);
+    const m = md.match(/^(\s*)([\s\S]*?)(\s*)$/)!;
+    out += cls && m[2] ? `${m[1]}<span class="${cls}">${m[2]}</span>${m[3]}` : md;
+    group = [];
+  };
+  for (const run of runs) {
+    const c = colorClass(run.styles);
+    if (c !== cls) {
+      flush();
+      cls = c;
+    }
+    group.push(run);
+  }
+  flush();
+  return out;
+}
+
 export function inlineToMarkdown(content: Inline[] | undefined): string {
   if (!Array.isArray(content)) return "";
   let out = "";
   let runs: StyledText[] = [];
   const flush = () => {
-    out += runsToMarkdown(runs);
+    out += coloredToMarkdown(runs);
     runs = [];
   };
   for (const item of content) {
     if (item.type === "link") {
       flush();
-      out += `[${runsToMarkdown(item.content)}](${item.href.replace(/\)/g, "%29").replace(/ /g, "%20")})`;
+      out += `[${coloredToMarkdown(item.content)}](${item.href.replace(/\)/g, "%29").replace(/ /g, "%20")})`;
     } else if (item.type === "text") runs.push(item);
   }
   flush();
@@ -266,8 +307,9 @@ function inlineTokens(tokens: Token[] | undefined, styles: Styles = {}): Inline[
     else out.push({ type: "text", text, styles: { ...s } });
   };
   let underline = false;
+  let color: Styles = {};
   for (const t of tokens ?? []) {
-    const s = underline ? { ...styles, underline: true } : styles;
+    const s = { ...styles, ...(underline ? { underline: true } : {}), ...color };
     switch (t.type) {
       case "strong":
         out.push(...inlineTokens((t as Tokens.Strong).tokens, { ...s, bold: true }));
@@ -292,8 +334,16 @@ function inlineTokens(tokens: Token[] | undefined, styles: Styles = {}): Inline[
       }
       case "html": {
         const tag = (t as Tokens.HTML).text.trim().toLowerCase();
+        const span = tag.match(/^<span class="([\w -]*)">$/);
         if (tag === "<u>") underline = true;
         else if (tag === "</u>") underline = false;
+        else if (span) {
+          color = {};
+          for (const c of span[1].split(/\s+/)) {
+            const m = c.match(/^(tc|bg)-(\w+)$/);
+            if (m && COLORS.includes(m[2])) color[m[1] === "tc" ? "textColor" : "backgroundColor"] = m[2];
+          }
+        } else if (tag === "</span>") color = {};
         else push((t as Tokens.HTML).text, s);
         break;
       }

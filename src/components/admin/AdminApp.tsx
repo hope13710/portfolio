@@ -969,8 +969,25 @@ function Editor({
       <Icon name={icon} />
     </button>
   );
+  // Undo / redo: the block editor's own history, or the text box's (the browser keeps that one).
+  const history = (redo: boolean) => () =>
+    format(
+      (ed) => (redo ? ed.redo() : ed.undo()),
+      () => {
+        body.current?.focus();
+        document.execCommand(redo ? "redo" : "undo");
+      },
+    );
+  const historyButtons = (
+    <>
+      {tool("undo", "되돌리기 (⌘Z)", history(false))}
+      {tool("redo", "다시 실행 (⇧⌘Z)", history(true))}
+    </>
+  );
   const toolButtons = (
     <>
+      {historyButtons}
+      <span className="ad-tool-sep" aria-hidden="true" />
       {isRich &&
         tool("plus", "블록 추가", () => {
           const ed = blocks.current;
@@ -1166,9 +1183,13 @@ function Editor({
       {tab !== "preview" ? (
         <>
           {/* Notion has no toolbar above the page; it appears only for the raw Markdown view. */}
-          {!isRich && (
+          {!isRich ? (
             <div className="admin-toolbar" onMouseDown={keepFocus}>
               {toolButtons}
+            </div>
+          ) : (
+            <div className="admin-history" onMouseDown={keepFocus}>
+              {historyButtons}
             </div>
           )}
           {typing && (
