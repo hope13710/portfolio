@@ -2027,12 +2027,21 @@ html:has(.writing-page) {
   color: var(--accent);
 }
 
+/* As Notion draws a quote: a 3px bar in the text colour, 14px from the text, no space above or below inside it. */
 .writing-body blockquote {
   margin-left: 0;
   margin-right: 0;
-  padding: 2px 0 2px 16px;
-  border-left: 3px solid var(--quote-bar);
+  padding: 3px 14px;
+  border-left: 3px solid currentColor;
   color: var(--fg);
+}
+
+.writing-body blockquote > :first-child {
+  margin-top: 0;
+}
+
+.writing-body blockquote > * + * {
+  margin-top: 0.6em;
 }
 
 .writing-body img {
@@ -3361,7 +3370,9 @@ html:has(.admin-page) {
 }
 
 .block-editor [data-content-type="quote"] blockquote {
-  border-left: 3px solid var(--quote-bar);
+  margin: 0;
+  padding: 3px 14px;
+  border-left: 3px solid currentColor;
   color: var(--fg);
 }
 
