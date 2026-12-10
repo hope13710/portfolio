@@ -3,7 +3,7 @@ title: 스토리는 사라져도 캐릭터는 남는다
 date: 2025-08-14
 summary: 라인디지털프론티어 김신배 대표님의 말씀에서 출발한 캐릭터와 아티스트 IP의 지속 가능성에 대하여
 location: Tokyo
-tags: 개인 메모
+tags: 창업
 lang: ko
 ---
 

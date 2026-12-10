@@ -3,7 +3,7 @@ title: 글 제목
 date: 2026-01-10
 summary: 목록에서 제목 아래 한 줄로 보이는 요약 (생략 가능)
 location: San Francisco (생략 가능)
-tags: 창업, 글로벌 (쉼표로 구분, 생략 가능)
+tags: 창업 (창업 · 개인 메모 · 독서 노트 중에서. 쉼표로 여러 개 가능)
 lang: ko
 ---
 

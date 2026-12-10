@@ -3,7 +3,7 @@ title: 상하이에서의 마지막 밤
 date: 2025-10-26
 summary: 2025/10/24-27. 리카이푸의 <AI 슈퍼파워>를 읽고 비행기를 탔다.
 location: Shanghai
-tags: 개인 메모
+tags: 창업
 lang: ko
 ---
 
