@@ -173,7 +173,8 @@ export default function Home() {
               <p className="eyebrow" data-reveal>
                 <span className="eyebrow-stage">{stageNo(lastNo)}</span>
                 <span className="eyebrow-rule" aria-hidden="true" />
-                <span>{contact.nav}</span>
+                {/* The last stage is the one still ahead: its name takes the accent too. */}
+                <span className="eyebrow-stage">{contact.nav}</span>
               </p>
               <h2 className="contact-headline" data-reveal>
                 <T t={contact.headline} />
