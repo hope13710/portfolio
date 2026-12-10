@@ -7,13 +7,19 @@ import { PostEnhancer } from "@/components/PostEnhancer";
 import { SiteHeader } from "@/components/SiteHeader";
 import { T } from "@/components/T";
 import { WritingSearch } from "@/components/WritingSearch";
-import { assetUrl, formatDate, getPost, getPosts, type Post } from "@/lib/writings";
+import { formatDate, getPost, getPosts, type Post } from "@/lib/writings";
 
-/** Three other posts for the foot of a post: ones sharing a tag first, then the newest. */
-function otherPosts(post: Post) {
-  const others = getPosts().filter((p) => p.slug !== post.slug);
-  const related = others.filter((p) => p.tags.some((t) => post.tags.includes(t)));
-  return [...related, ...others.filter((p) => !related.includes(p))].slice(0, 3);
+/**
+ * The posts just before and after this one among posts with the same (first) tag, oldest to newest.
+ * A post alone in its tag steps through all posts instead.
+ */
+function neighbours(post: Post) {
+  const all = getPosts(); // newest first
+  const tag = post.tags[0];
+  const sameTag = tag ? all.filter((p) => p.tags.includes(tag)) : [];
+  const list = sameTag.length > 1 ? sameTag : all;
+  const at = list.findIndex((p) => p.slug === post.slug);
+  return { tag: list === sameTag ? tag : undefined, older: list[at + 1], newer: list[at - 1] };
 }
 
 type Props = { params: Promise<{ slug: string }> };
@@ -52,7 +58,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PostPage({ params }: Props) {
   const post = getPost((await params).slug);
   if (!post) notFound();
-  const others = otherPosts(post);
+  const { tag, older, newer } = neighbours(post);
 
   return (
     <>
@@ -93,40 +99,33 @@ export default async function PostPage({ params }: Props) {
               ))}
             </p>
           )}
-          {others.length > 0 && (
-            <section className="writing-more" aria-labelledby="writing-more-title">
-              <h2 id="writing-more-title" className="writing-more-title">
-                <T t={{ ko: "다른 글", en: "More writings" }} />
-              </h2>
-              <ol className="writing-list">
-                {others.map((p) => (
-                  <li key={p.slug}>
-                    <Link href={`/writings/${p.slug}/`} className={p.cover ? "has-thumb" : undefined}>
-                      {p.cover && (
-                        // eslint-disable-next-line @next/next/no-img-element -- uploaded picture, already sized by the admin
-                        <img className="writing-thumb" src={assetUrl(p.cover)} alt="" loading="lazy" />
-                      )}
-                      <time dateTime={p.date}>{p.date.replaceAll("-", ".")}</time>
-                      <span className="writing-list-title" lang={p.lang}>
-                        {p.title}
-                      </span>
-                      {p.summary && (
-                        <span className="writing-list-summary" lang={p.lang}>
-                          {p.summary}
-                        </span>
-                      )}
-                      {p.tags.length > 0 && (
-                        <span className="writing-list-meta">
-                          {p.tags.map((t) => (
-                            <span key={t}>#{t}</span>
-                          ))}
-                        </span>
-                      )}
-                    </Link>
-                  </li>
-                ))}
-              </ol>
-            </section>
+          {(older || newer) && (
+            <nav className="writing-pager" aria-label={tag ? `#${tag}` : undefined}>
+              {older ? (
+                <Link className="writing-pager-older" href={`/writings/${older.slug}/`}>
+                  <span className="writing-pager-label">
+                    ← <T t={{ ko: "이전 글", en: "Previous" }} />
+                    {tag && <span className="writing-pager-tag">#{tag}</span>}
+                  </span>
+                  <span className="writing-pager-title" lang={older.lang}>
+                    {older.title}
+                  </span>
+                </Link>
+              ) : (
+                <span />
+              )}
+              {newer && (
+                <Link className="writing-pager-newer" href={`/writings/${newer.slug}/`}>
+                  <span className="writing-pager-label">
+                    {tag && <span className="writing-pager-tag">#{tag}</span>}
+                    <T t={{ ko: "다음 글", en: "Next" }} /> →
+                  </span>
+                  <span className="writing-pager-title" lang={newer.lang}>
+                    {newer.title}
+                  </span>
+                </Link>
+              )}
+            </nav>
           )}
           <WritingSearch exclude={post.slug} />
           <p className="writing-back">

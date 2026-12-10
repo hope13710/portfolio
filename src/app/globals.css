@@ -4329,21 +4329,61 @@ html[data-theme="dark"] .stage-contact::before {
     radial-gradient(45% 50% at 85% 75%, rgba(176, 102, 255, 0.16), transparent 70%);
 }
 
-/* Other posts at the foot of a post (same tag first). */
-.writing-more {
-  margin: 64px 0 0;
+/* Previous and next post with the same tag, at the foot of a post. */
+.writing-pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 56px 0 0;
 }
-.writing-more-title {
-  margin: 0 0 4px;
-  font-family: var(--mono);
-  font-size: 12.5px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+.writing-pager a {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  color: var(--fg);
+  text-decoration: none;
+  transition: border-color 0.15s;
+}
+.writing-pager a:hover {
+  border-color: var(--accent);
+}
+.writing-pager-newer {
+  grid-column: 2;
+  text-align: right;
+}
+.writing-pager-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.writing-pager-newer .writing-pager-label {
+  justify-content: flex-end;
+}
+.writing-pager-tag {
   color: var(--accent);
 }
-.writing-more-title {
-  text-transform: uppercase;
+.writing-pager-title {
+  font-weight: 600;
+  line-height: 1.45;
+  word-break: keep-all;
 }
-.writing-more .writing-list {
-  margin-top: 14px;
+@media (max-width: 600px) {
+  .writing-pager {
+    grid-template-columns: 1fr;
+  }
+  .writing-pager-newer {
+    grid-column: auto;
+    text-align: left;
+  }
+  .writing-pager-newer .writing-pager-label {
+    justify-content: flex-start;
+  }
+  .writing-pager > span:empty {
+    display: none;
+  }
 }
