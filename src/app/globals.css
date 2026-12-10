@@ -4320,8 +4320,8 @@ html[data-theme="dark"] {
 .stage-contact::before {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background:
-    radial-gradient(60% 55% at 18% 30%, rgba(106, 76, 245, 0.19), transparent 70%),
-    radial-gradient(45% 50% at 85% 75%, rgba(168, 85, 247, 0.15), transparent 70%);
+    radial-gradient(60% 55% at 18% 30%, rgba(106, 76, 245, 0.22), transparent 70%),
+    radial-gradient(45% 50% at 85% 75%, rgba(168, 85, 247, 0.17), transparent 70%);
 }
 html[data-theme="dark"] .stage-contact::before {
   background:
