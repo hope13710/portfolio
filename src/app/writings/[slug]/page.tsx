@@ -7,7 +7,14 @@ import { PostEnhancer } from "@/components/PostEnhancer";
 import { SiteHeader } from "@/components/SiteHeader";
 import { T } from "@/components/T";
 import { WritingSearch } from "@/components/WritingSearch";
-import { formatDate, getPost, getPosts } from "@/lib/writings";
+import { assetUrl, formatDate, getPost, getPosts, type Post } from "@/lib/writings";
+
+/** Three other posts for the foot of a post: ones sharing a tag first, then the newest. */
+function otherPosts(post: Post) {
+  const others = getPosts().filter((p) => p.slug !== post.slug);
+  const related = others.filter((p) => p.tags.some((t) => post.tags.includes(t)));
+  return [...related, ...others.filter((p) => !related.includes(p))].slice(0, 3);
+}
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -45,6 +52,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PostPage({ params }: Props) {
   const post = getPost((await params).slug);
   if (!post) notFound();
+  const others = otherPosts(post);
 
   return (
     <>
@@ -84,6 +92,41 @@ export default async function PostPage({ params }: Props) {
                 </Link>
               ))}
             </p>
+          )}
+          {others.length > 0 && (
+            <section className="writing-more" aria-labelledby="writing-more-title">
+              <h2 id="writing-more-title" className="writing-more-title">
+                <T t={{ ko: "다른 글", en: "More writings" }} />
+              </h2>
+              <ol className="writing-list">
+                {others.map((p) => (
+                  <li key={p.slug}>
+                    <Link href={`/writings/${p.slug}/`} className={p.cover ? "has-thumb" : undefined}>
+                      {p.cover && (
+                        // eslint-disable-next-line @next/next/no-img-element -- uploaded picture, already sized by the admin
+                        <img className="writing-thumb" src={assetUrl(p.cover)} alt="" loading="lazy" />
+                      )}
+                      <time dateTime={p.date}>{p.date.replaceAll("-", ".")}</time>
+                      <span className="writing-list-title" lang={p.lang}>
+                        {p.title}
+                      </span>
+                      {p.summary && (
+                        <span className="writing-list-summary" lang={p.lang}>
+                          {p.summary}
+                        </span>
+                      )}
+                      {p.tags.length > 0 && (
+                        <span className="writing-list-meta">
+                          {p.tags.map((t) => (
+                            <span key={t}>#{t}</span>
+                          ))}
+                        </span>
+                      )}
+                    </Link>
+                  </li>
+                ))}
+              </ol>
+            </section>
           )}
           <WritingSearch exclude={post.slug} />
           <p className="writing-back">
