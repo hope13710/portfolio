@@ -4338,8 +4338,8 @@ html[data-theme="dark"] .stage-contact::before {
 }
 .writing-pager a {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
+  align-items: center;
+  gap: 14px;
   padding: 16px 18px;
   border: 1px solid var(--line);
   border-radius: 14px;
@@ -4353,6 +4353,26 @@ html[data-theme="dark"] .stage-contact::before {
 .writing-pager-newer {
   grid-column: 2;
   text-align: right;
+}
+.writing-pager-text {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+}
+.writing-pager-thumb {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+/* The picture sits on the outer side: left for the previous post, right for the next. */
+.writing-pager-older .writing-pager-thumb {
+  order: -1;
 }
 .writing-pager-label {
   display: flex;

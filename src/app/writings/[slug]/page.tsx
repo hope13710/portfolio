@@ -7,7 +7,7 @@ import { PostEnhancer } from "@/components/PostEnhancer";
 import { SiteHeader } from "@/components/SiteHeader";
 import { T } from "@/components/T";
 import { WritingSearch } from "@/components/WritingSearch";
-import { formatDate, getPost, getPosts, type Post } from "@/lib/writings";
+import { assetUrl, formatDate, getPost, getPosts, type Post } from "@/lib/writings";
 
 /**
  * The posts just before and after this one among posts with the same (first) tag, oldest to newest.
@@ -103,26 +103,38 @@ export default async function PostPage({ params }: Props) {
             <nav className="writing-pager" aria-label={tag ? `#${tag}` : undefined}>
               {older ? (
                 <Link className="writing-pager-older" href={`/writings/${older.slug}/`}>
-                  <span className="writing-pager-label">
-                    ← <T t={{ ko: "이전 글", en: "Previous" }} />
-                    {tag && <span className="writing-pager-tag">#{tag}</span>}
+                  <span className="writing-pager-text">
+                    <span className="writing-pager-label">
+                      ← <T t={{ ko: "이전 글", en: "Previous" }} />
+                      {tag && <span className="writing-pager-tag">#{tag}</span>}
+                    </span>
+                    <span className="writing-pager-title" lang={older.lang}>
+                      {older.title}
+                    </span>
                   </span>
-                  <span className="writing-pager-title" lang={older.lang}>
-                    {older.title}
-                  </span>
+                  {older.cover && (
+                    // eslint-disable-next-line @next/next/no-img-element -- uploaded picture, already sized by the admin
+                    <img className="writing-pager-thumb" src={assetUrl(older.cover)} alt="" loading="lazy" />
+                  )}
                 </Link>
               ) : (
                 <span />
               )}
               {newer && (
                 <Link className="writing-pager-newer" href={`/writings/${newer.slug}/`}>
-                  <span className="writing-pager-label">
-                    {tag && <span className="writing-pager-tag">#{tag}</span>}
-                    <T t={{ ko: "다음 글", en: "Next" }} /> →
+                  <span className="writing-pager-text">
+                    <span className="writing-pager-label">
+                      {tag && <span className="writing-pager-tag">#{tag}</span>}
+                      <T t={{ ko: "다음 글", en: "Next" }} /> →
+                    </span>
+                    <span className="writing-pager-title" lang={newer.lang}>
+                      {newer.title}
+                    </span>
                   </span>
-                  <span className="writing-pager-title" lang={newer.lang}>
-                    {newer.title}
-                  </span>
+                  {newer.cover && (
+                    // eslint-disable-next-line @next/next/no-img-element -- uploaded picture, already sized by the admin
+                    <img className="writing-pager-thumb" src={assetUrl(newer.cover)} alt="" loading="lazy" />
+                  )}
                 </Link>
               )}
             </nav>
