@@ -49,17 +49,33 @@ export function Frame({ picture, variant, sizes, priority, zoomable }: FrameProp
 export function FrameCycle({ pictures, ...frameProps }: FrameProps & { pictures: Picture | Picture[] }) {
   const list = Array.isArray(pictures) ? pictures : [pictures];
   const [shown, setShown] = useState(0);
+  const root = useRef<HTMLDivElement>(null);
 
+  // The pictures start taking turns only once the frame first comes into view,
+  // so a visitor reaching the stage always sees the first picture first.
   useEffect(() => {
-    if (list.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = window.setInterval(() => setShown((i) => (i + 1) % list.length), 3500);
-    return () => window.clearInterval(timer);
+    const el = root.current;
+    if (!el || list.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let timer = 0;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        observer.disconnect();
+        timer = window.setInterval(() => setShown((i) => (i + 1) % list.length), 3500);
+      },
+      { threshold: 0.5 },
+    );
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      window.clearInterval(timer);
+    };
   }, [list.length]);
 
   if (list.length === 1) return <Frame picture={list[0]} {...frameProps} />;
 
   return (
-    <div className="frame-cycle">
+    <div className="frame-cycle" ref={root}>
       {list.map((picture, i) => (
         <div key={i} className="frame-cycle-item" data-shown={i === shown} inert={i !== shown}>
           <Frame picture={picture} {...frameProps} />
