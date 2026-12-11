@@ -4,7 +4,8 @@ import profile from "@/assets/profile.webp";
 import iconEnactus from "@/assets/icon-enactus.png";
 import iconGorae from "@/assets/icon-gorae.png";
 import iconTeamnimals from "@/assets/icon-teamnimals.png";
-import iconArmyStartup from "@/assets/icon-army-startup.svg";
+import iconArmyStartup from "@/assets/icon-army-startup.png";
+import iconArmyStartupDark from "@/assets/icon-army-startup-dark.png";
 import sponsorArmyHq from "@/assets/sponsors/army-hq.png";
 import sponsorHankyung from "@/assets/sponsors/hankyung.png";
 import sponsorDaejeon from "@/assets/sponsors/daejeon.png";
@@ -58,6 +59,10 @@ export type Stage = {
   icon?: StaticImageData;
   /** The icon is an emblem with its own shape, shown without the rounded app-icon tile. */
   iconPlain?: boolean;
+  /** The icon is a logo with words under it: shown taller, at its own width. */
+  iconLogo?: boolean;
+  /** The same icon with light words, for dark mode. */
+  iconDark?: StaticImageData;
   title: L;
   role: L;
   summary: L;
@@ -134,6 +139,8 @@ export const stages: Stage[] = [
     badge: { ko: "창의상(인사사령관상) 수상", en: "Creativity Award winner" },
     icon: iconArmyStartup,
     iconPlain: true,
+    iconLogo: true,
+    iconDark: iconArmyStartupDark,
     title: { ko: "육군창업경진대회", en: "ROK Army Startup Competition" },
     role: { ko: "팀 Re:serve 대표", en: "Team lead · Re:serve" },
     summary: {

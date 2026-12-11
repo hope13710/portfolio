@@ -486,6 +486,22 @@ h2.stage-title {
   box-shadow: none;
 }
 
+/* An emblem with its name under it (ROK Army): tall enough for the words, at its own width. */
+.stage-icon-logo {
+  width: auto;
+  height: min(2.2em, 86px);
+  margin-right: 0.12em;
+}
+
+/* A picture drawn for one theme only. */
+.theme-dark-only,
+html[data-theme="dark"] .theme-light-only {
+  display: none;
+}
+html[data-theme="dark"] .theme-dark-only {
+  display: block;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
