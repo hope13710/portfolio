@@ -1819,7 +1819,7 @@ html:has(.writing-page) {
 .writing-list time {
   grid-row: span 2;
   padding-top: 3px;
-  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
   font-size: 12.5px;
   color: var(--faint);
 }
@@ -1908,7 +1908,7 @@ html:has(.writing-page) {
 .writing-date {
   display: block;
   margin-top: 12px;
-  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
   font-size: 12.5px;
   color: var(--faint);
 }
@@ -1998,7 +1998,6 @@ html:has(.writing-page) {
 .writing-body img {
   max-width: 100%;
   height: auto;
-  border-radius: 12px;
 }
 
 /* An organization's logo (a file named logo-…) heads its section: small, on a white card so
@@ -2542,7 +2541,6 @@ html:has(.admin-page) {
 .post-embed {
   display: block;
   width: 100%;
-  border-radius: 12px;
   background: #000;
 }
 
@@ -2573,7 +2571,6 @@ html:has(.admin-page) {
   scroll-behavior: smooth;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
-  border-radius: 12px;
   background: var(--surface);
 }
 
@@ -2752,42 +2749,42 @@ html:has(.admin-page) {
   color: var(--faint);
 }
 
+/* Tags are plain text: a post's tags link to the filtered list, and in the filter the chosen one is underlined. */
 .writing-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 8px 18px;
   margin: 40px 0 0;
 }
 
 .writing-tags > a,
 .writing-tags > span,
 .writing-tags > button {
-  padding: 5px 12px;
+  padding: 0 0 2px;
   border: 0;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent);
+  border-bottom: 1px solid transparent;
+  background: none;
+  color: var(--muted);
   font: inherit;
   font-size: 13.5px;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.writing-tags > a:hover,
+.writing-tags > button:hover {
+  color: var(--fg);
 }
 
 .writing-filter {
   margin: 32px 0 -16px;
 }
 
-.writing-filter button {
-  background: none;
-  border: 1px solid var(--line);
-  color: var(--muted);
-}
-
 .writing-filter button[aria-pressed="true"] {
-  border-color: transparent;
-  background: var(--accent-soft);
-  color: var(--accent);
+  border-bottom-color: currentColor;
+  color: var(--fg);
 }
 
 .writing-list-meta {
@@ -2865,7 +2862,6 @@ html:has(.admin-page) {
   width: 96px;
   height: 96px;
   object-fit: cover;
-  border-radius: 10px;
   border: 1px solid var(--line);
   background: var(--surface);
 }
@@ -4134,7 +4130,6 @@ input[type="date"].ad-prop-input::-webkit-date-and-time-value {
   height: 46px;
   padding: 0 16px 0 42px;
   border: 1px solid var(--line);
-  border-radius: 999px;
   background: var(--surface);
   color: var(--fg);
   /* 16px keeps iPhone Safari from zooming in on focus. */
@@ -4185,7 +4180,7 @@ input[type="date"].ad-prop-input::-webkit-date-and-time-value {
 
 .writing-search-results time {
   padding-top: 2px;
-  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
   font-size: 12px;
   color: var(--faint);
 }
@@ -4279,7 +4274,6 @@ html[data-theme="dark"] {
   gap: 14px;
   padding: 16px 18px;
   border: 1px solid var(--line);
-  border-radius: 14px;
   color: var(--fg);
   text-decoration: none;
   transition: border-color 0.15s;
@@ -4303,7 +4297,6 @@ html[data-theme="dark"] {
   width: 64px;
   height: 64px;
   object-fit: cover;
-  border-radius: 10px;
   border: 1px solid var(--line);
   background: var(--surface);
 }
