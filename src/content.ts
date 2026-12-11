@@ -122,302 +122,293 @@ export const profileIntro = {
   },
 };
 
+/** Enactus field photos: shown one after another in the small frame, and all together in the gallery. */
+const enactusFieldPhotos: Picture[] = [
+  {
+    src: enactusGallery02,
+    alt: { ko: "2025.11 SEOUL:ution 해커톤 — 대회장 전경", en: "Nov 2025 · SEOUL:ution Hackathon — the venue" },
+  },
+  {
+    src: enactusGallery03,
+    position: "72% 50%",
+    alt: { ko: "2025.11 SEOUL:ution 해커톤 — 1박 2일 개발 현장", en: "Nov 2025 · SEOUL:ution Hackathon — the overnight build" },
+  },
+  {
+    src: enactusGallery04,
+    alt: {
+      ko: "2025.06 ㈜캥스터즈 조정흠 부대표 초청 특강",
+      en: "Jun 2025 · Talk by Kangsters VP Jo Jeong-heum",
+    },
+  },
+  {
+    src: enactusGallery05,
+    alt: {
+      ko: "2025.09 캠퍼스타운 ‘AI SCHOOL’ 수업 현장 (사진: 서울시립대)",
+      en: "Sep 2025 · Campus Town ‘AI SCHOOL’ class (photo: University of Seoul)",
+    },
+  },
+  {
+    src: enactusGallery06,
+    alt: { ko: "2025.04 ㈜어치브모먼트 김기현 대표 초청 강연", en: "Apr 2025 · Talk by Achievement Moment CEO Kim Ki-hyun" },
+  },
+  {
+    src: enactusGallery07,
+    alt: { ko: "2025.08 ㈜민들레마음 손유린 대표 초청 강연", en: "Aug 2025 · Talk by Mindeulle Maeum CEO Son Yu-rin" },
+  },
+  {
+    src: enactusGallery08,
+    alt: { ko: "2025.10 딥디퍼 신동혁 대표 초청 강연", en: "Oct 2025 · Talk by Deep Diper CEO Shin Dong-hyuk" },
+  },
+];
+
 export const stages: Stage[] = [
-  {
-    id: "stage-1",
-    nav: "ARMY STARTUP",
-    period: { ko: "2026 · 제16회", en: "2026 · 16th edition" },
-    badge: { ko: "창의상(인사사령관상) 수상", en: "Creativity Award winner" },
-    icon: iconArmyStartup,
-    iconPlain: true,
-    title: { ko: "육군창업경진대회", en: "ROK Army Startup Competition" },
-    role: { ko: "팀 Re:serve 대표", en: "Team lead · Re:serve" },
-    summary: {
-      ko: "코딩 없이 평가를 설계하고, AI가 개인별 피드백 리포트와 조직의 의사결정 근거, 다음 교육 개선안까지 제안해 훈련 데이터를 자산화하는 서비스 제작",
-      en: "Built a no-code assessment tool where AI delivers personal feedback, decision evidence and improvements for the next training, turning training data into an asset",
+{
+  id: "stage-1",
+  nav: "ARMY STARTUP",
+  period: { ko: "2026 · 제16회", en: "2026 · 16th edition" },
+  badge: { ko: "창의상(인사사령관상) 수상", en: "Creativity Award winner" },
+  icon: iconArmyStartup,
+  iconPlain: true,
+  title: { ko: "육군창업경진대회", en: "ROK Army Startup Competition" },
+  role: { ko: "팀 Re:serve 대표", en: "Team lead · Re:serve" },
+  summary: {
+    ko: "코딩 없이 평가를 설계하고, AI가 개인별 피드백 리포트와 조직의 의사결정 근거, 다음 교육 개선안까지 제안해 훈련 데이터를 자산화하는 서비스 제작",
+    en: "Built a no-code assessment tool where AI delivers personal feedback, decision evidence and improvements for the next training, turning training data into an asset",
+  },
+  highlights: [
+    {
+      value: { ko: "창의상\u200B(인사사령관상)", en: "Creativity Award" },
+      detail: {
+        ko: "육군본부 주최 · 359팀(851명) 참가 · 본선 25팀 진출, 경쟁률 14.4:1",
+        en: "Hosted by ROK Army Headquarters · 359 teams (851 people) entered · one of 25 finalists, 14.4:1",
+      },
     },
-    highlights: [
-      {
-        value: { ko: "창의상\u200B(인사사령관상)", en: "Creativity Award" },
-        detail: {
-          ko: "육군본부 주최 · 359팀(851명) 참가 · 본선 25팀 진출, 경쟁률 14.4:1",
-          en: "Hosted by ROK Army Headquarters · 359 teams (851 people) entered · one of 25 finalists, 14.4:1",
-        },
+    {
+      value: { ko: "kracer", en: "kracer" },
+      detail: {
+        ko: "평가 데이터를 다음 교육으로 잇는 AI 교육·평가 운영체제 기획 및 개발 · 30일간 신규 기능 7개 · 사전예약 기관 3곳 확보",
+        en: "Planned and built an AI training and assessment platform that feeds results into the next round · 7 new features in 30 days · 3 organizations signed up for early access",
       },
-      {
-        value: { ko: "kracer", en: "kracer" },
-        detail: {
-          ko: "평가 데이터를 다음 교육으로 잇는 AI 교육·평가 운영체제 기획 및 개발 · 30일간 신규 기능 7개 · 사전예약 기관 3곳 확보",
-          en: "Planned and built an AI training and assessment platform that feeds results into the next round · 7 new features in 30 days · 3 organizations signed up for early access",
-        },
-      },
-      {
-        value: { ko: "AI 분석", en: "AI analysis" },
-        detail: {
-          ko: "조직이 직접 설정한 지표 기반 AI 분석 아키텍처 설계 및 구현 · 조직 교육자료 기반 RAG · 폐쇄망 대응 Model Gateway 설계",
-          en: "Designed and built AI analysis on each organization’s own metrics · RAG over its training materials · a model gateway built for air-gapped networks",
-        },
-      },
-    ],
-    links: [
-      { label: { ko: "kracer.app", en: "kracer.app" }, href: "https://kracer.app" },
-      { label: { ko: "대회 공식 사이트", en: "Competition website" }, href: "https://army-startup.co.kr/" },
-    ],
-    sponsors: {
-      label: { ko: "주최·주관·후원", en: "Organizers & sponsors" },
-      logos: [
-        { src: sponsorArmyHq, name: "육군본부 ROK Army Headquarters", scale: 1.15 },
-        { src: sponsorHankyung, name: "한국경제신문 The Korea Economic Daily", scale: 0.82 },
-        { src: sponsorKised, name: "창업진흥원 KISED", scale: 1 },
-        { src: sponsorKoreanAir, name: "대한항공 Korean Air", scale: 0.85 },
-        { src: sponsorDaejeon, name: "대전일자리경제진흥원 Business and Employment Agency of Daejeon", scale: 1.05 },
-        { src: sponsorKosme, name: "중소벤처기업진흥공단 KOSME", scale: 0.85 },
-        { src: sponsorKyobo, name: "교보생명 Kyobo Life", scale: 1.15 },
-      ],
-      visible: 4,
     },
-    media: {
-      main: {
-        src: kracerMain,
-        ratio: "16 / 9",
-        alt: {
-          ko: "kracer — 버려지던 훈련 데이터에서, 매년 성장하는 ‘나의 국방 리포트’로. 평가 데이터를 다음 교육으로 잇는 차세대 AI 교육·평가 운영체제 (사진: 대한민국 육군)",
-          en: "kracer: from discarded training data to a personal defense report that grows every year. A next-generation AI platform that feeds assessment data into the next round of training (photo: ROK Army)",
-        },
+    {
+      value: { ko: "AI 분석", en: "AI analysis" },
+      detail: {
+        ko: "조직이 직접 설정한 지표 기반 AI 분석 아키텍처 설계 및 구현 · 조직 교육자료 기반 RAG · 폐쇄망 대응 Model Gateway 설계",
+        en: "Designed and built AI analysis on each organization’s own metrics · RAG over its training materials · a model gateway built for air-gapped networks",
+      },
+    },
+  ],
+  links: [
+    { label: { ko: "kracer.app", en: "kracer.app" }, href: "https://kracer.app" },
+    { label: { ko: "대회 공식 사이트", en: "Competition website" }, href: "https://army-startup.co.kr/" },
+  ],
+  sponsors: {
+    label: { ko: "주최·주관·후원", en: "Organizers & sponsors" },
+    logos: [
+      { src: sponsorArmyHq, name: "육군본부 ROK Army Headquarters", scale: 1.15 },
+      { src: sponsorHankyung, name: "한국경제신문 The Korea Economic Daily", scale: 0.82 },
+      { src: sponsorKised, name: "창업진흥원 KISED", scale: 1 },
+      { src: sponsorKoreanAir, name: "대한항공 Korean Air", scale: 0.85 },
+      { src: sponsorDaejeon, name: "대전일자리경제진흥원 Business and Employment Agency of Daejeon", scale: 1.05 },
+      { src: sponsorKosme, name: "중소벤처기업진흥공단 KOSME", scale: 0.85 },
+      { src: sponsorKyobo, name: "교보생명 Kyobo Life", scale: 1.15 },
+    ],
+    visible: 4,
+  },
+  media: {
+    main: {
+      src: kracerMain,
+      ratio: "16 / 9",
+      alt: {
+        ko: "kracer — 버려지던 훈련 데이터에서, 매년 성장하는 ‘나의 국방 리포트’로. 평가 데이터를 다음 교육으로 잇는 차세대 AI 교육·평가 운영체제 (사진: 대한민국 육군)",
+        en: "kracer: from discarded training data to a personal defense report that grows every year. A next-generation AI platform that feeds assessment data into the next round of training (photo: ROK Army)",
       },
     },
   },
-  {
-    id: "stage-2",
-    nav: "ENACTUS",
-    period: { ko: "2025", en: "2025" },
-    badge: { ko: "행사 8회 개최", en: "8 events hosted" },
-    icon: iconEnactus,
-    iconPlain: true,
-    title: { ko: "Enactus", en: "Enactus" },
-    role: { ko: "회장", en: "President" },
-    summary: {
-      ko: "글로벌 비영리 대학생 연합 조직 인액터스(Enactus) 소속, 서울시립대 실전창업학회 운영 총괄",
-      en: "Led the University of Seoul chapter of Enactus, a global nonprofit network of student entrepreneurs",
-    },
-    highlights: [
-      {
-        value: { ko: "해커톤 개최", en: "Hosted a hackathon" },
-        detail: {
-          ko: "창업지원단과 서울시 사회문제 해결 ‘SEOUL:ution 해커톤’ 개최 · 모스랜드 등 기업 후원 유치 · 언론 보도",
-          en: "Ran SEOUL:ution, a hackathon tackling Seoul’s social issues, with the university’s startup center · brought in sponsors including Mossland · covered by the press",
-        },
-      },
-      {
-        value: { ko: "AI 교육 기획", en: "AI education program" },
-        detail: {
-          ko: "캠퍼스타운과 학회 최초 공식 협력 · ‘AI SCHOOL’ 실습형 창업교육 기획 참여 · 선배 창업가/CEO 초청 특강 개최",
-          en: "The society’s first official partnership with UOS Campus Town · co-planned the hands-on ‘AI SCHOOL’ program · hosted talks by seasoned founders and CEOs",
-        },
-      },
-      {
-        value: { ko: "총장상 수상", en: "University President’s Award" },
-        detail: {
-          ko: "‘제2공학관 → 창의혁신관’ 건물 명칭 변경 제안 등 창업 공간 브랜딩 공로",
-          en: "For rebranding the campus startup space, including proposing ‘Creative Innovation Hall’ as the new name for Engineering Hall II",
-        },
-      },
-    ],
-    links: [
-      { label: { ko: "인액터스 코리아", en: "Enactus Korea" }, href: "http://enactuskorea.org/" },
-      { label: { ko: "해커톤 기사", en: "Hackathon coverage" }, href: "https://www.joongang.co.kr/article/25387687" },
-      { label: { ko: "AI 교육 기사", en: "AI program coverage" }, href: "https://news.nate.com/view/20250923n02279" },
-    ],
-    gallery: [
-      {
-        src: enactusGallery02,
-        alt: { ko: "2025.11 SEOUL:ution 해커톤 — 대회장 전경", en: "Nov 2025 · SEOUL:ution Hackathon — the venue" },
-      },
-      {
-        src: enactusGallery03,
-        alt: { ko: "2025.11 SEOUL:ution 해커톤 — 1박 2일 개발 현장", en: "Nov 2025 · SEOUL:ution Hackathon — the overnight build" },
-      },
-      {
-        src: enactusGallery04,
-        alt: {
-          ko: "2025.06 ㈜캥스터즈 조정흠 부대표 초청 특강",
-          en: "Jun 2025 · Talk by Kangsters VP Jo Jeong-heum",
-        },
-      },
-      {
-        src: enactusGallery05,
-        alt: {
-          ko: "2025.09 캠퍼스타운 ‘AI SCHOOL’ 수업 현장 (사진: 서울시립대)",
-          en: "Sep 2025 · Campus Town ‘AI SCHOOL’ class (photo: University of Seoul)",
-        },
-      },
-      {
-        src: enactusGallery06,
-        alt: { ko: "2025.04 ㈜어치브모먼트 김기현 대표 초청 강연", en: "Apr 2025 · Talk by Achievement Moment CEO Kim Ki-hyun" },
-      },
-      {
-        src: enactusGallery07,
-        alt: { ko: "2025.08 ㈜민들레마음 손유린 대표 초청 강연", en: "Aug 2025 · Talk by Mindeulle Maeum CEO Son Yu-rin" },
-      },
-      {
-        src: enactusGallery08,
-        alt: { ko: "2025.10 딥디퍼 신동혁 대표 초청 강연", en: "Oct 2025 · Talk by Deep Diper CEO Shin Dong-hyuk" },
-      },
-    ],
-    media: {
-      main: [
-        {
-          src: enactusGroup,
-          alt: { ko: "2025 인액터스 서울시립대 단체사진", en: "The Enactus UOS team, 2025" },
-          position: "50% 40%",
-        },
-        {
-          src: enactusPresenting,
-          alt: { ko: "31기 신입회원 교육 현장", en: "Training session for the 31st cohort of new members" },
-          position: "50% 50%",
-        },
-        {
-          src: enactusGallery01,
-          alt: { ko: "2025.11 SEOUL:ution 해커톤 참가자 단체사진", en: "Nov 2025 · SEOUL:ution Hackathon participants" },
-        },
-      ],
-      inset: [
-        {
-          src: enactusGallery03,
-          alt: { ko: "2025.11 SEOUL:ution 해커톤 — 1박 2일 개발 현장", en: "Nov 2025 · SEOUL:ution Hackathon — the overnight build" },
-          position: "72% 50%",
-        },
-        {
-          src: enactusGallery05,
-          alt: {
-            ko: "2025.09 캠퍼스타운 ‘AI SCHOOL’ 수업 현장 (사진: 서울시립대)",
-            en: "Sep 2025 · Campus Town ‘AI SCHOOL’ class (photo: University of Seoul)",
-          },
-          position: "40% 50%",
-        },
-      ],
-    },
+},
+{
+  id: "stage-2",
+  nav: "ENACTUS",
+  period: { ko: "2025", en: "2025" },
+  badge: { ko: "행사 8회 개최", en: "8 events hosted" },
+  icon: iconEnactus,
+  iconPlain: true,
+  title: { ko: "Enactus", en: "Enactus" },
+  role: { ko: "회장", en: "President" },
+  summary: {
+    ko: "글로벌 비영리 대학생 연합 조직 인액터스(Enactus) 소속, 서울시립대 실전창업학회 운영 총괄",
+    en: "Led the University of Seoul chapter of Enactus, a global nonprofit network of student entrepreneurs",
   },
-  {
-    id: "stage-3",
-    nav: "GORAE KOREAN",
-    period: { ko: "2024.04 – 2025.08", en: "Apr 2024 – Aug 2025" },
-    badge: { ko: "수상·선정 6건", en: "6 awards & honors" },
-    icon: iconGorae,
-    title: { ko: "고래코리안", en: "Gorae Korean" },
-    role: { ko: "공동창업자 · 서비스 기획 · UX/UI · 노코드 개발", en: "Co-founder · Product · UX/UI · No-code dev" },
-    summary: {
-      ko: "한국의 한부모 가정과 해외 학습자를 잇는 실용 한국어 회화 플랫폼",
-      en: "A conversational Korean platform pairing single parents in Korea with learners worldwide",
+  highlights: [
+    {
+      value: { ko: "해커톤 개최", en: "Hosted a hackathon" },
+      detail: {
+        ko: "창업지원단과 서울시 사회문제 해결 ‘SEOUL:ution 해커톤’ 개최 · 모스랜드 등 기업 후원 유치 · 언론 보도",
+        en: "Ran SEOUL:ution, a hackathon tackling Seoul’s social issues, with the university’s startup center · brought in sponsors including Mossland · covered by the press",
+      },
     },
-    highlights: [
+    {
+      value: { ko: "AI 교육 기획", en: "AI education program" },
+      detail: {
+        ko: "캠퍼스타운과 학회 최초 공식 협력 · ‘AI SCHOOL’ 실습형 창업교육 기획 참여 · 선배 창업가/CEO 초청 특강 개최",
+        en: "The society’s first official partnership with UOS Campus Town · co-planned the hands-on ‘AI SCHOOL’ program · hosted talks by seasoned founders and CEOs",
+      },
+    },
+    {
+      value: { ko: "총장상 수상", en: "University President’s Award" },
+      detail: {
+        ko: "‘제2공학관 → 창의혁신관’ 건물 명칭 변경 제안 등 창업 공간 브랜딩 공로",
+        en: "For rebranding the campus startup space, including proposing ‘Creative Innovation Hall’ as the new name for Engineering Hall II",
+      },
+    },
+  ],
+  links: [
+    { label: { ko: "인액터스 코리아", en: "Enactus Korea" }, href: "http://enactuskorea.org/" },
+    { label: { ko: "해커톤 기사", en: "Hackathon coverage" }, href: "https://www.joongang.co.kr/article/25387687" },
+    { label: { ko: "AI 교육 기사", en: "AI program coverage" }, href: "https://news.nate.com/view/20250923n02279" },
+  ],
+  gallery: enactusFieldPhotos,
+  media: {
+    main: [
       {
-        value: { ko: "7일 · 200명", en: "200 sign‑ups in 7 days" },
-        detail: {
-          ko: "인스타그램 무료 수업 모집으로 시장 반응 검증",
-          en: "Validated demand with free Instagram classes",
-        },
+        src: enactusGroup,
+        alt: { ko: "2025 인액터스 서울시립대 단체사진", en: "The Enactus UOS team, 2025" },
+        position: "50% 40%",
       },
       {
-        value: { ko: "유료 학생 80명", en: "80 paying students" },
-        detail: {
-          ko: "Bubble 기반 웹 MVP · 자체 교재 제작 · 미혼모 튜터 2명, 인도네시아 고객 대상 수익화",
-          en: "Bubble web MVP · in-house materials · two single-mother tutors, revenue from customers in Indonesia",
-        },
+        src: enactusPresenting,
+        alt: { ko: "31기 신입회원 교육 현장", en: "Training session for the 31st cohort of new members" },
+        position: "50% 50%",
       },
       {
-        value: { ko: "MOU 체결", en: "MOU signed" },
-        detail: {
-          ko: "(사)한국미혼모가족협회와 업무협약",
-          en: "With the Korean Unwed Mothers’ Families Association",
-        },
-      },
-      {
-        value: { ko: "수상", en: "Awards" },
-        detail: [
-          {
-            ko: "중소벤처기업부 예비창업패키지 사전 인큐베이팅 우수예비기업",
-            en: "Pre-Startup Package pre-incubation — Outstanding Team",
-          },
-          { ko: "현대해상 씨앗 프로그램 4위", en: "Hyundai Marine & Fire Seed Program — 4th place" },
-          { ko: "SDGs 소셜벤처 챔피언십 금상", en: "SDGs Social Venture Championship — Gold Prize" },
-          { ko: "시기적절 창업대회 장려상", en: "Sigijeokjeol Startup Competition — Honorable Mention" },
-          { ko: "서울시립대 여름 창업경진대회 최우수상", en: "UOS Summer Startup Competition — Excellence Award" },
-          { ko: "서울시립대 캠퍼스타운 입주기업 선정", en: "UOS Campus Town — selected for incubation" },
-        ],
+        src: enactusGallery01,
+        alt: { ko: "2025.11 SEOUL:ution 해커톤 참가자 단체사진", en: "Nov 2025 · SEOUL:ution Hackathon participants" },
       },
     ],
-    links: [
-      { label: { ko: "goraekorean.site", en: "goraekorean.site" }, href: "https://goraekorean.site" },
-      { label: { ko: "MOU 기사", en: "MOU coverage" }, href: "https://www.startupdaily.kr/news/articleView.html?idxno=6454" },
-    ],
-    sponsors: {
-      label: { ko: "수상·선정", en: "Awards & honors" },
-      logos: [
-        { src: awardHyundaiMarine, name: "현대해상 Hyundai Marine & Fire Insurance", scale: 0.88 },
-        { src: awardCompa, name: "과학기술사업화진흥원 COMPA", scale: 1 },
-        { src: awardSeoulImpact, name: "서울시립대 캠퍼스타운 SEOUL IMPACT", scale: 1.2 },
+    // Every field photo in turn, in the same order as the gallery.
+    inset: enactusFieldPhotos,
+  },
+},
+{
+  id: "stage-3",
+  nav: "GORAE KOREAN",
+  period: { ko: "2024.04 – 2025.08", en: "Apr 2024 – Aug 2025" },
+  badge: { ko: "수상·선정 6건", en: "6 awards & honors" },
+  icon: iconGorae,
+  title: { ko: "고래코리안", en: "Gorae Korean" },
+  role: { ko: "공동창업자 · 서비스 기획 · UX/UI · 노코드 개발", en: "Co-founder · Product · UX/UI · No-code dev" },
+  summary: {
+    ko: "한국의 한부모 가정과 해외 학습자를 잇는 실용 한국어 회화 플랫폼",
+    en: "A conversational Korean platform pairing single parents in Korea with learners worldwide",
+  },
+  highlights: [
+    {
+      value: { ko: "7일 · 200명", en: "200 sign‑ups in 7 days" },
+      detail: {
+        ko: "인스타그램 무료 수업 모집으로 시장 반응 검증",
+        en: "Validated demand with free Instagram classes",
+      },
+    },
+    {
+      value: { ko: "유료 학생 80명", en: "80 paying students" },
+      detail: {
+        ko: "Bubble 기반 웹 MVP · 자체 교재 제작 · 미혼모 튜터 2명, 인도네시아 고객 대상 수익화",
+        en: "Bubble web MVP · in-house materials · two single-mother tutors, revenue from customers in Indonesia",
+      },
+    },
+    {
+      value: { ko: "MOU 체결", en: "MOU signed" },
+      detail: {
+        ko: "(사)한국미혼모가족협회와 업무협약",
+        en: "With the Korean Unwed Mothers’ Families Association",
+      },
+    },
+    {
+      value: { ko: "수상", en: "Awards" },
+      detail: [
+        {
+          ko: "중소벤처기업부 예비창업패키지 사전 인큐베이팅 우수예비기업",
+          en: "Pre-Startup Package pre-incubation — Outstanding Team",
+        },
+        { ko: "현대해상 씨앗 프로그램 4위", en: "Hyundai Marine & Fire Seed Program — 4th place" },
+        { ko: "SDGs 소셜벤처 챔피언십 금상", en: "SDGs Social Venture Championship — Gold Prize" },
+        { ko: "시기적절 창업대회 장려상", en: "Sigijeokjeol Startup Competition — Honorable Mention" },
+        { ko: "서울시립대 여름 창업경진대회 최우수상", en: "UOS Summer Startup Competition — Excellence Award" },
+        { ko: "서울시립대 캠퍼스타운 입주기업 선정", en: "UOS Campus Town — selected for incubation" },
       ],
     },
-    media: {
-      main: {
-        src: goraeApp,
-        alt: { ko: "온라인 실용 한국어 회화 플랫폼 고래코리안", en: "Gorae Korean, an online platform for practical Korean conversation" },
-      },
-      inset: {
-        src: goraeReviews,
-        alt: { ko: "고래코리안 수강생 실제 후기", en: "Reviews from Gorae Korean students" },
-      },
-    },
-  },
-  {
-    id: "stage-4",
-    nav: "TEAMNIMALS",
-    period: { ko: "2025", en: "2025" },
-    badge: { ko: "재학생 1/8 사용", en: "Used by 1 in 8 students on campus" },
-    icon: iconTeamnimals,
-    title: { ko: "팀니멀즈", en: "Teamnimals" },
-    role: { ko: "기획 · AI 로직 · UX/UI · 노코드 개발 · 그로스", en: "Product · AI logic · UX/UI · No-code dev · Growth" },
-    summary: {
-      ko: "협업 성향을 16가지 동물로 보여주는 팀플 성향 테스트 + AI 팀 궁합 분석 서비스",
-      en: "A teamwork personality test with 16 animal types, plus AI-powered team chemistry analysis",
-    },
-    highlights: [
-      {
-        value: { ko: "1,000명+", en: "1,000+ users" },
-        detail: {
-          ko: "광고 없이 재학생 약 1/8 사용",
-          en: "About 1 in 8 students at the university, with no ad spend",
-        },
-      },
-      {
-        value: { ko: "정규 수업 10개+", en: "Used in 10+ courses" },
-        detail: {
-          ko: "경영학과·영어영문학과 등 실제 수업에서 활용",
-          en: "Adopted in actual courses, from business to English literature",
-        },
-      },
-      {
-        value: { ko: "재방문율 20%", en: "20% return rate" },
-        detail: {
-          ko: "결과 공유 중심의 바이럴 설계 · 평균 체류 1분 47초",
-          en: "A viral loop built on sharing results · 1 min 47 s average session",
-        },
-      },
+  ],
+  links: [
+    { label: { ko: "goraekorean.site", en: "goraekorean.site" }, href: "https://goraekorean.site" },
+    { label: { ko: "MOU 기사", en: "MOU coverage" }, href: "https://www.startupdaily.kr/news/articleView.html?idxno=6454" },
+  ],
+  sponsors: {
+    label: { ko: "수상·선정", en: "Awards & honors" },
+    logos: [
+      { src: awardHyundaiMarine, name: "현대해상 Hyundai Marine & Fire Insurance", scale: 0.88 },
+      { src: awardCompa, name: "과학기술사업화진흥원 COMPA", scale: 1 },
+      { src: awardSeoulImpact, name: "서울시립대 캠퍼스타운 SEOUL IMPACT", scale: 1.2 },
     ],
-    links: [{ label: { ko: "teamnimals.me", en: "teamnimals.me" }, href: "https://teamnimals.me" }],
-    media: {
-      main: {
-        src: teamnimalsApp,
-        alt: { ko: "팀플 성향 테스트 + AI 팀 궁합 분석 서비스", en: "Teamwork personality test + AI team chemistry analysis" },
-        position: "0% 50%",
-      },
-      inset: {
-        src: teamnimalsReviews,
-        alt: { ko: "팀니멀즈 실제 SNS 바이럴 후기", en: "Teamnimals results shared on social media" },
-      },
+  },
+  media: {
+    main: {
+      src: goraeApp,
+      alt: { ko: "온라인 실용 한국어 회화 플랫폼 고래코리안", en: "Gorae Korean, an online platform for practical Korean conversation" },
+    },
+    inset: {
+      src: goraeReviews,
+      alt: { ko: "고래코리안 수강생 실제 후기", en: "Reviews from Gorae Korean students" },
     },
   },
+},
+{
+  id: "stage-4",
+  nav: "TEAMNIMALS",
+  period: { ko: "2025", en: "2025" },
+  badge: { ko: "재학생 1/8 사용", en: "Used by 1 in 8 students on campus" },
+  icon: iconTeamnimals,
+  title: { ko: "팀니멀즈", en: "Teamnimals" },
+  role: { ko: "기획 · AI 로직 · UX/UI · 노코드 개발 · 그로스", en: "Product · AI logic · UX/UI · No-code dev · Growth" },
+  summary: {
+    ko: "협업 성향을 16가지 동물로 보여주는 팀플 성향 테스트 + AI 팀 궁합 분석 서비스",
+    en: "A teamwork personality test with 16 animal types, plus AI-powered team chemistry analysis",
+  },
+  highlights: [
+    {
+      value: { ko: "1,000명+", en: "1,000+ users" },
+      detail: {
+        ko: "광고 없이 재학생 약 1/8 사용",
+        en: "About 1 in 8 students at the university, with no ad spend",
+      },
+    },
+    {
+      value: { ko: "정규 수업 10개+", en: "Used in 10+ courses" },
+      detail: {
+        ko: "경영학과·영어영문학과 등 실제 수업에서 활용",
+        en: "Adopted in actual courses, from business to English literature",
+      },
+    },
+    {
+      value: { ko: "재방문율 20%", en: "20% return rate" },
+      detail: {
+        ko: "결과 공유 중심의 바이럴 설계 · 평균 체류 1분 47초",
+        en: "A viral loop built on sharing results · 1 min 47 s average session",
+      },
+    },
+  ],
+  links: [{ label: { ko: "teamnimals.me", en: "teamnimals.me" }, href: "https://teamnimals.me" }],
+  media: {
+    main: {
+      src: teamnimalsApp,
+      alt: { ko: "팀플 성향 테스트 + AI 팀 궁합 분석 서비스", en: "Teamwork personality test + AI team chemistry analysis" },
+      position: "0% 50%",
+    },
+    inset: {
+      src: teamnimalsReviews,
+      alt: { ko: "팀니멀즈 실제 SNS 바이럴 후기", en: "Teamnimals results shared on social media" },
+    },
+  },
+},
 ];
 
 export const contact = {
