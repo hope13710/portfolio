@@ -12,9 +12,6 @@ import sponsorKosme from "@/assets/sponsors/kosme.png";
 import sponsorKised from "@/assets/sponsors/kised.png";
 import sponsorKyobo from "@/assets/sponsors/kyobo.png";
 import sponsorKoreanAir from "@/assets/sponsors/korean-air.png";
-import awardHyundaiMarine from "@/assets/sponsors/hyundai-marine.png";
-import awardSeoulImpact from "@/assets/sponsors/seoul-impact.png";
-import awardCompa from "@/assets/sponsors/compa.png";
 import kracerMain from "@/assets/kracer-main.webp";
 import enactusGroup from "@/assets/enactus-group.webp";
 import enactusPresenting from "@/assets/enactus-presenting.webp";
@@ -342,14 +339,6 @@ export const stages: Stage[] = [
     { label: { ko: "goraekorean.site", en: "goraekorean.site" }, href: "https://goraekorean.site" },
     { label: { ko: "MOU 기사", en: "MOU coverage" }, href: "https://www.startupdaily.kr/news/articleView.html?idxno=6454" },
   ],
-  sponsors: {
-    label: { ko: "수상·선정", en: "Awards & honors" },
-    logos: [
-      { src: awardHyundaiMarine, name: "현대해상 Hyundai Marine & Fire Insurance", scale: 0.88 },
-      { src: awardCompa, name: "과학기술사업화진흥원 COMPA", scale: 1 },
-      { src: awardSeoulImpact, name: "서울시립대 캠퍼스타운 SEOUL IMPACT", scale: 1.2 },
-    ],
-  },
   media: {
     main: {
       src: goraeApp,
