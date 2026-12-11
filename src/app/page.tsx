@@ -35,7 +35,6 @@ export default function Home() {
             <div className="stage-text">
               <p className="eyebrow" data-reveal>
                 <span className="eyebrow-stage">{stageNo(0)}</span>
-                <span className="eyebrow-rule" aria-hidden="true" />
                 <span className="eyebrow-role">{profileIntro.nav}</span>
               </p>
               <h1 className="intro-name" data-reveal>
@@ -78,9 +77,6 @@ export default function Home() {
             </figure>
           </div>
 
-          <a className="start-hint" href={`#${stages[0].id}`}>
-            PRESS <span aria-hidden="true">↓</span> TO START
-          </a>
         </section>
 
         {stages.map((stage, i) => {
@@ -91,7 +87,6 @@ export default function Home() {
                 <div className="stage-text">
                   <p className="eyebrow" data-reveal>
                     <span className="eyebrow-stage">{stageNo(no)}</span>
-                    <span className="eyebrow-rule" aria-hidden="true" />
                     <span>
                       <T t={stage.period} />
                     </span>
@@ -172,7 +167,6 @@ export default function Home() {
             <div className="contact-text">
               <p className="eyebrow" data-reveal>
                 <span className="eyebrow-stage">{stageNo(lastNo)}</span>
-                <span className="eyebrow-rule" aria-hidden="true" />
                 {/* The last stage is the one still ahead: its name takes the accent too. */}
                 <span className="eyebrow-stage">{contact.nav}</span>
               </p>
