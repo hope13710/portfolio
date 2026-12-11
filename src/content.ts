@@ -17,8 +17,6 @@ import awardSeoulImpact from "@/assets/sponsors/seoul-impact.png";
 import awardCompa from "@/assets/sponsors/compa.png";
 import kracerMain from "@/assets/kracer-main.webp";
 import enactusGroup from "@/assets/enactus-group.webp";
-import enactusPoster from "@/assets/enactus-poster.webp";
-import enactusAiSchool from "@/assets/enactus-aischool.webp";
 import enactusPresenting from "@/assets/enactus-presenting.webp";
 import sfGoldenGate from "@/assets/sf-golden-gate.webp";
 import enactusGallery01 from "@/assets/gallery/enactus-01.webp";
@@ -32,7 +30,6 @@ import enactusGallery08 from "@/assets/gallery/enactus-08.webp";
 import goraeWeb from "@/assets/gorae-web.webp";
 import goraeApp from "@/assets/gorae-app.webp";
 import goraeReviews from "@/assets/gorae-reviews.webp";
-import teamnimalsScreens from "@/assets/teamnimals-screens.webp";
 import teamnimalsApp from "@/assets/teamnimals-app.webp";
 import teamnimalsReviews from "@/assets/teamnimals-reviews.webp";
 
@@ -228,9 +225,7 @@ export const stages: Stage[] = [
       },
     ],
     links: [
-      { label: { ko: "인액터스 월드와이드", en: "Enactus Worldwide" }, href: "https://enactus.org/" },
-      { label: { ko: "인액터스 코리아", en: "Enactus Korea" }, href: "https://enactuskorea.org/" },
-      { label: { ko: "Instagram", en: "Instagram" }, href: "https://www.instagram.com/enactus_uos_" },
+      { label: { ko: "인액터스 코리아", en: "Enactus Korea" }, href: "http://enactuskorea.org/" },
       { label: { ko: "해커톤 기사", en: "Hackathon coverage" }, href: "https://www.joongang.co.kr/article/25387687" },
       { label: { ko: "AI 교육 기사", en: "AI program coverage" }, href: "https://news.nate.com/view/20250923n02279" },
     ],
@@ -289,14 +284,17 @@ export const stages: Stage[] = [
       ],
       inset: [
         {
-          src: enactusPoster,
-          alt: { ko: "SEOUL:ution 해커톤 포스터", en: "SEOUL:ution Hackathon poster" },
-          position: "50% 0%",
+          src: enactusGallery03,
+          alt: { ko: "2025.11 SEOUL:ution 해커톤 — 1박 2일 개발 현장", en: "Nov 2025 · SEOUL:ution Hackathon — the overnight build" },
+          position: "72% 50%",
         },
         {
-          src: enactusAiSchool,
-          alt: { ko: "2025 서울시립대 캠퍼스타운 AI SCHOOL 포스터", en: "2025 UOS Campus Town AI SCHOOL poster" },
-          position: "50% 0%",
+          src: enactusGallery05,
+          alt: {
+            ko: "2025.09 캠퍼스타운 ‘AI SCHOOL’ 수업 현장 (사진: 서울시립대)",
+            en: "Sep 2025 · Campus Town ‘AI SCHOOL’ class (photo: University of Seoul)",
+          },
+          position: "40% 50%",
         },
       ],
     },
@@ -422,17 +420,10 @@ export const stages: Stage[] = [
         alt: { ko: "팀플 성향 테스트 + AI 팀 궁합 분석 서비스", en: "Teamwork personality test + AI team chemistry analysis" },
         position: "0% 50%",
       },
-      inset: [
-        {
-          src: teamnimalsScreens,
-          alt: { ko: "팀니멀즈 AI 팀 궁합 분석 화면", en: "Teamnimals AI team chemistry screens" },
-          position: "65% 50%",
-        },
-        {
-          src: teamnimalsReviews,
-          alt: { ko: "팀니멀즈 실제 SNS 바이럴 후기", en: "Teamnimals results shared on social media" },
-        },
-      ],
+      inset: {
+        src: teamnimalsReviews,
+        alt: { ko: "팀니멀즈 실제 SNS 바이럴 후기", en: "Teamnimals results shared on social media" },
+      },
     },
   },
 ];

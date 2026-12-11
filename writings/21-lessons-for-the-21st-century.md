@@ -6,7 +6,7 @@ tags: 독서 노트
 lang: ko
 ---
 
-![](https://m.media-amazon.com/images/I/71pAEoPQmcL.jpg)
+![](/writings/images/21-lessons-cover.jpg)
 
 ---
 
