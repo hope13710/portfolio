@@ -4338,3 +4338,76 @@ html[data-theme="dark"] {
     display: none;
   }
 }
+
+/* ───────── Admin: same plain, square language as the public pages ───────── */
+html:has(.admin-page) body {
+  /* Hover and selected tints become neutral grey instead of purple. */
+  --accent-soft: color-mix(in srgb, var(--fg) 7%, transparent);
+}
+
+html:has(.admin-page) :is(.admin-bar, .admin-list, .ad-topbar, .ad-props, .admin-cover) {
+  --mono: var(--font);
+}
+
+html:has(.admin-page) body :is(
+  .admin-btn, .admin-input, .admin-status, .admin-thumb, .admin-badge, .admin-filter button,
+  .admin-tag-suggest button, .admin-cover img, .admin-toolbar button, .admin-body, .admin-history button,
+  .admin-keybar-tools button, .rich-editor, .rich-editor video, .rich-carousel, .rich-carousel img,
+  .carousel-tools button, .carousel-thumb, .carousel-thumb img, .carousel-thumbs .carousel-add,
+  .ad-icon-btn, .ad-views, .ad-views button, .ad-secondary, .ad-primary, .ad-menu-list, .ad-menu-list button,
+  .ad-prop-input, .ad-ghost, .block-editor, .block-editor-loading
+) {
+  border-radius: 0;
+}
+
+html:has(.admin-page) .ad-primary {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+html:has(.admin-page) .ad-state-live {
+  color: var(--fg);
+}
+
+html:has(.admin-page) .admin-list li > .admin-row-main:hover .admin-list-title,
+html:has(.admin-page) .admin-text-btn:hover {
+  color: var(--muted);
+}
+
+html:has(.admin-page) .admin-filter {
+  gap: 8px 18px;
+}
+
+html:has(.admin-page) .admin-filter button {
+  height: auto;
+  padding: 0 0 3px;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: none;
+}
+
+html:has(.admin-page) .admin-filter button[aria-selected="true"] {
+  border-bottom-color: currentColor;
+  background: none;
+  color: var(--fg);
+}
+
+html:has(.admin-page) :is(.admin-filter-count, .admin-list-date) {
+  font-variant-numeric: tabular-nums;
+}
+
+html:has(.admin-page) .admin-badge {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--faint);
+  font-weight: 500;
+}
+
+html:has(.admin-page) .admin-badge-live {
+  color: var(--fg);
+}
+
+html:has(.admin-page) .block-editor :is(.bn-visual-media, .bn-visual-media-wrapper, .bn-file-block-content-wrapper) {
+  border-radius: 0;
+}
