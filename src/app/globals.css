@@ -305,7 +305,6 @@ a {
   width: min(340px, calc(100vw - 24px));
   padding: 14px 10px 10px;
   border: 1px solid var(--line);
-  border-radius: 20px;
   background: var(--surface);
   box-shadow: var(--shadow);
 }
@@ -330,9 +329,9 @@ a {
 
 .stage-sheet-head p {
   margin: 0;
-  font-family: var(--mono);
   font-size: 11.5px;
-  letter-spacing: 0.08em;
+  font-weight: 600;
+  letter-spacing: 0.12em;
   color: var(--faint);
 }
 
@@ -342,7 +341,6 @@ a {
   display: grid;
   place-items: center;
   border: 0;
-  border-radius: 999px;
   background: none;
   color: var(--muted);
   cursor: pointer;
@@ -368,27 +366,31 @@ a {
   align-items: center;
   gap: 14px;
   min-height: 48px;
-  padding: 0 12px;
-  border-radius: 12px;
+  padding: 0 10px;
+  border-top: 1px solid var(--line);
   text-decoration: none;
   color: var(--fg);
   font-size: 15.5px;
   font-weight: 600;
 }
 
+.stage-sheet li:first-child a {
+  border-top: 0;
+}
+
 .stage-sheet a:hover {
-  background: var(--accent-soft);
+  color: var(--muted);
 }
 
 .stage-sheet a[aria-current] {
-  background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--fg);
 }
 
 .stage-sheet-no {
-  font-family: var(--mono);
+  min-width: 18px;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
   color: var(--faint);
 }
 
@@ -1340,7 +1342,6 @@ html.js .stage[data-active] [data-reveal] {
     transform: none;
     width: 100%;
     padding: 16px 12px calc(14px + env(safe-area-inset-bottom));
-    border-radius: 22px 22px 0 0;
     border-bottom: 0;
   }
 
