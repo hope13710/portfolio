@@ -681,7 +681,7 @@ h2.stage-title {
   margin-top: 24px;
 }
 
-/* Organizer/sponsor logos in their original colours on a white card (like the official banner);
+/* Organizer/sponsor logos in their original colours, straight on the page, left-aligned with their label;
    white logos in dark mode. */
 .sponsors {
   grid-column: 1 / -1;
@@ -701,15 +701,12 @@ h2.stage-title {
 .sponsors ul {
   list-style: none;
   margin: 0;
-  padding: 14px 18px;
+  padding: 14px 0;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 14px 28px;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 14px;
 }
 
 .sponsors img {
@@ -791,11 +788,7 @@ html[data-theme="dark"] .sponsors-more {
   color: rgba(255, 255, 255, 0.75);
 }
 
-/* Dark mode: white logos on a transparent card. */
-html[data-theme="dark"] .sponsors ul {
-  background: transparent;
-}
-
+/* Dark mode: white logos. */
 html[data-theme="dark"] .sponsors img {
   filter: brightness(0) invert(1);
 }
