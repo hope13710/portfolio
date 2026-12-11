@@ -100,20 +100,7 @@ export default function Home() {
                     </span>
                   </p>
                   <h2 className={`stage-title${stage.title.en.length > 20 ? " stage-title-long" : ""}`} data-reveal>
-                    {stage.icon && (
-                      <Image
-                        className={`stage-icon${stage.iconPlain ? " stage-icon-plain" : ""}${stage.iconLogo ? " stage-icon-logo" : ""}${stage.iconDark ? " theme-light-only" : ""}`}
-                        src={stage.icon}
-                        alt=""
-                      />
-                    )}
-                    {stage.iconDark && (
-                      <Image
-                        className={`stage-icon theme-dark-only${stage.iconPlain ? " stage-icon-plain" : ""}${stage.iconLogo ? " stage-icon-logo" : ""}`}
-                        src={stage.iconDark}
-                        alt=""
-                      />
-                    )}
+                    {stage.icon && <Image className={`stage-icon${stage.iconPlain ? " stage-icon-plain" : ""}`} src={stage.icon} alt="" />}
                     <T t={stage.title} />
                   </h2>
                   <p className="stage-role" data-reveal>
