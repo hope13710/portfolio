@@ -1363,7 +1363,7 @@ html.js .stage[data-active] [data-reveal] {
     left: 0;
     right: 0;
     transform: none;
-    padding: 0 var(--gutter) 11px;
+    padding: 0 var(--gutter);
     background: color-mix(in srgb, var(--bg) 80%, transparent);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
@@ -1372,19 +1372,18 @@ html.js .stage[data-active] [data-reveal] {
   .stage-nav > ol {
     grid-auto-flow: column;
     grid-auto-columns: 1fr;
-    gap: 4px;
+    gap: 0;
   }
 
+  /* Each segment jumps to its stage; the padding gives it a taller tap area than the thin bar it shows. */
   .stage-nav > ol a {
     display: block;
+    padding: 2px 2px 14px;
   }
 
-  /* The whole bar is one tap target (the bar plus the space under the header) that opens the list of stages. */
+  /* Segments are the way to move between stages on phones, so the counter and its list are not needed. */
   .stage-nav-count {
-    position: absolute;
-    inset: -10px 0 0;
-    margin: 0;
-    font-size: 0;
+    display: none;
   }
 
   .stage-sheet-panel {

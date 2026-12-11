@@ -47,7 +47,15 @@ export function StageNav({ items }: { items: Item[] }) {
       <ol>
         {items.map((item, i) => (
           <li key={item.id}>
-            <a href={`#${item.id}`} aria-current={i === active ? "step" : undefined}>
+            <a
+              href={`#${item.id}`}
+              aria-current={i === active ? "step" : undefined}
+              aria-label={item.label}
+              onClick={(event) => {
+                event.preventDefault();
+                goTo(item.id);
+              }}
+            >
               <span className="stage-nav-label">
                 {String(i).padStart(2, "0")} {item.label}
               </span>
