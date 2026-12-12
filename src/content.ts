@@ -293,7 +293,7 @@ export const stages: Stage[] = [
   badge: { ko: "수상·선정 6건", en: "6 awards & honors" },
   icon: iconGorae,
   title: { ko: "고래코리안", en: "Gorae Korean" },
-  role: { ko: "공동창업자 · 서비스 기획 · UX/UI · 노코드 개발", en: "Co-founder · Product · UX/UI · No-code dev" },
+  role: { ko: "공동창업자", en: "Co-founder" },
   summary: {
     ko: "한국의 한부모 가정과 해외 학습자를 잇는 실용 한국어 회화 플랫폼",
     en: "A conversational Korean platform pairing single parents in Korea with learners worldwide",
@@ -350,7 +350,7 @@ export const stages: Stage[] = [
   badge: { ko: "재학생 1/8 사용", en: "Used by 1 in 8 students on campus" },
   icon: iconTeamnimals,
   title: { ko: "팀니멀즈", en: "Teamnimals" },
-  role: { ko: "기획 · AI 로직 · UX/UI · 노코드 개발 · 그로스", en: "Product · AI logic · UX/UI · No-code dev · Growth" },
+  role: { ko: "1인 사이드 프로젝트", en: "Solo side project" },
   summary: {
     ko: "협업 성향을 16가지 동물로 보여주는 팀플 성향 테스트 + AI 팀 궁합 분석 서비스",
     en: "A teamwork personality test with 16 animal types, plus AI-powered team chemistry analysis",
