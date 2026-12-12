@@ -1808,7 +1808,6 @@ html.js .stage[data-active] [data-reveal] {
   max-height: calc(100dvh - 140px);
   width: auto;
   height: auto;
-  border-radius: 12px;
 }
 
 .lightbox figcaption {
