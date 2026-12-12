@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 
-import { openPictures } from "@/components/Lightbox";
+import { openLightbox } from "@/components/Lightbox";
 import { T } from "@/components/T";
 import type { SideProject } from "@/content";
 import { useHtmlAttr } from "@/lib/html-attr";
@@ -108,14 +108,14 @@ export function SideProjects({ projects }: { projects: SideProject[] }) {
             </ol>
 
             <div className="side-sheet-pictures">
-              {open.pictures.map((picture, i) => (
+              {open.pictures.map((picture) => (
                 <button
                   key={picture.alt.en}
                   type="button"
                   aria-label={picture.alt[lang]}
                   // Whole pictures in one row: each as wide as its shape, so the heights match and nothing is cropped.
                   style={{ aspectRatio: `${picture.src.width} / ${picture.src.height}`, flexGrow: picture.src.width / picture.src.height }}
-                  onClick={() => openPictures(open.pictures, i, open.title[lang], lang)}
+                  onClick={() => openLightbox(picture, lang)}
                 >
                   <Image src={picture.src} alt="" sizes="(max-width: 900px) 45vw, 300px" />
                 </button>
