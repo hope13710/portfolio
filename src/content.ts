@@ -270,8 +270,8 @@ export const stages: Stage[] = [
       {
         src: enactusGallery01,
         alt: { ko: "2025.11 SEOUL:ution 해커톤 참가자 단체사진", en: "Nov 2025 · SEOUL:ution Hackathon participants" },
-        // Keep the banner at the top whole; the crop comes off the floor below.
-        position: "50% 0%",
+        // As low as the banner allows (it starts ~1.4% from the top): banner whole, front row higher up.
+        position: "50% 14%",
       },
       {
         src: enactusGroup,
