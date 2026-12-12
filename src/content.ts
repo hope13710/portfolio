@@ -183,8 +183,8 @@ export const stages: Stage[] = [
     {
       value: { ko: "기능", en: "Features" },
       detail: {
-        ko: "노코드 평가 빌더, 모바일 현장 평가, AI 개인/조직 리포트, 다음 교육 개선 제안 등 30일간 신규 기능 7개 개발 · 사전예약 기관 3곳 확보",
-        en: "No-code assessment builder, mobile field assessment, AI reports for individuals and organizations, suggestions for the next training and more: 7 new features in 30 days · 3 organizations signed up for early access",
+        ko: "노코드 평가 빌더, 모바일 현장 평가, AI 개인/조직 리포트, 다음 교육 개선 제안 등 · 사전예약 기관 3곳 확보",
+        en: "No-code assessment builder, mobile field assessment, AI reports for individuals and organizations, suggestions for the next training and more · 3 organizations signed up for early access",
       },
     },
     {
