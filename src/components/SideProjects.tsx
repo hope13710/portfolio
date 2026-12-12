@@ -113,6 +113,8 @@ export function SideProjects({ projects }: { projects: SideProject[] }) {
                   key={picture.alt.en}
                   type="button"
                   aria-label={picture.alt[lang]}
+                  // Whole pictures in one row: each as wide as its shape, so the heights match and nothing is cropped.
+                  style={{ aspectRatio: `${picture.src.width} / ${picture.src.height}`, flexGrow: picture.src.width / picture.src.height }}
                   onClick={() => openPictures(open.pictures, i, open.title[lang], lang)}
                 >
                   <Image src={picture.src} alt="" sizes="(max-width: 900px) 45vw, 300px" />
