@@ -360,8 +360,8 @@ export const sideProjects: SideProject[] = [
     title: { ko: "팀니멀즈", en: "Teamnimals" },
     role: { ko: "1인 사이드 프로젝트", en: "Solo side project" },
     summary: {
-      ko: "협업 성향을 16가지 동물로 보여주는 팀플 성향 테스트 + AI 팀 궁합 분석",
-      en: "A teamwork personality test with 16 animal types, plus AI team chemistry analysis",
+      ko: "16가지 동물 협업 성향 테스트 + AI 팀 궁합 분석기",
+      en: "16-animal teamwork personality test + AI team chemistry analyzer",
     },
     facts: {
       ko: "광고 없이 1,000명+ 사용 · 정규 수업 10개+ 활용",
