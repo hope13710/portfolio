@@ -365,8 +365,8 @@ export const sideProjects: SideProject[] = [
     title: { ko: "팀니멀즈", en: "Teamnimals" },
     role: { ko: "1인 사이드 프로젝트", en: "Solo side project" },
     summary: {
-      ko: "16가지 동물 협업 성향 테스트 + AI 팀 궁합 분석기",
-      en: "16-animal teamwork personality test + AI team chemistry analyzer",
+      ko: "16가지 동물 협업 성향 테스트 + AI 팀 궁합 분석 웹앱",
+      en: "16-animal teamwork personality test + AI team chemistry web app",
     },
     story: {
       ko: "“왜 학생들은 팀플을 힘들어할까?”라는 질문에서 출발. 레이 달리오의 <원칙>에서 ‘서로의 성향을 알고 맞는 역할을 맡는 것이 협업의 성패를 가른다’는 통찰을 얻어, MBTI·DiSC·Big5를 바탕으로 실제 수업과 팀 프로젝트에서 쓰는 협업 도구로 기획·개발",
