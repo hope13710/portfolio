@@ -351,8 +351,8 @@ export const stages: Stage[] = [
     {
       value: { ko: "1,000명+", en: "1,000+ users" },
       detail: {
-        ko: "광고 없이 재학생 약 1/8 사용",
-        en: "About 1 in 8 students at the university, with no ad spend",
+        ko: "광고 없이 재학생 약 1/8 사용 · 결과 공유 중심 바이럴 설계",
+        en: "About 1 in 8 students at the university, with no ad spend · a viral loop built on sharing results",
       },
     },
     {
@@ -360,13 +360,6 @@ export const stages: Stage[] = [
       detail: {
         ko: "경영학과·영어영문학과 등 실제 수업에서 활용",
         en: "Adopted in actual courses, from business to English literature",
-      },
-    },
-    {
-      value: { ko: "재방문율 20%", en: "20% return rate" },
-      detail: {
-        ko: "결과 공유 중심의 바이럴 설계 · 평균 체류 1분 47초",
-        en: "A viral loop built on sharing results · 1 min 47 s average session",
       },
     },
   ],
