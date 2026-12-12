@@ -102,18 +102,20 @@ export function SideProjects({ projects }: { projects: SideProject[] }) {
               </p>
             )}
 
-            <ol className="highlights">
-              {open.highlights.map((h) => (
-                <li key={h.value.en}>
-                  <strong className="highlight-value">
-                    <T t={h.value} />
-                  </strong>
-                  <span className="highlight-detail">
-                    <T t={h.detail} />
-                  </span>
-                </li>
-              ))}
-            </ol>
+            {open.highlights.length > 0 && (
+              <ol className="highlights">
+                {open.highlights.map((h) => (
+                  <li key={h.value.en}>
+                    <strong className="highlight-value">
+                      <T t={h.value} />
+                    </strong>
+                    <span className="highlight-detail">
+                      <T t={h.detail} />
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            )}
 
             {open.links && open.links.length > 0 && (
               <div className="stage-foot side-sheet-links">
