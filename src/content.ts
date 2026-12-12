@@ -26,8 +26,6 @@ import enactusGallery07 from "@/assets/gallery/enactus-07.webp";
 import enactusGallery08 from "@/assets/gallery/enactus-08.webp";
 import goraeApp from "@/assets/gorae-app.webp";
 import goraeReviews from "@/assets/gorae-reviews.webp";
-import teamnimalsApp from "@/assets/teamnimals-app.webp";
-import teamnimalsReviews from "@/assets/teamnimals-reviews.webp";
 
 /** Every piece of visible copy is written in both languages. */
 export type L = { ko: string; en: string };
@@ -337,47 +335,23 @@ export const stages: Stage[] = [
     },
   },
 },
-{
-  id: "stage-4",
-  nav: "TEAMNIMALS",
-  period: { ko: "2025", en: "2025" },
-  badge: { ko: "재학생 1/8 사용", en: "Used by 1 in 8 students on campus" },
-  icon: iconTeamnimals,
-  title: { ko: "팀니멀즈", en: "Teamnimals" },
-  role: { ko: "1인 사이드 프로젝트", en: "Solo side project" },
-  summary: {
-    ko: "협업 성향을 16가지 동물로 보여주는 팀플 성향 테스트 + AI 팀 궁합 분석 서비스",
-    en: "A teamwork personality test with 16 animal types, plus AI-powered team chemistry analysis",
-  },
-  highlights: [
-    {
-      value: { ko: "1,000명+", en: "1,000+ users" },
-      detail: {
-        ko: "광고 없이 재학생 약 1/8 사용 · 결과 공유 중심 바이럴 설계",
-        en: "About 1 in 8 students at the university, with no ad spend · a viral loop built on sharing results",
-      },
+];
+
+/** Small projects listed in one line each at the foot of the page, not given a stage of their own. */
+export const sideProjects: { year: string; icon: StaticImageData; title: L; summary: L; facts: L }[] = [
+  {
+    year: "2025",
+    icon: iconTeamnimals,
+    title: { ko: "팀니멀즈", en: "Teamnimals" },
+    summary: {
+      ko: "협업 성향을 16가지 동물로 보여주는 팀플 성향 테스트 + AI 팀 궁합 분석",
+      en: "A teamwork personality test with 16 animal types, plus AI team chemistry analysis",
     },
-    {
-      value: { ko: "정규 수업 10개+", en: "Used in 10+ courses" },
-      detail: {
-        ko: "경영학과·영어영문학과 등 실제 수업에서 활용",
-        en: "Adopted in actual courses, from business to English literature",
-      },
-    },
-  ],
-  links: [],
-  media: {
-    main: {
-      src: teamnimalsApp,
-      alt: { ko: "팀플 성향 테스트 + AI 팀 궁합 분석 서비스", en: "Teamwork personality test + AI team chemistry analysis" },
-      position: "0% 50%",
-    },
-    inset: {
-      src: teamnimalsReviews,
-      alt: { ko: "팀니멀즈 실제 SNS 바이럴 후기", en: "Teamnimals results shared on social media" },
+    facts: {
+      ko: "광고 없이 1,000명+ 사용 · 정규 수업 10개+ 활용",
+      en: "1,000+ users with no ad spend · used in 10+ courses",
     },
   },
-},
 ];
 
 export const contact = {

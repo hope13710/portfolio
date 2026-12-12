@@ -8,7 +8,7 @@ import { Sponsors } from "@/components/Sponsors";
 import { StageNav } from "@/components/StageNav";
 import { SiteHeader } from "@/components/SiteHeader";
 import { T } from "@/components/T";
-import { contact, profileIntro, stages } from "@/content";
+import { contact, profileIntro, sideProjects, stages } from "@/content";
 import { getPosts } from "@/lib/writings";
 
 const stageNo = (i: number) => `STAGE ${String(i).padStart(2, "0")}`;
@@ -229,6 +229,29 @@ export default function Home() {
               <Frame picture={contact.photo} variant="wide" sizes="(max-width: 900px) 90vw, 680px" />
               <figcaption className="contact-media-caption">{contact.photoCaption}</figcaption>
             </figure>
+
+            {sideProjects.length > 0 && (
+              <div className="side-projects" data-reveal>
+                <p className="side-label">SIDE PROJECT</p>
+                <ul>
+                  {sideProjects.map((project) => (
+                    <li key={project.title.en}>
+                      <span className="side-year">{project.year}</span>
+                      <span className="side-name">
+                        <Image src={project.icon} alt="" width={22} height={22} />
+                        <T t={project.title} />
+                      </span>
+                      <span className="side-summary">
+                        <T t={project.summary} />
+                      </span>
+                      <span className="side-facts">
+                        <T t={project.facts} />
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
             <footer className="contact-foot" data-reveal>
               <p className="copyright">© {new Date().getFullYear()} Juyeong Kang</p>
