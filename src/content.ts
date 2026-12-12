@@ -361,6 +361,8 @@ export type SideProject = {
   facts: L;
   /** The full rows, shown when the project is opened. */
   highlights: { value: L; detail: L }[];
+  /** Links shown in the card under the rows, like a stage's link row. */
+  links?: { label: L; href: string }[];
   pictures: Picture[];
 };
 
@@ -403,10 +405,11 @@ export const sideProjects: SideProject[] = [
         },
       },
     ],
+    links: [{ label: { ko: "dancerly.app", en: "dancerly.app" }, href: "https://dancerly.app" }],
     pictures: [
       {
         src: dancerlyApp,
-        alt: { ko: "dancerly 연습 영상 피드백 화면", en: "dancerly practice-video feedback screen" },
+        alt: { ko: "dancerly 주요 화면 모음", en: "dancerly’s main screens" },
       },
     ],
   },

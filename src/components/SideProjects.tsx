@@ -115,6 +115,17 @@ export function SideProjects({ projects }: { projects: SideProject[] }) {
               ))}
             </ol>
 
+            {open.links && open.links.length > 0 && (
+              <div className="stage-foot side-sheet-links">
+                {open.links.map((link) => (
+                  <a key={link.href} className="link" href={link.href} target="_blank" rel="noopener noreferrer">
+                    <T t={link.label} />
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                ))}
+              </div>
+            )}
+
             <div className="side-sheet-pictures">
               {open.pictures.map((picture) => (
                 <button
