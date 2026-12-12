@@ -314,7 +314,7 @@ export const stages: Stage[] = [
       },
     },
     {
-      value: { ko: "수상", en: "Awards" },
+      value: { ko: "수상·선정", en: "Awards & honors" },
       detail: {
         ko: "SDGs 소셜벤처 챔피언십 금상 · 현대해상 씨앗 프로그램 4위 · 예비창업패키지 사전 인큐베이팅 우수예비기업 외 3건",
         en: "SDGs Social Venture Championship Gold Prize · Hyundai Marine & Fire Seed Program, 4th place · Pre-Startup Package pre-incubation Outstanding Team · plus 3 more",
