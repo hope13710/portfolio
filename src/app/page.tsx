@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Frame, FrameCycle, FrameSlider } from "@/components/Frame";
 import { GalleryButton } from "@/components/GalleryButton";
 import { Lightbox } from "@/components/Lightbox";
+import { SideProjects } from "@/components/SideProjects";
 import { Sponsors } from "@/components/Sponsors";
 import { StageNav } from "@/components/StageNav";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -230,28 +231,7 @@ export default function Home() {
               <figcaption className="contact-media-caption">{contact.photoCaption}</figcaption>
             </figure>
 
-            {sideProjects.length > 0 && (
-              <div className="side-projects" data-reveal>
-                <p className="side-label">SIDE PROJECT</p>
-                <ul>
-                  {sideProjects.map((project) => (
-                    <li key={project.title.en}>
-                      <span className="side-year">{project.year}</span>
-                      <span className="side-name">
-                        <Image src={project.icon} alt="" width={22} height={22} />
-                        <T t={project.title} />
-                      </span>
-                      <span className="side-summary">
-                        <T t={project.summary} />
-                      </span>
-                      <span className="side-facts">
-                        <T t={project.facts} />
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
+            {sideProjects.length > 0 && <SideProjects projects={sideProjects} />}
 
             <footer className="contact-foot" data-reveal>
               <p className="copyright">© {new Date().getFullYear()} Juyeong Kang</p>

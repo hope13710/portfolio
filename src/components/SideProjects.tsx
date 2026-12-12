@@ -1,0 +1,122 @@
+"use client";
+
+import Image from "next/image";
+import { useRef, useState } from "react";
+
+import { openPictures } from "@/components/Lightbox";
+import { T } from "@/components/T";
+import type { SideProject } from "@/content";
+import { useHtmlAttr } from "@/lib/html-attr";
+
+/**
+ * Side projects as one line each under the last stage. A line opens a short card in the shape of a
+ * stage: title, role, summary, result rows and pictures (a picture opens enlarged in the lightbox).
+ */
+export function SideProjects({ projects }: { projects: SideProject[] }) {
+  const lang = useHtmlAttr("lang", "ko") as "ko" | "en";
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState<SideProject | null>(null);
+
+  const show = (project: SideProject) => {
+    setOpen(project);
+    dialog.current?.showModal();
+  };
+
+  return (
+    <div className="side-projects" data-reveal>
+      <p className="side-label">SIDE PROJECT</p>
+      <ul>
+        {projects.map((project) => (
+          <li key={project.title.en}>
+            <button type="button" className="side-row" aria-haspopup="dialog" onClick={() => show(project)}>
+              <span className="side-year">{project.year}</span>
+              <span className="side-name">
+                <Image src={project.icon} alt="" width={22} height={22} />
+                <T t={project.title} />
+              </span>
+              <span className="side-summary">
+                <T t={project.summary} />
+              </span>
+              <span className="side-facts">
+                <T t={project.facts} />
+              </span>
+              <span className="side-more">
+                <T t={{ ko: "자세히", en: "More" }} />
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+
+      <dialog
+        ref={dialog}
+        className="side-sheet"
+        aria-label={open ? open.title[lang] : undefined}
+        onClose={() => setOpen(null)}
+        // A click on the dimmed area (the dialog itself, outside the panel) closes it.
+        onClick={(e) => e.target === e.currentTarget && dialog.current?.close()}
+      >
+        {open && (
+          <div className="side-sheet-panel">
+            <div className="side-sheet-head">
+              <p>
+                SIDE PROJECT<span aria-hidden="true"> · </span>
+                {open.year}
+              </p>
+              <button
+                type="button"
+                className="stage-sheet-close"
+                aria-label={lang === "ko" ? "닫기" : "Close"}
+                onClick={() => dialog.current?.close()}
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
+              </button>
+            </div>
+
+            <h3 className="side-sheet-title">
+              <Image src={open.icon} alt="" width={34} height={34} />
+              <T t={open.title} />
+            </h3>
+            <p className="side-sheet-role">
+              <T t={open.role} />
+            </p>
+            <p className="side-sheet-summary">
+              <T t={open.summary} />
+            </p>
+
+            <ol className="highlights">
+              {open.highlights.map((h) => (
+                <li key={h.value.en}>
+                  <strong className="highlight-value">
+                    <T t={h.value} />
+                  </strong>
+                  <span className="highlight-detail">
+                    <T t={h.detail} />
+                  </span>
+                </li>
+              ))}
+            </ol>
+
+            <div className="side-sheet-pictures">
+              {open.pictures.map((picture, i) => (
+                <button
+                  key={picture.alt.en}
+                  type="button"
+                  aria-label={picture.alt[lang]}
+                  onClick={() => openPictures(open.pictures, i, open.title[lang], lang)}
+                >
+                  <Image src={picture.src} alt="" sizes="(max-width: 900px) 45vw, 300px" />
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+      </dialog>
+    </div>
+  );
+}
