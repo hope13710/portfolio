@@ -302,8 +302,8 @@ export const stages: Stage[] = [
     {
       value: { ko: "유료 학생 80명", en: "80 paying students" },
       detail: {
-        ko: "Bubble 웹 MVP · 수업 44회 진행 · 만족도 82%",
-        en: "Bubble web MVP · 44 classes taught · 82% satisfaction",
+        ko: "수업 44회 진행 · 만족도 82%",
+        en: "44 classes taught · 82% satisfaction",
       },
     },
     {
