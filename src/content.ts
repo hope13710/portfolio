@@ -6,6 +6,8 @@ import iconGorae from "@/assets/icon-gorae.png";
 import iconTeamnimals from "@/assets/icon-teamnimals.png";
 import teamnimalsApp from "@/assets/teamnimals-app.webp";
 import teamnimalsReviews from "@/assets/teamnimals-reviews.webp";
+import iconDancerly from "@/assets/icon-dancerly.png";
+import dancerlyApp from "@/assets/dancerly-app.webp";
 import iconArmyStartup from "@/assets/icon-army-startup.png";
 import sponsorArmyHq from "@/assets/sponsors/army-hq.png";
 import sponsorHankyung from "@/assets/sponsors/hankyung.png";
@@ -361,6 +363,49 @@ export type SideProject = {
 
 /** Small projects listed in one line each at the foot of the page; each opens into a short card. */
 export const sideProjects: SideProject[] = [
+  {
+    year: "2026",
+    icon: iconDancerly,
+    title: { ko: "댄서리", en: "Dancerly" },
+    role: { ko: "1인 사이드 프로젝트 · 진행 중", en: "Solo side project · in progress" },
+    summary: {
+      ko: "댄스팀을 위한 연습 영상 피드백 웹앱",
+      en: "Practice-video feedback for dance teams",
+    },
+    facts: {
+      ko: "진행 중 · 팀 전체 무료",
+      en: "In progress · free for the whole team",
+    },
+    highlights: [
+      {
+        value: { ko: "카운트 단위 피드백", en: "Feedback on the count" },
+        detail: {
+          ko: "단톡방 대신 연습 영상의 정확한 카운트에 메모 · 화면 위에 바로 그려서 표시",
+          en: "Notes pinned to the exact count instead of the group chat · sketch the fix right on the frame",
+        },
+      },
+      {
+        value: { ko: "테이크 비교", en: "Take by take" },
+        detail: {
+          ko: "새 영상을 올릴 때마다 고쳐진 점과 남은 점 표시",
+          en: "Every new take shows what was fixed and what’s still open",
+        },
+      },
+      {
+        value: { ko: "설치 없이 폰에서", en: "Any phone, no download" },
+        detail: {
+          ko: "앱 설치 없이 바로 사용 · 팀 안에서만 공개",
+          en: "Works in the browser on any phone · private to your team",
+        },
+      },
+    ],
+    pictures: [
+      {
+        src: dancerlyApp,
+        alt: { ko: "댄서리 연습 영상 피드백 화면", en: "Dancerly practice-video feedback screen" },
+      },
+    ],
+  },
   {
     year: "2025",
     icon: iconTeamnimals,
