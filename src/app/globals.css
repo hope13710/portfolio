@@ -1146,8 +1146,6 @@ html[data-lang="en"] .intro-body {
 
 .side-sheet-story {
   margin: 14px 0 0;
-  padding-left: 14px;
-  border-left: 2px solid var(--line);
   font-size: 14px;
   line-height: 1.7;
   color: var(--muted);
