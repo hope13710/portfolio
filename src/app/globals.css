@@ -218,7 +218,7 @@ a {
 
 .stage-nav-label {
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   opacity: 0;
   transform: translateX(6px);
@@ -257,7 +257,7 @@ a {
   background: none;
   cursor: pointer;
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.04em;
   color: var(--faint);
   text-align: right;
@@ -329,7 +329,7 @@ a {
 
 .stage-sheet-head p {
   margin: 0;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.12em;
   color: var(--faint);
@@ -370,7 +370,7 @@ a {
   border-top: 1px solid var(--line);
   text-decoration: none;
   color: var(--fg);
-  font-size: 15.5px;
+  font-size: 16px;
   font-weight: 600;
 }
 
@@ -406,7 +406,7 @@ a {
   align-items: center;
   gap: 6px 12px;
   margin: 0 0 22px;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.02em;
   text-transform: uppercase;
@@ -458,11 +458,11 @@ html[data-lang="en"] .stage-title-long {
 
 /* English runs about a third longer than Korean; one step smaller keeps each stage to one screen. */
 html[data-lang="en"] .highlight-detail {
-  font-size: 14.5px;
+  font-size: 15px;
 }
 
 html[data-lang="en"] .highlights .highlight-list {
-  font-size: 13.5px;
+  font-size: 14px;
 }
 
 /* …and its text column takes an even half, so the longer lines don't push the stage past one screen. */
@@ -618,7 +618,7 @@ h2.stage-title {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 500;
 }
 
@@ -693,7 +693,7 @@ h2.stage-title {
 .sponsors-label {
   margin: 0 0 10px;
   font-family: var(--mono);
-  font-size: 11.5px;
+  font-size: 12px;
   letter-spacing: 0.06em;
   color: var(--faint);
 }
@@ -779,7 +779,7 @@ h2.stage-title {
   height: calc(var(--logo-h, 22px) + 8px);
   color: #62626b;
   font-family: var(--mono);
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 600;
   cursor: default;
 }
@@ -869,7 +869,7 @@ html[data-theme="dark"] .sponsors img {
 
 .intro-quote-cite {
   margin-top: 6px;
-  font-size: 13.5px;
+  font-size: 14px;
   color: var(--muted);
 }
 
@@ -954,7 +954,7 @@ html[data-lang="en"] .intro-body {
 .contact-media-caption {
   margin-top: 10px;
   font-family: var(--mono);
-  font-size: 11.5px;
+  font-size: 12px;
   letter-spacing: 0.06em;
   color: var(--faint);
 }
@@ -1006,7 +1006,7 @@ html[data-lang="en"] .intro-body {
 
 .contact-audience-label {
   margin: 0 0 10px;
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--muted);
 }
@@ -1128,7 +1128,7 @@ html[data-lang="en"] .intro-body {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--faint);
 }
 
@@ -1201,7 +1201,7 @@ html.js .stage[data-active] [data-reveal] {
   }
 
   .highlight-detail {
-    font-size: 14.5px;
+    font-size: 15px;
     line-height: 1.5;
   }
 
@@ -1695,13 +1695,13 @@ html.js .stage[data-active] [data-reveal] {
   }
 
   .lightbox-thumb span {
-    font-size: 11.5px;
+    font-size: 12px;
   }
 }
 
 .gallery-btn {
   font: inherit;
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 500;
   color: inherit;
   background: none;
@@ -1821,7 +1821,7 @@ html:has(.writing-page) {
   grid-row: span 2;
   padding-top: 3px;
   font-variant-numeric: tabular-nums;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--faint);
 }
 
@@ -1838,7 +1838,7 @@ html:has(.writing-page) {
 
 .writing-list-summary {
   margin-top: 4px;
-  font-size: 14.5px;
+  font-size: 15px;
   color: var(--muted);
 }
 
@@ -1910,7 +1910,7 @@ html:has(.writing-page) {
   display: block;
   margin-top: 12px;
   font-variant-numeric: tabular-nums;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--faint);
 }
 
@@ -2076,7 +2076,7 @@ html:has(.admin-page) {
 
 .admin-bar-title {
   flex: 1;
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--muted);
 }
@@ -2270,7 +2270,7 @@ html:has(.admin-page) {
   background: none;
   color: var(--muted);
   font: inherit;
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -2316,14 +2316,14 @@ html:has(.admin-page) {
 .admin-list-summary {
   overflow: hidden;
   color: var(--muted);
-  font-size: 13.5px;
+  font-size: 14px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .admin-list-date {
   font-family: var(--mono);
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--faint);
 }
 
@@ -2450,7 +2450,7 @@ html:has(.admin-page) {
   background: var(--surface);
   color: var(--fg);
   font: inherit;
-  font-size: 13.5px;
+  font-size: 14px;
   cursor: pointer;
 }
 
@@ -2507,7 +2507,7 @@ html:has(.admin-page) {
 .admin-hint {
   margin: 4px 0 0;
   text-align: right;
-  font-size: 12.5px;
+  font-size: 13px;
 }
 
 @media (max-width: 600px) {
@@ -2767,7 +2767,7 @@ html:has(.admin-page) {
   background: none;
   color: var(--muted);
   font: inherit;
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
@@ -2818,7 +2818,7 @@ html:has(.admin-page) {
   background: none;
   color: var(--muted);
   font: inherit;
-  font-size: 12.5px;
+  font-size: 13px;
   cursor: pointer;
 }
 
@@ -2927,7 +2927,7 @@ html:has(.admin-page) {
   }
 
   .admin-bar-title {
-    font-size: 12.5px;
+    font-size: 13px;
   }
 
   /* 16px keeps iPhone from zooming in when a field is tapped. */
@@ -3604,7 +3604,7 @@ html:has(.admin-page) {
 }
 
 .carousel-hint {
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--faint);
 }
 
@@ -3696,7 +3696,7 @@ html:has(.admin-page) {
 .ad-state {
   flex: none;
   margin-left: 4px;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--faint);
 }
 
@@ -3743,7 +3743,7 @@ html:has(.admin-page) {
   padding: 0 12px;
   border-radius: 6px;
   font: inherit;
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
@@ -3878,7 +3878,7 @@ html:has(.admin-page) {
   background: transparent;
   color: var(--fg);
   font: inherit;
-  font-size: 14.5px;
+  font-size: 15px;
 }
 
 .ad-prop-input:focus {
@@ -3931,13 +3931,13 @@ input[type="date"].ad-prop-input::-webkit-date-and-time-value {
 .ad-slug .ad-prop-input {
   padding-left: 1px;
   font-family: var(--mono);
-  font-size: 13.5px;
+  font-size: 14px;
 }
 
 .ad-prop-value .admin-field-error {
   display: block;
   padding: 0 8px 4px;
-  font-size: 12.5px;
+  font-size: 13px;
 }
 
 .ad-prop-value .admin-tag-suggest {
@@ -3968,7 +3968,7 @@ input[type="date"].ad-prop-input::-webkit-date-and-time-value {
   background: none;
   color: var(--muted);
   font: inherit;
-  font-size: 13.5px;
+  font-size: 14px;
   cursor: pointer;
 }
 
@@ -4042,7 +4042,7 @@ input[type="date"].ad-prop-input::-webkit-date-and-time-value {
   }
 
   .ad-crumb {
-    font-size: 13.5px;
+    font-size: 14px;
   }
 
   .ad-views button {
@@ -4054,7 +4054,7 @@ input[type="date"].ad-prop-input::-webkit-date-and-time-value {
   }
 
   .ad-prop-label {
-    font-size: 13.5px;
+    font-size: 14px;
   }
 
   .admin-editor .block-editor .bn-editor {
@@ -4106,9 +4106,76 @@ input[type="date"].ad-prop-input::-webkit-date-and-time-value {
   }
 }
 
-/* ───────── Search at the foot of the list and of each post ───────── */
+/* ───────── Tap areas: invisible hit boxes reach about 44px without changing what is drawn ───────── */
+:is(.brand, .header-link, .seg button, .link, .gallery-btn, .writing-tags > a, .writing-tags > button,
+  .writing-back a, .slider-dots button, .icon-btn) {
+  position: relative;
+}
+
+:is(.brand, .header-link, .seg button, .link, .gallery-btn, .writing-tags > a, .writing-tags > button,
+  .writing-back a, .slider-dots button, .post-carousel-btn, .icon-btn)::after {
+  content: "";
+  position: absolute;
+}
+
+.brand::after,
+.header-link::after {
+  inset: -12px -8px;
+}
+
+/* KO and EN sit side by side, so only the height grows. */
+.seg button::after {
+  inset: -8px 0;
+}
+
+.link::after,
+.gallery-btn::after {
+  inset: -10px -6px;
+}
+
+.writing-tags > a::after,
+.writing-tags > button::after {
+  inset: -10px -8px;
+}
+
+.writing-back a::after {
+  inset: -14px -8px;
+}
+
+.slider-dots button::after {
+  inset: -14px -3px;
+}
+
+.post-carousel-btn::after,
+.icon-btn::after {
+  inset: -7px -4px;
+}
+
+/* Desktop stage dots: as tall as the 14px gaps allow. */
+@media (min-width: 901px) {
+  .stage-nav > ol a {
+    position: relative;
+  }
+
+  .stage-nav > ol a::after {
+    content: "";
+    position: absolute;
+    inset: -7px -10px;
+  }
+}
+
+/* ───────── Search: under the title of the list, at the foot of each post ───────── */
 .writing-search {
   margin: 56px 0 0;
+}
+
+.writing-index-title + .writing-search {
+  margin-top: 32px;
+}
+
+/* While searching the list, the results stand in for it. */
+.writing-wrap:has(.writing-index-title + .writing-search [aria-live]) :is(.writing-filter, .writing-list) {
+  display: none;
 }
 
 .writing-search-field {

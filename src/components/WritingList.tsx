@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 
 import { PinIcon } from "@/components/PinIcon";
 import { T } from "@/components/T";
+import { useHtmlAttr } from "@/lib/html-attr";
 
 export type ListItem = {
   slug: string;
@@ -20,6 +21,7 @@ export type ListItem = {
 /** The list of posts with tag chips to filter by. The chosen tag is kept in the address (#tag=…) so it can be shared. */
 export function WritingList({ posts }: { posts: ListItem[] }) {
   const [tag, setTag] = useState<string | null>(null);
+  const ko = useHtmlAttr("lang", "ko") === "ko";
   const tags = [...new Set(posts.flatMap((p) => p.tags))];
 
   useEffect(() => {
@@ -43,7 +45,7 @@ export function WritingList({ posts }: { posts: ListItem[] }) {
     <>
       {/* Filtering only means something once posts carry two or more different tags. */}
       {tags.length > 1 && (
-        <div className="writing-tags writing-filter" role="group" aria-label="Tags">
+        <div className="writing-tags writing-filter" role="group" aria-label={ko ? "태그" : "Tags"}>
           <button type="button" aria-pressed={tag === null} onClick={() => choose(null)}>
             <T t={{ ko: "전체", en: "All" }} />
           </button>

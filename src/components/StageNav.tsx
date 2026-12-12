@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import { T } from "@/components/T";
+import { useHtmlAttr } from "@/lib/html-attr";
 import type { L } from "@/content";
 
 type Item = { id: string; label: string; title: L };
@@ -11,6 +12,7 @@ type Item = { id: string; label: string; title: L };
 export function StageNav({ items }: { items: Item[] }) {
   const [active, setActive] = useState(0);
   const sheet = useRef<HTMLDialogElement>(null);
+  const ko = useHtmlAttr("lang", "ko") === "ko";
 
   // Jump from the list: close it first, then move, so the scroll isn't blocked by the open dialog.
   const goTo = (id: string) => {
@@ -43,7 +45,7 @@ export function StageNav({ items }: { items: Item[] }) {
   useOneStagePerGesture(items);
 
   return (
-    <nav className="stage-nav" aria-label="Stages">
+    <nav className="stage-nav" aria-label={ko ? "스테이지" : "Stages"}>
       <ol>
         {items.map((item, i) => (
           <li key={item.id}>
@@ -80,7 +82,7 @@ export function StageNav({ items }: { items: Item[] }) {
       <dialog
         ref={sheet}
         className="stage-sheet"
-        aria-label="Stages"
+        aria-label={ko ? "스테이지" : "Stages"}
         onClick={(event) => {
           if (event.target === event.currentTarget) sheet.current?.close();
         }}
@@ -88,7 +90,7 @@ export function StageNav({ items }: { items: Item[] }) {
         <div className="stage-sheet-panel">
           <div className="stage-sheet-head">
             <p>STAGES</p>
-            <button type="button" className="stage-sheet-close" aria-label="Close" onClick={() => sheet.current?.close()}>
+            <button type="button" className="stage-sheet-close" aria-label={ko ? "닫기" : "Close"} onClick={() => sheet.current?.close()}>
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M6 6l12 12M18 6L6 18" />
               </svg>

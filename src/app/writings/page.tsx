@@ -34,6 +34,8 @@ export default function WritingsPage() {
             <T t={{ ko: "만들고, 배우고, 생각한 것들", en: "Things I build, learn and think about" }} />
           </h1>
 
+          {posts.length > 1 && <WritingSearch />}
+
           {posts.length > 0 ? (
             <WritingList
               posts={posts.map(({ slug, title, date, summary, location, tags, cover, lang }) => ({
@@ -52,8 +54,6 @@ export default function WritingsPage() {
               <T t={{ ko: "첫 글을 준비하고 있습니다.", en: "The first post is on its way." }} />
             </p>
           )}
-
-          {posts.length > 1 && <WritingSearch />}
 
           <p className="writing-back">
             <Link href="/">

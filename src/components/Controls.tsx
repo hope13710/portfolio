@@ -9,7 +9,7 @@ export function Controls() {
 
   return (
     <div className="controls">
-      <div className="seg" role="group" aria-label="Language">
+      <div className="seg" role="group" aria-label={lang === "ko" ? "언어" : "Language"}>
         {(["ko", "en"] as const).map((l) => (
           <button key={l} type="button" aria-pressed={lang === l} onClick={() => setHtmlAttr("lang", l)}>
             {l.toUpperCase()}
@@ -19,7 +19,15 @@ export function Controls() {
       <button
         type="button"
         className="icon-btn"
-        aria-label={nextTheme === "dark" ? "Switch to dark mode" : "Switch to light mode"}
+        aria-label={
+          lang === "ko"
+            ? nextTheme === "dark"
+              ? "다크 모드로 전환"
+              : "라이트 모드로 전환"
+            : nextTheme === "dark"
+              ? "Switch to dark mode"
+              : "Switch to light mode"
+        }
         onClick={() => setHtmlAttr("theme", nextTheme)}
       >
         {theme === "dark" ? (

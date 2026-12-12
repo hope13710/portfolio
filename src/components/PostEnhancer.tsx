@@ -69,8 +69,10 @@ export function enhanceCarousel(track: HTMLElement) {
     wrap.appendChild(b);
     return b;
   };
-  const prev = button("Previous", "post-carousel-prev", "M15 5l-7 7 7 7");
-  const next = button("Next", "post-carousel-next", "M9 5l7 7-7 7");
+  // Name the arrows in the post's own language (a Korean post reads 이전/다음).
+  const ko = (track.closest("[lang]")?.getAttribute("lang") ?? "ko").startsWith("ko");
+  const prev = button(ko ? "이전 사진" : "Previous photo", "post-carousel-prev", "M15 5l-7 7 7 7");
+  const next = button(ko ? "다음 사진" : "Next photo", "post-carousel-next", "M9 5l7 7-7 7");
   const count = document.createElement("span");
   count.className = "post-carousel-count";
   wrap.appendChild(count);
