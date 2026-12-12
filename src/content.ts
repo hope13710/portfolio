@@ -26,7 +26,6 @@ import enactusGallery05 from "@/assets/gallery/enactus-05.webp";
 import enactusGallery06 from "@/assets/gallery/enactus-06.webp";
 import enactusGallery07 from "@/assets/gallery/enactus-07.webp";
 import enactusGallery08 from "@/assets/gallery/enactus-08.webp";
-import goraeApp from "@/assets/gorae-app.webp";
 import goraeReviews from "@/assets/gorae-reviews.webp";
 import goraePress from "@/assets/gorae-press.webp";
 
@@ -328,19 +327,13 @@ export const stages: Stage[] = [
     { label: { ko: "MOU 기사", en: "MOU coverage" }, href: "https://www.startupdaily.kr/news/articleView.html?idxno=6454" },
   ],
   media: {
-    main: [
-      {
-        src: goraePress,
-        alt: {
-          ko: "2025.02 스타트업데일리 — 한국미혼모가족협회 MOU 보도",
-          en: "Feb 2025 · StartupDaily — coverage of the MOU with the Korean Unwed Mothers’ Families Association",
-        },
+    main: {
+      src: goraePress,
+      alt: {
+        ko: "2025.02 스타트업데일리 — 한국미혼모가족협회 MOU 보도",
+        en: "Feb 2025 · StartupDaily — coverage of the MOU with the Korean Unwed Mothers’ Families Association",
       },
-      {
-        src: goraeApp,
-        alt: { ko: "고래코리안 서비스 소개 이미지", en: "Gorae Korean service overview image" },
-      },
-    ],
+    },
     inset: {
       src: goraeReviews,
       alt: { ko: "고래코리안 수강생 실제 후기", en: "Reviews from Gorae Korean students" },
