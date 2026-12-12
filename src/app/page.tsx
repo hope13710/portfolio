@@ -128,21 +128,23 @@ export default function Home() {
                     ))}
                   </ol>
 
-                  <div className="stage-foot" data-reveal>
-                    {stage.tag && (
-                      <span className="tag">
-                        <span aria-hidden="true">★</span>
-                        <T t={stage.tag} />
-                      </span>
-                    )}
-                    {stage.links.map((link) => (
-                      <a key={link.href} className="link" href={link.href} target="_blank" rel="noopener noreferrer">
-                        <T t={link.label} />
-                        <span aria-hidden="true">↗</span>
-                      </a>
-                    ))}
-                    {stage.gallery && <GalleryButton pictures={stage.gallery} />}
-                  </div>
+                  {(stage.tag || stage.links.length > 0 || stage.gallery) && (
+                    <div className="stage-foot" data-reveal>
+                      {stage.tag && (
+                        <span className="tag">
+                          <span aria-hidden="true">★</span>
+                          <T t={stage.tag} />
+                        </span>
+                      )}
+                      {stage.links.map((link) => (
+                        <a key={link.href} className="link" href={link.href} target="_blank" rel="noopener noreferrer">
+                          <T t={link.label} />
+                          <span aria-hidden="true">↗</span>
+                        </a>
+                      ))}
+                      {stage.gallery && <GalleryButton pictures={stage.gallery} />}
+                    </div>
+                  )}
                   {stage.sponsors && <Sponsors sponsors={stage.sponsors} placement="end" />}
                 </div>
 

@@ -370,7 +370,7 @@ export const stages: Stage[] = [
       },
     },
   ],
-  links: [{ label: { ko: "teamnimals.me", en: "teamnimals.me" }, href: "https://teamnimals.me" }],
+  links: [],
   media: {
     main: {
       src: teamnimalsApp,
