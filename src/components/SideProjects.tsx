@@ -32,7 +32,11 @@ export function SideProjects({ projects }: { projects: SideProject[] }) {
               <span className="side-year">{project.year}</span>
               <span className="side-name">
                 <Image src={project.icon} alt="" width={22} height={22} />
-                <T t={project.title} />
+                {project.wordmark ? (
+                  <Image src={project.wordmark} alt={project.title[lang]} className="side-wordmark" style={{ height: 18, width: "auto" }} />
+                ) : (
+                  <T t={project.title} />
+                )}
               </span>
               <span className="side-summary">
                 <T t={project.summary} />
@@ -80,7 +84,11 @@ export function SideProjects({ projects }: { projects: SideProject[] }) {
 
             <h3 className="side-sheet-title">
               <Image src={open.icon} alt="" width={34} height={34} />
-              <T t={open.title} />
+              {open.wordmark ? (
+                <Image src={open.wordmark} alt={open.title[lang]} className="side-wordmark" style={{ height: 30, width: "auto" }} />
+              ) : (
+                <T t={open.title} />
+              )}
             </h3>
             <p className="side-sheet-role">
               <T t={open.role} />

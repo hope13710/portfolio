@@ -8,6 +8,7 @@ import teamnimalsApp from "@/assets/teamnimals-app.webp";
 import teamnimalsReviews from "@/assets/teamnimals-reviews.webp";
 import iconDancerly from "@/assets/icon-dancerly.png";
 import dancerlyApp from "@/assets/dancerly-app.webp";
+import dancerlyWordmark from "@/assets/dancerly-wordmark.png";
 import iconArmyStartup from "@/assets/icon-army-startup.png";
 import sponsorArmyHq from "@/assets/sponsors/army-hq.png";
 import sponsorHankyung from "@/assets/sponsors/hankyung.png";
@@ -350,6 +351,8 @@ export type SideProject = {
   year: string;
   icon: StaticImageData;
   title: L;
+  /** The project's own horizontal logo, shown in place of the title text (the title stays as its alt). */
+  wordmark?: StaticImageData;
   role: L;
   summary: L;
   /** Why it was made, a few lines shown in the card under the summary. */
@@ -367,6 +370,7 @@ export const sideProjects: SideProject[] = [
     year: "2026",
     icon: iconDancerly,
     title: { ko: "dancerly", en: "dancerly" },
+    wordmark: dancerlyWordmark,
     role: { ko: "1인 사이드 프로젝트 · 진행 중", en: "Solo side project · in progress" },
     summary: {
       ko: "댄스팀을 위한 연습 영상 피드백 웹앱",
