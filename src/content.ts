@@ -133,7 +133,7 @@ const enactusFieldPhotos: Picture[] = [
   {
     src: enactusGallery04,
     alt: {
-      ko: "2025.06 ㈜캥스터즈 조정흠 부대표 초청 특강",
+      ko: "2025.06 캥스터즈 조정흠 부대표 초청 강연",
       en: "Jun 2025 · Talk by Kangsters VP Jo Jeong-heum",
     },
   },
@@ -146,11 +146,11 @@ const enactusFieldPhotos: Picture[] = [
   },
   {
     src: enactusGallery06,
-    alt: { ko: "2025.04 ㈜어치브모먼트 김기현 대표 초청 강연", en: "Apr 2025 · Talk by Achievement Moment CEO Kim Ki-hyun" },
+    alt: { ko: "2025.04 어치브모먼트 김기현 대표 초청 강연", en: "Apr 2025 · Talk by Achievement Moment CEO Kim Ki-hyun" },
   },
   {
     src: enactusGallery07,
-    alt: { ko: "2025.08 ㈜민들레마음 손유린 대표 초청 강연", en: "Aug 2025 · Talk by Mindeulle Maeum CEO Son Yu-rin" },
+    alt: { ko: "2025.08 민들레마음 손유린 대표 초청 강연", en: "Aug 2025 · Talk by Mindeulle Maeum CEO Son Yu-rin" },
   },
   {
     src: enactusGallery08,
@@ -217,8 +217,8 @@ export const stages: Stage[] = [
       src: kracerMain,
       ratio: "16 / 9",
       alt: {
-        ko: "kracer — 버려지던 훈련 데이터에서, 매년 성장하는 ‘나의 국방 리포트’로. 평가 데이터를 다음 교육으로 잇는 차세대 AI 교육·평가 운영체제 (사진: 대한민국 육군)",
-        en: "kracer: from discarded training data to a personal defense report that grows every year. A next-generation AI platform that feeds assessment data into the next round of training (photo: ROK Army)",
+        ko: "kracer 서비스 소개 이미지",
+        en: "kracer service overview image",
       },
     },
   },
@@ -269,18 +269,18 @@ export const stages: Stage[] = [
     main: [
       {
         src: enactusGallery01,
-        alt: { ko: "2025.11 SEOUL:ution 해커톤 참가자 단체사진", en: "Nov 2025 · SEOUL:ution Hackathon participants" },
+        alt: { ko: "2025.11 SEOUL:ution 해커톤 — 참가자 단체사진", en: "Nov 2025 · SEOUL:ution Hackathon — participants" },
         // As low as the banner allows (it starts ~1.4% from the top): banner whole, front row higher up.
         position: "50% 14%",
       },
       {
         src: enactusGroup,
-        alt: { ko: "2025 인액터스 서울시립대 단체사진", en: "The Enactus UOS team, 2025" },
+        alt: { ko: "2025 인액터스 서울시립대 — 단체사진", en: "2025 · Enactus UOS — the team" },
         position: "50% 40%",
       },
       {
         src: enactusPresenting,
-        alt: { ko: "31기 신입회원 교육 현장", en: "Training session for the 31st cohort of new members" },
+        alt: { ko: "2025.03 인액터스 31기 — 신입회원 교육", en: "Mar 2025 · Enactus 31st cohort — new member training" },
         position: "50% 50%",
       },
     ],
@@ -329,7 +329,7 @@ export const stages: Stage[] = [
   media: {
     main: {
       src: goraeApp,
-      alt: { ko: "온라인 실용 한국어 회화 플랫폼 고래코리안", en: "Gorae Korean, an online platform for practical Korean conversation" },
+      alt: { ko: "고래코리안 서비스 소개 이미지", en: "Gorae Korean service overview image" },
     },
     inset: {
       src: goraeReviews,
@@ -392,11 +392,11 @@ export const sideProjects: SideProject[] = [
     pictures: [
       {
         src: teamnimalsApp,
-        alt: { ko: "팀플 성향 테스트 + AI 팀 궁합 분석 서비스", en: "Teamwork personality test + AI team chemistry analysis" },
+        alt: { ko: "팀니멀즈 서비스 소개 이미지", en: "Teamnimals service overview image" },
       },
       {
         src: teamnimalsReviews,
-        alt: { ko: "팀니멀즈 실제 SNS 바이럴 후기", en: "Teamnimals results shared on social media" },
+        alt: { ko: "팀니멀즈 SNS 공유 후기", en: "Teamnimals results shared on social media" },
       },
     ],
   },
