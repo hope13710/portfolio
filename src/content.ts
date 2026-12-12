@@ -79,6 +79,8 @@ export type Stage = {
 export const profileIntro = {
   id: "stage-0",
   nav: "PRODUCT BUILDER",
+  /** The title over the name; the contents list keeps the shorter `nav`. */
+  role: "PRODUCT & COMMUNITY BUILDER",
   name: { ko: "강주영", en: "Juyeong Kang" },
   alias: { ko: "Juyeong Kang", en: "강주영" },
   /** Shown as written in both languages: a quote reads best in its original words. */

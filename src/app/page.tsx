@@ -32,7 +32,7 @@ export default function Home() {
           <div className="stage-inner">
             <div className="stage-text">
               <p className="eyebrow" data-reveal>
-                <span className="eyebrow-role">{profileIntro.nav}</span>
+                <span className="eyebrow-role">{profileIntro.role}</span>
               </p>
               <h1 className="intro-name" data-reveal>
                 <T t={profileIntro.name} />
