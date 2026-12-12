@@ -169,15 +169,15 @@ export const stages: Stage[] = [
   title: { ko: "육군창업경진대회", en: "ROK Army Startup Competition" },
   role: { ko: "팀 Re:serve 대표", en: "Team lead · Re:serve" },
   summary: {
-    ko: "코딩 없이 평가를 설계하고, AI가 개인별 피드백 리포트와 조직의 의사결정 근거, 다음 교육 개선안까지 제안해 훈련 데이터를 자산화하는 서비스 제작 · 사전예약 기관 3곳",
-    en: "Built a no-code assessment tool where AI delivers personal feedback, decision evidence and improvements for the next training, turning training data into an asset · 3 organizations signed up early",
+    ko: "코딩 없이 평가를 설계하고, AI가 개인별 피드백 리포트와 조직의 의사결정 근거, 다음 교육 개선안까지 제안해 훈련 데이터를 자산화하는 서비스 제작",
+    en: "Built a no-code assessment tool where AI delivers personal feedback, decision evidence and improvements for the next training, turning training data into an asset",
   },
   highlights: [
     {
       value: { ko: "창의상", en: "Creativity Award" },
       detail: {
-        ko: "육군인사사령관상 · 육군본부 주최",
-        en: "ROK Army Personnel Command Award · hosted by ROK Army Headquarters",
+        ko: "육군인사사령관상",
+        en: "ROK Army Personnel Command Award",
       },
     },
     {
