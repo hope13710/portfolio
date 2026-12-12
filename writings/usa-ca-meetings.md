@@ -4,6 +4,7 @@ date: 2026-01-10
 summary: Plug and Play, U of T Hatchery, STARS Lab, Martin Trust Center for MIT Entrepreneurship에서 나눈 대화와 배운 것들
 location: Silicon Valley · Toronto · Boston
 tags: 개인 메모
+cover: /writings/images/usa-ca-meetings-mxjsnbuaux1.jpg
 lang: ko
 ---
 
