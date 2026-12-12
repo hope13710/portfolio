@@ -88,6 +88,11 @@ export function SideProjects({ projects }: { projects: SideProject[] }) {
             <p className="side-sheet-summary">
               <T t={open.summary} />
             </p>
+            {open.story && (
+              <p className="side-sheet-story">
+                <T t={open.story} />
+              </p>
+            )}
 
             <ol className="highlights">
               {open.highlights.map((h) => (

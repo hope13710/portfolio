@@ -345,6 +345,8 @@ export type SideProject = {
   title: L;
   role: L;
   summary: L;
+  /** Why it was made, a few lines shown in the card under the summary. */
+  story?: L;
   /** The one-line result shown in the list. */
   facts: L;
   /** The full rows, shown when the project is opened. */
@@ -362,6 +364,10 @@ export const sideProjects: SideProject[] = [
     summary: {
       ko: "16가지 동물 협업 성향 테스트 + AI 팀 궁합 분석기",
       en: "16-animal teamwork personality test + AI team chemistry analyzer",
+    },
+    story: {
+      ko: "“왜 학생들은 팀플을 힘들어할까?”라는 질문에서 출발. 레이 달리오의 <원칙>에서 ‘서로의 성향을 알고 맞는 역할을 맡는 것이 협업의 성패를 가른다’는 통찰을 얻어, MBTI·DiSC·Big5를 바탕으로 실제 수업과 팀 프로젝트에서 쓰는 협업 도구로 기획·개발",
+      en: "It began with a question: why do students find team projects so hard? Ray Dalio’s Principles gave the answer: teams succeed when people know each other’s tendencies and take the roles that fit them. Built on MBTI, DiSC and the Big Five, it became a teamwork tool used in real classes and team projects.",
     },
     facts: {
       ko: "광고 없이 1,000명+ 사용 · 정규 수업 10개+ 활용",
