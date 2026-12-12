@@ -1188,6 +1188,16 @@ html[data-lang="en"] .intro-body {
 }
 
 @media (max-width: 900px) {
+  /* On a phone two pictures side by side are too small to read: stack them full width. */
+  .side-sheet-pictures {
+    flex-direction: column;
+  }
+
+  .side-sheet-pictures button {
+    flex: 0 0 auto !important;
+    width: 100%;
+  }
+
   .side-row {
     grid-template-columns: auto minmax(0, 1fr) auto;
     row-gap: 4px;
