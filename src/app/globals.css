@@ -1918,7 +1918,6 @@ html.js .stage[data-active] [data-reveal] {
   max-height: none;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  border-radius: 12px;
   transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.2s ease;
 }
 
