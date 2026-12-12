@@ -600,6 +600,19 @@ function Editor({
   const [busy, setBusy] = useState(false);
   const [dirty, setDirty] = useState(false);
   const body = useRef<HTMLTextAreaElement>(null);
+  const titleField = useRef<HTMLTextAreaElement>(null);
+  // Grow the title field to fit its lines (browsers without field-sizing).
+  useLayoutEffect(() => {
+    const el = titleField.current;
+    if (!el) return;
+    const fit = () => {
+      el.style.height = "auto";
+      el.style.height = `${el.scrollHeight}px`;
+    };
+    fit();
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
+  }, [post.meta.title]);
   // Where the cursor goes once the new text is on screen (set before the update, applied right after it).
   const pendingCaret = useRef<[number, number] | null>(null);
   const picker = useRef<HTMLInputElement>(null);
@@ -1101,7 +1114,18 @@ function Editor({
         </div>
       </header>
 
-      <input className="admin-title-input" placeholder="제목 없음" value={post.meta.title} onChange={(e) => updateMeta({ title: e.target.value })} />
+      {/* A one-line field that wraps like the published title; Enter moves on instead of breaking the line. */}
+      <textarea
+        ref={titleField}
+        rows={1}
+        className="admin-title-input"
+        placeholder="제목 없음"
+        value={post.meta.title}
+        onChange={(e) => updateMeta({ title: e.target.value.replace(/\s*\n\s*/g, " ") })}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" && !e.nativeEvent.isComposing) e.preventDefault();
+        }}
+      />
 
       {/* Properties, as on a Notion page: icon and name on the left, the value on the right. */}
       <div className="ad-props">

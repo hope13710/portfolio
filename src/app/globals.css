@@ -1958,6 +1958,11 @@ html:has(.writing-page) {
   font-size: var(--h1);
 }
 
+/* A heading written as "## **text**" keeps the heading weight instead of jumping to the heaviest. */
+.writing-body :is(h2, h3, h4) :is(strong, b) {
+  font-weight: inherit;
+}
+
 .writing-body h3 {
   font-size: var(--h2);
 }
@@ -3297,7 +3302,7 @@ html:has(.admin-page) {
 
 .block-editor [data-content-type="heading"] {
   --level: var(--h1);
-  padding-top: 0.9em;
+  padding-top: 1.75em;
   line-height: 1.4;
   letter-spacing: -0.02em;
 }
@@ -3816,12 +3821,17 @@ html:has(.admin-page) {
 
 /* Title like a Notion page title */
 .admin-editor .admin-title-input {
+  display: block;
   margin-top: 36px;
   padding: 0;
   border: 0;
-  font-size: clamp(30px, 5vw, 40px);
+  /* Same size and wrapping as the published title (.writing-title); long titles wrap instead of scrolling. */
+  font-size: clamp(28px, 4vw, 40px);
   font-weight: 500;
-  line-height: 1.2;
+  line-height: 1.25;
+  resize: none;
+  overflow: hidden;
+  field-sizing: content;
 }
 
 .admin-editor .admin-title-input::placeholder {
@@ -4029,8 +4039,39 @@ input[type="date"].ad-prop-input::-webkit-date-and-time-value {
   padding: 6px 0 120px;
 }
 
+/* Writing area as wide as a published post (680px); the block handles hang in the left margin,
+   so the text lines up with the title as on the post. */
+.admin-editor :is(.admin-title-input, .ad-props, .admin-hint, .admin-toolbar, .admin-history, .block-editor, .admin-body, .admin-preview) {
+  max-width: 680px;
+  margin-inline: auto;
+}
+
 .admin-editor .block-editor .bn-editor {
+  margin-left: -54px;
   padding-inline: 54px 0;
+}
+
+/* Reading rhythm of a published post: 1.8 line height, a line's gap between paragraphs,
+   tighter list items, and room above headings. */
+.block-editor .bn-editor :is(.bn-block-outer, .bn-block, .bn-block-content, .bn-inline-content) {
+  line-height: inherit;
+}
+
+.block-editor [data-content-type="paragraph"] {
+  padding-block: 0.5em;
+}
+
+.block-editor :is([data-content-type="bulletListItem"], [data-content-type="numberedListItem"], [data-content-type="checkListItem"]) {
+  padding-block: 0.25em;
+}
+
+.block-editor [data-content-type="heading"],
+.block-editor [data-content-type="heading"] .bn-inline-content {
+  line-height: 1.4;
+}
+
+.block-editor [data-content-type="heading"] :is(strong, b) {
+  font-weight: inherit;
 }
 
 @media (max-width: 600px) {
@@ -4058,7 +4099,8 @@ input[type="date"].ad-prop-input::-webkit-date-and-time-value {
   }
 
   .admin-editor .block-editor .bn-editor {
-    padding-inline: 2px 0;
+    margin-left: 0;
+    padding-inline: 0;
   }
 
   .admin-editor .admin-title-input {
