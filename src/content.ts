@@ -268,6 +268,12 @@ export const stages: Stage[] = [
   media: {
     main: [
       {
+        src: enactusGallery01,
+        alt: { ko: "2025.11 SEOUL:ution 해커톤 참가자 단체사진", en: "Nov 2025 · SEOUL:ution Hackathon participants" },
+        // Keep the banner at the top whole; the crop comes off the floor below.
+        position: "50% 0%",
+      },
+      {
         src: enactusGroup,
         alt: { ko: "2025 인액터스 서울시립대 단체사진", en: "The Enactus UOS team, 2025" },
         position: "50% 40%",
@@ -276,10 +282,6 @@ export const stages: Stage[] = [
         src: enactusPresenting,
         alt: { ko: "31기 신입회원 교육 현장", en: "Training session for the 31st cohort of new members" },
         position: "50% 50%",
-      },
-      {
-        src: enactusGallery01,
-        alt: { ko: "2025.11 SEOUL:ution 해커톤 참가자 단체사진", en: "Nov 2025 · SEOUL:ution Hackathon participants" },
       },
     ],
     // Every field photo in turn, in the same order as the gallery.
