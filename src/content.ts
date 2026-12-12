@@ -464,7 +464,7 @@ export const contact = {
       { ko: "창업 · 투자 · 협업을 함께 고민할 분", en: "Anyone thinking about startups, investment or collaboration" },
     ],
   },
-  email: "hope13710@gmail.com",
+  email: "imjuyeongkang@gmail.com",
   linkedin: "https://www.linkedin.com/in/juyeong-kang-b82746304",
   /** One picture for the next stage: a direction, not an achievement, so its caption stays plain. */
   photo: {
