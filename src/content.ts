@@ -245,10 +245,10 @@ export const stages: Stage[] = [
       },
     },
     {
-      value: { ko: "AI 교육 기획", en: "AI education program" },
+      value: { ko: "교육·행사 10회+", en: "10+ classes & events" },
       detail: {
-        ko: "‘AI SCHOOL’ 창업교육 기획 참여 · CEO 초청 특강",
-        en: "Co-planned the ‘AI SCHOOL’ program · hosted CEO talks",
+        ko: "‘AI SCHOOL’ 창업교육 기획 참여 · 선배 창업가/CEO 초청 특강",
+        en: "Co-planned the ‘AI SCHOOL’ program · hosted talks by founders and CEOs",
       },
     },
     {
