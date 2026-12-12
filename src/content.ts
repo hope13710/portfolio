@@ -322,7 +322,6 @@ export const stages: Stage[] = [
     },
   ],
   links: [
-    { label: { ko: "goraekorean.site", en: "goraekorean.site" }, href: "https://goraekorean.site" },
     { label: { ko: "MOU 기사", en: "MOU coverage" }, href: "https://www.startupdaily.kr/news/articleView.html?idxno=6454" },
   ],
   media: {
