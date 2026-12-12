@@ -4,11 +4,12 @@ import Link from "next/link";
 import { Frame, FrameCycle, FrameSlider } from "@/components/Frame";
 import { GalleryButton } from "@/components/GalleryButton";
 import { Lightbox } from "@/components/Lightbox";
+import { SideProjects } from "@/components/SideProjects";
 import { Sponsors } from "@/components/Sponsors";
 import { StageNav } from "@/components/StageNav";
 import { SiteHeader } from "@/components/SiteHeader";
 import { T } from "@/components/T";
-import { contact, profileIntro, stages } from "@/content";
+import { contact, profileIntro, sideProjects, stages } from "@/content";
 import { getPosts } from "@/lib/writings";
 
 const stageNo = (i: number) => `STAGE ${String(i).padStart(2, "0")}`;
@@ -229,6 +230,8 @@ export default function Home() {
               <Frame picture={contact.photo} variant="wide" sizes="(max-width: 900px) 90vw, 680px" />
               <figcaption className="contact-media-caption">{contact.photoCaption}</figcaption>
             </figure>
+
+            {sideProjects.length > 0 && <SideProjects projects={sideProjects} />}
 
             <footer className="contact-foot" data-reveal>
               <p className="copyright">© {new Date().getFullYear()} Juyeong Kang</p>

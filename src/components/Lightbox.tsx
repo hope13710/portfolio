@@ -29,6 +29,15 @@ export function openGallery(pictures: Picture[], title: string, lang: "ko" | "en
   });
 }
 
+/** Opens a set of pictures enlarged at `index`; the arrows step through the rest, the grid lists them all. */
+export function openPictures(pictures: Picture[], index: number, title: string, lang: "ko" | "en") {
+  dispatch({
+    items: pictures.map((p) => toShown(p, lang)),
+    index,
+    gallery: { title, back: lang === "ko" ? "전체 보기" : "All photos" },
+  });
+}
+
 function toShown(p: Picture, lang: "ko" | "en"): Shown {
   return { src: p.src.src, width: p.src.width, height: p.src.height, alt: p.alt[lang] };
 }
