@@ -176,22 +176,22 @@ export const stages: Stage[] = [
     {
       value: { ko: "창의상\u200B(인사사령관상)", en: "Creativity Award" },
       detail: {
-        ko: "본선 경쟁률 14.4:1 (25팀 진출) · 육군본부 주최 · 851명 참가",
-        en: "14.4:1 odds to reach the final (25 teams) · hosted by ROK Army Headquarters · 851 participants",
+        ko: "본선 경쟁률 14.4:1 · 851명 참가",
+        en: "14.4:1 odds to reach the final · 851 participants",
       },
     },
     {
       value: { ko: "기능", en: "Features" },
       detail: {
-        ko: "노코드 평가 빌더, 모바일 현장 평가, AI 개인/조직 리포트, 다음 교육 개선 제안 등 · 사전예약 기관 3곳 확보",
-        en: "No-code assessment builder, mobile field assessment, AI reports for individuals and organizations, suggestions for the next training and more · 3 organizations signed up for early access",
+        ko: "노코드 평가 빌더, 모바일 현장 평가, AI 리포트 등 · 사전예약 기관 3곳",
+        en: "No-code assessment builder, mobile field assessment, AI reports and more · 3 organizations signed up early",
       },
     },
     {
       value: { ko: "AI 분석", en: "AI analysis" },
       detail: {
-        ko: "조직이 직접 설정한 지표 기반 AI 분석 아키텍처 설계 및 구현 · 조직 교육자료 기반 RAG · 폐쇄망 대응 Model Gateway 설계",
-        en: "Designed and built AI analysis on each organization’s own metrics · RAG over its training materials · a model gateway built for air-gapped networks",
+        ko: "조직별 지표 기반 AI 분석 · 교육자료 RAG · 폐쇄망 Model Gateway",
+        en: "AI analysis on each organization’s own metrics · RAG over training materials · model gateway for air-gapped networks",
       },
     },
   ],
@@ -240,22 +240,22 @@ export const stages: Stage[] = [
     {
       value: { ko: "9팀 40명 참가", en: "9 teams, 40 participants" },
       detail: {
-        ko: "서울시 사회문제 해결 ‘SEOUL:ution 해커톤’ 개최 · 운영진 10명, 멘토·심사위원 포함 약 80명 참여 · 모스랜드 후원, 레드불 지원 유치 · 언론 보도",
-        en: "Ran SEOUL:ution, a hackathon tackling Seoul’s social issues · about 80 people involved, including 10 organizers, mentors and judges · brought in sponsorship from Mossland and support from Red Bull · covered by the press",
+        ko: "‘SEOUL:ution 해커톤’ 개최 · 멘토·심사위원 포함 약 80명 · 모스랜드 후원, 레드불 지원",
+        en: "Ran the SEOUL:ution hackathon · about 80 people with mentors and judges · backed by Mossland and Red Bull",
       },
     },
     {
       value: { ko: "AI 교육 기획", en: "AI education program" },
       detail: {
-        ko: "‘AI SCHOOL’ 실습형 창업교육 기획 참여 · 선배 창업가/CEO 초청 특강 개최",
-        en: "Co-planned the hands-on ‘AI SCHOOL’ program · hosted talks by seasoned founders and CEOs",
+        ko: "‘AI SCHOOL’ 창업교육 기획 참여 · CEO 초청 특강",
+        en: "Co-planned the ‘AI SCHOOL’ program · hosted CEO talks",
       },
     },
     {
       value: { ko: "총장상 수상", en: "University President’s Award" },
       detail: {
-        ko: "‘제2공학관 → 창의혁신관’ 건물 명칭 변경 제안 등 창업 공간 브랜딩 공로",
-        en: "For rebranding the campus startup space, including proposing ‘Creative Innovation Hall’ as the new name for Engineering Hall II",
+        ko: "‘창의혁신관’ 명칭 제안 등 창업 공간 브랜딩",
+        en: "Rebranded the campus startup space, including naming ‘Creative Innovation Hall’",
       },
     },
   ],
@@ -309,8 +309,8 @@ export const stages: Stage[] = [
     {
       value: { ko: "유료 학생 80명", en: "80 paying students" },
       detail: {
-        ko: "Bubble 기반 웹 MVP · 자체 교재 제작 · 미혼모 튜터 2명, 인도네시아 고객 대상 수익화",
-        en: "Bubble web MVP · in-house materials · two single-mother tutors, revenue from customers in Indonesia",
+        ko: "Bubble 웹 MVP · 미혼모 튜터 · 인도네시아 고객 대상 수익화",
+        en: "Bubble web MVP · single-mother tutors · revenue from customers in Indonesia",
       },
     },
     {
