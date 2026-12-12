@@ -227,7 +227,7 @@ export const stages: Stage[] = [
   id: "stage-2",
   nav: "ENACTUS",
   period: { ko: "2025", en: "2025" },
-  badge: { ko: "2개 기수 운영", en: "Led 2 cohorts" },
+  badge: { ko: "31·32기", en: "31st & 32nd cohorts" },
   icon: iconEnactus,
   iconPlain: true,
   title: { ko: "Enactus", en: "Enactus" },
