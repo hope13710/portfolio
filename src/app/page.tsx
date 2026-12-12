@@ -82,7 +82,7 @@ export default function Home() {
               <div className="stage-inner">
                 <div className="stage-text">
                   <p className="eyebrow" data-reveal>
-                    <span>
+                    <span className="eyebrow-period">
                       <T t={stage.period} />
                     </span>
                     <span className="eyebrow-badge">

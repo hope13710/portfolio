@@ -437,9 +437,12 @@ a {
   letter-spacing: 0.12em;
 }
 
-/* The stage's headline result, as plain text in the label line. */
-.eyebrow-badge {
+/* When it happened leads the label line; the extra fact after it stays quiet. */
+.eyebrow-period {
   color: var(--fg);
+}
+
+.eyebrow-badge {
   letter-spacing: 0;
 }
 
