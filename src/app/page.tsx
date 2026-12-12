@@ -12,8 +12,6 @@ import { T } from "@/components/T";
 import { contact, profileIntro, sideProjects, stages } from "@/content";
 import { getPosts } from "@/lib/writings";
 
-const stageNo = (i: number) => `STAGE ${String(i).padStart(2, "0")}`;
-
 const navItems = [
   { id: profileIntro.id, label: profileIntro.nav, title: { ko: "소개", en: "About" } },
   ...stages.map(({ id, nav, title }) => ({ id, label: nav, title })),
@@ -21,7 +19,6 @@ const navItems = [
 ];
 
 export default function Home() {
-  const lastNo = stages.length + 1;
   const hasPosts = getPosts().length > 0;
 
   return (
@@ -35,7 +32,6 @@ export default function Home() {
           <div className="stage-inner">
             <div className="stage-text">
               <p className="eyebrow" data-reveal>
-                <span className="eyebrow-stage">{stageNo(0)}</span>
                 <span className="eyebrow-role">{profileIntro.nav}</span>
               </p>
               <h1 className="intro-name" data-reveal>
@@ -80,14 +76,12 @@ export default function Home() {
 
         </section>
 
-        {stages.map((stage, i) => {
-          const no = i + 1;
+        {stages.map((stage) => {
           return (
             <section key={stage.id} id={stage.id} className="stage">
               <div className="stage-inner">
                 <div className="stage-text">
                   <p className="eyebrow" data-reveal>
-                    <span className="eyebrow-stage">{stageNo(no)}</span>
                     <span>
                       <T t={stage.period} />
                     </span>
@@ -169,8 +163,7 @@ export default function Home() {
           <div className="stage-inner contact-inner">
             <div className="contact-text">
               <p className="eyebrow" data-reveal>
-                <span className="eyebrow-stage">{stageNo(lastNo)}</span>
-                {/* The last stage is the one still ahead: its name takes the accent too. */}
+                {/* The one stage word left on the page: what comes next, after "life is a game". */}
                 <span className="eyebrow-stage">{contact.nav}</span>
               </p>
               <h2 className="contact-headline" data-reveal>

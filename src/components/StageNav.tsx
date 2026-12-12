@@ -45,7 +45,7 @@ export function StageNav({ items }: { items: Item[] }) {
   useOneStagePerGesture(items);
 
   return (
-    <nav className="stage-nav" aria-label={ko ? "스테이지" : "Stages"}>
+    <nav className="stage-nav" aria-label={ko ? "목차" : "Contents"}>
       <ol>
         {items.map((item, i) => (
           <li key={item.id}>
@@ -59,7 +59,7 @@ export function StageNav({ items }: { items: Item[] }) {
               }}
             >
               <span className="stage-nav-label">
-                {String(i).padStart(2, "0")} {item.label}
+                {item.label}
               </span>
               <span className="stage-nav-dot" aria-hidden="true" />
             </a>
@@ -82,14 +82,14 @@ export function StageNav({ items }: { items: Item[] }) {
       <dialog
         ref={sheet}
         className="stage-sheet"
-        aria-label={ko ? "스테이지" : "Stages"}
+        aria-label={ko ? "목차" : "Contents"}
         onClick={(event) => {
           if (event.target === event.currentTarget) sheet.current?.close();
         }}
       >
         <div className="stage-sheet-panel">
           <div className="stage-sheet-head">
-            <p>STAGES</p>
+            <p>{ko ? "목차" : "CONTENTS"}</p>
             <button type="button" className="stage-sheet-close" aria-label={ko ? "닫기" : "Close"} onClick={() => sheet.current?.close()}>
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M6 6l12 12M18 6L6 18" />
@@ -107,7 +107,6 @@ export function StageNav({ items }: { items: Item[] }) {
                     goTo(item.id);
                   }}
                 >
-                  <span className="stage-sheet-no">{String(i).padStart(2, "0")}</span>
                   <span className="stage-sheet-title">
                     <T t={item.title} />
                   </span>
