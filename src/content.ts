@@ -322,17 +322,10 @@ export const stages: Stage[] = [
     },
     {
       value: { ko: "수상", en: "Awards" },
-      detail: [
-        {
-          ko: "중소벤처기업부 예비창업패키지 사전 인큐베이팅 우수예비기업",
-          en: "Pre-Startup Package pre-incubation — Outstanding Team",
-        },
-        { ko: "현대해상 씨앗 프로그램 4위", en: "Hyundai Marine & Fire Seed Program — 4th place" },
-        { ko: "SDGs 소셜벤처 챔피언십 금상", en: "SDGs Social Venture Championship — Gold Prize" },
-        { ko: "시기적절 창업대회 장려상", en: "Sigijeokjeol Startup Competition — Honorable Mention" },
-        { ko: "서울시립대 여름 창업경진대회 최우수상", en: "UOS Summer Startup Competition — Excellence Award" },
-        { ko: "서울시립대 캠퍼스타운 입주기업 선정", en: "UOS Campus Town — selected for incubation" },
-      ],
+      detail: {
+        ko: "SDGs 소셜벤처 챔피언십 금상 · 현대해상 씨앗 프로그램 4위 · 예비창업패키지 사전 인큐베이팅 우수예비기업 외 3건",
+        en: "SDGs Social Venture Championship Gold Prize · Hyundai Marine & Fire Seed Program, 4th place · Pre-Startup Package pre-incubation Outstanding Team · plus 3 more",
+      },
     },
   ],
   links: [
