@@ -174,10 +174,10 @@ export const stages: Stage[] = [
   },
   highlights: [
     {
-      value: { ko: "창의상\u200B(인사사령관상)", en: "Creativity Award" },
+      value: { ko: "창의상", en: "Creativity Award" },
       detail: {
-        ko: "육군본부 주최",
-        en: "Hosted by ROK Army Headquarters",
+        ko: "육군인사사령관상 · 육군본부 주최",
+        en: "ROK Army Personnel Command Award · hosted by ROK Army Headquarters",
       },
     },
     {
