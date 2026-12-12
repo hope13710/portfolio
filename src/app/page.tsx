@@ -216,7 +216,7 @@ export default function Home() {
                   </svg>
                 </a>
                 {hasPosts && (
-                  <Link className="contact-writings" href="/writings/">
+                  <Link className="contact-writings" href="/writing/">
                     <T t={{ ko: "글 보러 가기", en: "Read my writing" }} />
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M5 12h14M13 6l6 6-6 6" />

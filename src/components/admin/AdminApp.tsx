@@ -510,7 +510,7 @@ function PostList({
                 {menu === row.file && (
                   <div className="ad-menu-list" role="menu" onClick={() => setMenu(null)}>
                     {!row.draft && (
-                      <button type="button" role="menuitem" onClick={() => window.open(`${BASE}/writings/${row.slug}/`, "_blank", "noopener")}>
+                      <button type="button" role="menuitem" onClick={() => window.open(`${BASE}/writing/${row.slug}/`, "_blank", "noopener")}>
                         <Icon name="eye" />
                         사이트에서 보기
                       </button>
@@ -1143,7 +1143,7 @@ function Editor({
           "주소",
           <>
             <div className="ad-slug">
-              <span>/writings/</span>
+              <span>/writing/</span>
               <input
                 className="ad-prop-input"
                 placeholder="비어 있음"

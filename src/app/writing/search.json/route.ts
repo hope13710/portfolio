@@ -1,6 +1,6 @@
 import { getPosts } from "@/lib/writings";
 
-// Built once into a static file (/writings/search.json); the search box fetches it on first use,
+// Built once into a static file (/writing/search.json); the search box fetches it on first use,
 // so pages don't carry every post's text.
 export const dynamic = "force-static";
 

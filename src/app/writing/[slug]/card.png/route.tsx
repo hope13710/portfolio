@@ -1,7 +1,7 @@
 import { getPost, getPosts } from "@/lib/writings";
 import { shareCard } from "@/lib/share-card";
 
-// One picture per post, written as a file at build time (/writings/<slug>/card.png).
+// One picture per post, written as a file at build time (/writing/<slug>/card.png).
 export const dynamic = "force-static";
 export const dynamicParams = false;
 

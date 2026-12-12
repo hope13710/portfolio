@@ -17,7 +17,7 @@ type Entry = {
   text: string;
 };
 
-const INDEX_URL = `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/writings/search.json`;
+const INDEX_URL = `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/writing/search.json`;
 let indexPromise: Promise<Entry[]> | null = null;
 const loadIndex = () =>
   (indexPromise ??= fetch(INDEX_URL)
@@ -126,7 +126,7 @@ export function WritingSearch({ exclude }: { exclude?: string }) {
             <ol className="writing-search-results">
               {results.slice(0, 8).map(({ p, cut }) => (
                 <li key={p.slug}>
-                  <Link href={`/writings/${p.slug}/`}>
+                  <Link href={`/writing/${p.slug}/`}>
                     <span className="writing-search-title" lang={p.lang}>
                       {p.title}
                     </span>

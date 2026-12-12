@@ -16,7 +16,7 @@ import { coverOf, parsePost, renderBody } from "@/lib/post-format";
  *   ---
  *   The post, in Markdown (see post-format.ts for carousels, videos and embeds).
  *
- * The file name (without .md) becomes the address: writings/go-global.md → /writings/go-global/.
+ * The file name (without .md) becomes the address: writings/go-global.md → /writing/go-global/.
  * A file whose name starts with "_" is a draft and is not published.
  */
 const DIR = path.join(process.cwd(), "writings");

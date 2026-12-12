@@ -59,7 +59,7 @@ export function WritingList({ posts }: { posts: ListItem[] }) {
       <ol className="writing-list">
         {shown.map((post) => (
           <li key={post.slug}>
-            <Link href={`/writings/${post.slug}/`} className={post.cover ? "has-thumb" : undefined}>
+            <Link href={`/writing/${post.slug}/`} className={post.cover ? "has-thumb" : undefined}>
               {post.cover && (
                 // eslint-disable-next-line @next/next/no-img-element -- uploaded picture, already sized by the admin
                 <img className="writing-thumb" src={post.cover} alt="" loading="lazy" />

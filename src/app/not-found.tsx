@@ -28,7 +28,7 @@ export default function NotFound() {
             <Link href="/">
               ← <T t={{ ko: "포트폴리오", en: "Portfolio" }} />
             </Link>
-            <Link href="/writings/">
+            <Link href="/writing/">
               <T t={{ ko: "글 목록", en: "All posts" }} /> →
             </Link>
           </p>

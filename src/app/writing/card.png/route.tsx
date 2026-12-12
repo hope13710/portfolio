@@ -1,6 +1,6 @@
 import { shareCard } from "@/lib/share-card";
 
-// The picture shown when the list of writings is shared (/writings/card.png), made at build time.
+// The picture shown when the list of writings is shared (/writing/card.png), made at build time.
 export const dynamic = "force-static";
 
 export function GET() {

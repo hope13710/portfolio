@@ -14,8 +14,8 @@ export const metadata: Metadata = {
   title,
   description,
   // Its own preview when shared, not the portfolio's (card.png/route.tsx draws the picture).
-  openGraph: { type: "website", title, description, url: "./", images: ["writings/card.png"] },
-  twitter: { card: "summary_large_image", title, description, images: ["writings/card.png"] },
+  openGraph: { type: "website", title, description, url: "./", images: ["writing/card.png"] },
+  twitter: { card: "summary_large_image", title, description, images: ["writing/card.png"] },
 };
 
 /** A plain list of posts: date and title, newest first. */

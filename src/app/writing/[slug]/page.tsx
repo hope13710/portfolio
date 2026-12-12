@@ -37,7 +37,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = getPost((await params).slug);
   if (!post) return {};
-  const share = post.cover ? post.cover.replace(/^\//, "") : `writings/${post.slug}/card.png`;
+  const share = post.cover ? post.cover.replace(/^\//, "") : `writing/${post.slug}/card.png`;
   return {
     title: `${post.title} — 강주영`,
     description: post.summary,
@@ -66,7 +66,7 @@ export default async function PostPage({ params }: Props) {
       <main className="writing-page">
         <article className="writing-wrap" lang={post.lang}>
           <p className="writing-back writing-back-top">
-            <Link href="/writings/">
+            <Link href="/writing/">
               ← <T t={{ ko: "글 목록", en: "All posts" }} />
             </Link>
           </p>
@@ -93,7 +93,7 @@ export default async function PostPage({ params }: Props) {
           {post.tags.length > 0 && (
             <p className="writing-tags">
               {post.tags.map((t) => (
-                <Link key={t} href={`/writings/#tag=${encodeURIComponent(t)}`}>
+                <Link key={t} href={`/writing/#tag=${encodeURIComponent(t)}`}>
                   #{t}
                 </Link>
               ))}
@@ -102,7 +102,7 @@ export default async function PostPage({ params }: Props) {
           {(older || newer) && (
             <nav className="writing-pager" aria-label={tag ? `#${tag}` : undefined}>
               {older ? (
-                <Link className="writing-pager-older" href={`/writings/${older.slug}/`}>
+                <Link className="writing-pager-older" href={`/writing/${older.slug}/`}>
                   <span className="writing-pager-text">
                     <span className="writing-pager-label">
                       ← <T t={{ ko: "이전 글", en: "Previous" }} />
@@ -121,7 +121,7 @@ export default async function PostPage({ params }: Props) {
                 <span />
               )}
               {newer && (
-                <Link className="writing-pager-newer" href={`/writings/${newer.slug}/`}>
+                <Link className="writing-pager-newer" href={`/writing/${newer.slug}/`}>
                   <span className="writing-pager-text">
                     <span className="writing-pager-label">
                       {tag && <span className="writing-pager-tag">#{tag}</span>}
@@ -141,7 +141,7 @@ export default async function PostPage({ params }: Props) {
           )}
           <WritingSearch exclude={post.slug} />
           <p className="writing-back">
-            <Link href="/writings/">
+            <Link href="/writing/">
               ← <T t={{ ko: "글 목록", en: "All posts" }} />
             </Link>
           </p>
