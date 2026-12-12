@@ -163,7 +163,7 @@ export const stages: Stage[] = [
   id: "stage-1",
   nav: "ARMY STARTUP",
   period: { ko: "2026 · 제16회", en: "2026 · 16th edition" },
-  badge: { ko: "359팀 참가", en: "359 teams entered" },
+  badge: { ko: "kracer", en: "kracer" },
   icon: iconArmyStartup,
   iconPlain: true,
   title: { ko: "육군창업경진대회", en: "ROK Army Startup Competition" },
@@ -176,8 +176,8 @@ export const stages: Stage[] = [
     {
       value: { ko: "창의상\u200B(인사사령관상)", en: "Creativity Award" },
       detail: {
-        ko: "본선 경쟁률 14.4:1 · 851명 참가",
-        en: "14.4:1 odds to reach the final · 851 participants",
+        ko: "359팀 중 본선 경쟁률 14.4:1 · 851명 참가",
+        en: "359 teams, 14.4:1 odds to reach the final · 851 participants",
       },
     },
     {
