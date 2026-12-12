@@ -375,36 +375,15 @@ export const sideProjects: SideProject[] = [
     wordmark: dancerlyWordmark,
     role: { ko: "1인 사이드 프로젝트 · 진행 중", en: "Solo side project · in progress" },
     summary: {
-      ko: "댄스팀을 위한 연습 영상 피드백 웹앱",
-      en: "Practice-video feedback for dance teams",
+      ko: "댄스팀의 춤 연습을 돕는 공간",
+      en: "A space for dance teams to practice together",
     },
-    facts: {
-      ko: "진행 중 · 팀 전체 무료",
-      en: "In progress · free for the whole team",
+    story: {
+      ko: "중학교 시절 직접 댄스팀에서 활동하며, 연습 피드백이 단톡방에 흩어져 어느 장면의 어떤 동작을 말하는지 알기 어려웠던 문제에서 출발. 피드백을 영상 속 정확한 순간에 남기고, 팀의 연습 현황을 데이터로 관리하도록 돕는 서비스로 기획·개발",
+      en: "It began with a problem from my own middle-school dance team: practice feedback got lost in the group chat, and no one could tell which moment or move it meant. So I designed and built a service that pins feedback to the exact moment in practice videos and helps manage the team’s practice with data.",
     },
-    highlights: [
-      {
-        value: { ko: "카운트 단위 피드백", en: "Feedback on the count" },
-        detail: {
-          ko: "단톡방 대신 연습 영상의 정확한 카운트에 메모 · 화면 위에 바로 그려서 표시",
-          en: "Notes pinned to the exact count instead of the group chat · sketch the fix right on the frame",
-        },
-      },
-      {
-        value: { ko: "테이크 비교", en: "Take by take" },
-        detail: {
-          ko: "새 영상을 올릴 때마다 고쳐진 점과 남은 점 표시",
-          en: "Every new take shows what was fixed and what’s still open",
-        },
-      },
-      {
-        value: { ko: "설치 없이 폰에서", en: "Any phone, no download" },
-        detail: {
-          ko: "앱 설치 없이 바로 사용 · 팀 안에서만 공개",
-          en: "Works in the browser on any phone · private to your team",
-        },
-      },
-    ],
+    facts: { ko: "진행 중", en: "In progress" },
+    highlights: [],
     links: [{ label: { ko: "dancerly.app", en: "dancerly.app" }, href: "https://dancerly.app" }],
     pictures: [
       {
