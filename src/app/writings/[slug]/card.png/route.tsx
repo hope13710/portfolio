@@ -13,5 +13,5 @@ export function generateStaticParams() {
 export async function GET(_: Request, { params }: { params: Promise<{ slug: string }> }) {
   const post = getPost((await params).slug);
   if (!post) return new Response("Not found", { status: 404 });
-  return shareCard({ eyebrow: "WRITINGS", title: post.title, summary: post.summary, date: post.date });
+  return shareCard({ eyebrow: "WRITING", title: post.title, summary: post.summary, date: post.date });
 }

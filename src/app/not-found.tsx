@@ -20,7 +20,7 @@ export default function NotFound() {
             <T
               t={{
                 ko: "주소가 바뀌었거나 없는 페이지입니다.",
-                en: "The address may have changed, or the page doesn't exist.",
+                en: "This page may have moved or no longer exists.",
               }}
             />
           </p>
@@ -29,7 +29,7 @@ export default function NotFound() {
               ← <T t={{ ko: "포트폴리오", en: "Portfolio" }} />
             </Link>
             <Link href="/writings/">
-              <T t={{ ko: "글 목록", en: "All writings" }} /> →
+              <T t={{ ko: "글 목록", en: "All posts" }} /> →
             </Link>
           </p>
         </div>

@@ -91,7 +91,7 @@ export function WritingSearch({ exclude }: { exclude?: string }) {
   return (
     <section
       className="writing-search"
-      aria-label={lang === "ko" ? "글 검색" : "Search writings"}
+      aria-label={lang === "ko" ? "글 검색" : "Search posts"}
     >
       <label className="writing-search-field">
         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -110,12 +110,12 @@ export function WritingSearch({ exclude }: { exclude?: string }) {
             exclude
               ? lang === "ko"
                 ? "다른 글 검색"
-                : "Search other writings"
+                : "Search other posts"
               : lang === "ko"
                 ? "글 검색"
-                : "Search writings"
+                : "Search posts"
           }
-          aria-label={lang === "ko" ? "글 검색" : "Search writings"}
+          aria-label={lang === "ko" ? "글 검색" : "Search posts"}
           enterKeyHint="search"
         />
       </label>
@@ -151,7 +151,7 @@ export function WritingSearch({ exclude }: { exclude?: string }) {
           ) : (
             <p className="writing-search-empty">
               <T
-                t={{ ko: "검색 결과가 없습니다.", en: "No matching writings." }}
+                t={{ ko: "검색 결과가 없습니다.", en: "No posts found." }}
               />
             </p>
           )}

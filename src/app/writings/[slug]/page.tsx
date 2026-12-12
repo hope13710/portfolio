@@ -67,7 +67,7 @@ export default async function PostPage({ params }: Props) {
         <article className="writing-wrap" lang={post.lang}>
           <p className="writing-back writing-back-top">
             <Link href="/writings/">
-              ← <T t={{ ko: "글 목록", en: "All writings" }} />
+              ← <T t={{ ko: "글 목록", en: "All posts" }} />
             </Link>
           </p>
           <h1 className="writing-title">{post.title}</h1>
@@ -142,7 +142,7 @@ export default async function PostPage({ params }: Props) {
           <WritingSearch exclude={post.slug} />
           <p className="writing-back">
             <Link href="/writings/">
-              ← <T t={{ ko: "글 목록", en: "All writings" }} />
+              ← <T t={{ ko: "글 목록", en: "All posts" }} />
             </Link>
           </p>
         </article>

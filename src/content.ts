@@ -88,11 +88,11 @@ export const profileIntro = {
     { ko: "안녕하세요, 강주영입니다.", en: "Hi, I’m Juyeong Kang." },
     {
       ko: "저는 인생을 ‘게임’으로, 사업을 ‘종합 예술’로 정의하고 있으며, AI와 엔터테인먼트에 관심이 있습니다.",
-      en: "I see life as a game and business as a total work of art, and I’m drawn to AI and entertainment.",
+      en: "I see life as a game, and business as the ultimate art form, where everything comes together. I’m drawn to AI and entertainment.",
     },
     {
       ko: "AI가 많은 것을 대신하는 시대에도, 누군가를 좋아하고 응원하며, 공통의 문화와 즐거운 경험을 좋아하는 사람들과 함께 나누고자 하는 마음은 변하지 않는다고 믿습니다. 다음 10년을 바라보며, 기술과 엔터테인먼트가 만나는 지점에서 전 세계 아티스트의 인프라를 구축하는 비전을 그려보고 있습니다.",
-      en: "Even as AI takes on more of what we do, I believe the wish to love and cheer for someone, and to share a common culture and joyful experiences with the people we like, will never change. Over the next decade, I envision building infrastructure for artists worldwide, where tech meets entertainment.",
+      en: "Even as AI takes over more of what we do, I believe some things won’t change: the urge to root for someone, and to share culture and good times with people we like. Over the next decade, I envision building infrastructure for artists worldwide, where tech meets entertainment.",
     },
   ],
   /** Results at a glance, under the intro. */
@@ -105,10 +105,10 @@ export const profileIntro = {
       },
     },
     {
-      value: { ko: "서비스 유료화", en: "Monetized a product" },
+      value: { ko: "서비스 유료화", en: "Shipped a paid product" },
       detail: {
         ko: "아이디어부터 개발, 수익화까지. 전 사이클 경험",
-        en: "The full cycle, from idea to build to revenue",
+        en: "From idea to build to revenue, end to end",
       },
     },
   ],
@@ -170,21 +170,21 @@ export const stages: Stage[] = [
   role: { ko: "팀 Re:serve 대표", en: "Team lead · Re:serve" },
   summary: {
     ko: "코딩 없이 평가를 설계하고, AI가 개인별 피드백 리포트와 조직의 의사결정 근거, 다음 교육 개선안까지 제안해 훈련 데이터를 자산화하는 서비스 제작",
-    en: "Built a no-code assessment tool where AI delivers personal feedback, decision evidence and improvements for the next training, turning training data into an asset",
+    en: "Built a no-code assessment tool where AI turns training results into personal feedback reports, evidence for leaders’ decisions and suggestions for the next session, making training data an asset",
   },
   highlights: [
     {
       value: { ko: "창의상", en: "Creativity Award" },
       detail: {
         ko: "육군인사사령관상",
-        en: "ROK Army Personnel Command Award",
+        en: "Commander’s Award, ROK Army Personnel Command",
       },
     },
     {
       value: { ko: "359팀 참가", en: "359 teams entered" },
       detail: {
         ko: "본선 경쟁률 14.4:1 · 851명 참가",
-        en: "14.4:1 odds to reach the final · 851 participants",
+        en: "Top 7% made the final · 851 participants",
       },
     },
     {
@@ -197,7 +197,7 @@ export const stages: Stage[] = [
   ],
   links: [
     { label: { ko: "kracer.app", en: "kracer.app" }, href: "https://kracer.app" },
-    { label: { ko: "대회 공식 사이트", en: "Competition website" }, href: "https://army-startup.co.kr/" },
+    { label: { ko: "대회 공식 사이트", en: "Official site" }, href: "https://army-startup.co.kr/" },
   ],
   sponsors: {
     label: { ko: "주최·주관·후원", en: "Organizers & sponsors" },
@@ -241,7 +241,7 @@ export const stages: Stage[] = [
       value: { ko: "9팀 40명 참가", en: "9 teams, 40 participants" },
       detail: {
         ko: "서울시 사회문제 해결 ‘SEOUL:ution 해커톤’ 개최 · 멘토·심사위원 포함 약 80명 · 모스랜드 후원, 레드불 지원",
-        en: "Ran SEOUL:ution, a hackathon on Seoul’s social issues · about 80 people with mentors and judges · backed by Mossland and Red Bull",
+        en: "Ran SEOUL:ution, a hackathon on Seoul’s social issues · about 80 people including mentors and judges · sponsored by Mossland and Red Bull",
       },
     },
     {
@@ -255,7 +255,7 @@ export const stages: Stage[] = [
       value: { ko: "총장상 수상", en: "University President’s Award" },
       detail: {
         ko: "‘창의혁신관’ 명칭 제안 등 창업 공간 브랜딩",
-        en: "Rebranded the campus startup space, including naming ‘Creative Innovation Hall’",
+        en: "Rebranded the campus startup space, including its new name, ‘Creative Innovation Hall’",
       },
     },
   ],
@@ -298,7 +298,7 @@ export const stages: Stage[] = [
   role: { ko: "공동창업자", en: "Co-founder" },
   summary: {
     ko: "한국의 한부모 가정과 해외 학습자를 잇는 실용 한국어 회화 플랫폼",
-    en: "A conversational Korean platform pairing single parents in Korea with learners worldwide",
+    en: "A platform where single mothers in Korea teach conversational Korean to learners worldwide",
   },
   highlights: [
     {
@@ -319,7 +319,7 @@ export const stages: Stage[] = [
       value: { ko: "수상·선정", en: "Awards & honors" },
       detail: {
         ko: "SDGs 소셜벤처 챔피언십 금상 · 현대해상 씨앗 프로그램 4위 · 예비창업패키지 사전 인큐베이팅 우수예비기업 외 3건",
-        en: "SDGs Social Venture Championship Gold Prize · Hyundai Marine & Fire Seed Program, 4th place · Pre-Startup Package pre-incubation Outstanding Team · plus 3 more",
+        en: "SDGs Social Venture Championship Gold Prize · Hyundai Marine & Fire Seed Program, 4th place · Outstanding Team, Pre-Startup Package pre-incubation · plus 3 more",
       },
     },
   ],
@@ -366,7 +366,7 @@ export const sideProjects: SideProject[] = [
     role: { ko: "1인 사이드 프로젝트", en: "Solo side project" },
     summary: {
       ko: "16가지 동물 협업 성향 테스트 + AI 팀 궁합 분석 웹앱",
-      en: "16-animal teamwork personality test + AI team chemistry web app",
+      en: "A teamwork personality test with 16 animal types, plus AI team-chemistry analysis",
     },
     story: {
       ko: "“왜 학생들은 팀플을 힘들어할까?”라는 질문에서 출발. 레이 달리오의 <원칙>에서 ‘서로의 성향을 알고 맞는 역할을 맡는 것이 협업의 성패를 가른다’는 통찰을 얻어, MBTI·DiSC·Big5를 바탕으로 실제 수업과 팀 프로젝트에서 쓰는 협업 도구로 기획·개발",
@@ -381,14 +381,14 @@ export const sideProjects: SideProject[] = [
         value: { ko: "1,000명+", en: "1,000+ users" },
         detail: {
           ko: "광고 없이 재학생 약 1/8 사용 · 결과 공유 중심 바이럴 설계",
-          en: "About 1 in 8 students at the university, with no ad spend · a viral loop built on sharing results",
+          en: "About 1 in 8 students on campus, with no ad spend · a viral loop built on sharing results",
         },
       },
       {
         value: { ko: "정규 수업 10개+", en: "Used in 10+ courses" },
         detail: {
           ko: "경영학과·영어영문학과 등 실제 수업에서 활용",
-          en: "Adopted in actual courses, from business to English literature",
+          en: "Adopted in real courses, from business to English literature",
         },
       },
     ],
@@ -416,7 +416,7 @@ export const contact = {
   body: [
     {
       ko: "엔터테인먼트와 기술을 결합해 이 시장의 비효율을 풀어가려 합니다.",
-      en: "I want to bring entertainment and technology together to solve this industry’s inefficiencies.",
+      en: "I want to bring technology into entertainment and fix what’s inefficient in the industry.",
     },
     {
       ko: "다음 10년을 함께할 열정 있는 동료를 찾고 있습니다.",

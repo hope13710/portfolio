@@ -15,7 +15,7 @@ export function SiteHeader({ brandHref, writings }: { brandHref: string; writing
       <div className="header-end">
         {writings && (
           <Link className="header-link" href="/writings/">
-            Writings
+            Writing
           </Link>
         )}
         <Controls />

@@ -7,7 +7,7 @@ import { WritingList } from "@/components/WritingList";
 import { WritingSearch } from "@/components/WritingSearch";
 import { assetUrl, getPosts } from "@/lib/writings";
 
-const title = "Writings — 강주영";
+const title = "Writing — 강주영";
 const description = "강주영이 만들고, 배우고, 생각한 것들.";
 
 export const metadata: Metadata = {
@@ -28,7 +28,7 @@ export default function WritingsPage() {
       <main className="writing-page">
         <div className="writing-wrap">
           <p className="eyebrow">
-            <span className="eyebrow-stage">WRITINGS</span>
+            <span className="eyebrow-stage">WRITING</span>
           </p>
           <h1 className="writing-index-title">
             <T t={{ ko: "만들고, 배우고, 생각한 것들", en: "Things I build, learn and think about" }} />
