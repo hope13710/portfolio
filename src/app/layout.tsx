@@ -11,25 +11,23 @@ const siteUrl =
     : "http://localhost:3000/");
 
 const title = "강주영 · Juyeong Kang";
-const description =
-  "아티스트를 위한 인프라를 구축하고자 합니다. 육군창업경진대회 창의상(인사사령관상) 수상 · 고래코리안 공동창업 · Enactus 회장.";
+// No description on purpose: a link preview shows only the photo and the name, and nothing goes
+// stale as the work on the page changes.
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title,
-  description,
   alternates: { canonical: "./" },
   openGraph: {
     type: "website",
     url: "./",
     siteName: "Juyeong Kang",
     title,
-    description,
     locale: "ko_KR",
     alternateLocale: ["en_US"],
     images: [{ url: "og.png", width: 1200, height: 630, alt: "강주영 · Juyeong Kang" }],
   },
-  twitter: { card: "summary_large_image", title, description, images: ["og.png"] },
+  twitter: { card: "summary_large_image", title, images: ["og.png"] },
 };
 
 export const viewport: Viewport = {
