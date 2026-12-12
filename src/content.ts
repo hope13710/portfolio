@@ -238,10 +238,10 @@ export const stages: Stage[] = [
   },
   highlights: [
     {
-      value: { ko: "해커톤 1,000만\u00A0원", en: "₩10M hackathon" },
+      value: { ko: "9팀 40명 참가", en: "9 teams, 40 participants" },
       detail: {
-        ko: "서울시 사회문제 해결 ‘SEOUL:ution 해커톤’ 개최 · 모스랜드 후원 500만\u00A0원, 창업지원단 운영비 500만\u00A0원 유치 · 9팀 40명 참가, 운영진 10명 · 언론 보도",
-        en: "Ran SEOUL:ution, a hackathon tackling Seoul’s social issues · raised ₩5M from Mossland and ₩5M from the university’s startup center · 9 teams, 40 participants, 10 organizers · covered by the press",
+        ko: "서울시 사회문제 해결 ‘SEOUL:ution 해커톤’ 개최 · 운영진 10명, 멘토·심사위원 포함 약 80명 참여 · 모스랜드 후원 500만\u00A0원, 창업지원단 운영비 지원 500만\u00A0원 · 언론 보도",
+        en: "Ran SEOUL:ution, a hackathon tackling Seoul’s social issues · about 80 people involved, including 10 organizers, mentors and judges · ₩5M sponsorship from Mossland and ₩5M in operating support from the university’s startup center · covered by the press",
       },
     },
     {
