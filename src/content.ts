@@ -300,24 +300,17 @@ export const stages: Stage[] = [
   },
   highlights: [
     {
-      value: { ko: "7일 · 200명", en: "200 sign‑ups in 7 days" },
-      detail: {
-        ko: "인스타그램 무료 수업 모집으로 시장 반응 검증",
-        en: "Validated demand with free Instagram classes",
-      },
-    },
-    {
       value: { ko: "유료 학생 80명", en: "80 paying students" },
       detail: {
-        ko: "Bubble 웹 MVP · 미혼모 튜터 · 인도네시아 고객 대상 수익화",
-        en: "Bubble web MVP · single-mother tutors · revenue from customers in Indonesia",
+        ko: "Bubble 웹 MVP · 수업 44회 진행 · 만족도 82%",
+        en: "Bubble web MVP · 44 classes taught · 82% satisfaction",
       },
     },
     {
-      value: { ko: "MOU 체결", en: "MOU signed" },
+      value: { ko: "미혼모 튜터 2명", en: "2 single-mother tutors" },
       detail: {
-        ko: "(사)한국미혼모가족협회와 업무협약",
-        en: "With the Korean Unwed Mothers’ Families Association",
+        ko: "시급 기준 수당 지급 · 한국미혼모가족협회 MOU",
+        en: "Paid hourly for every class · MOU with the Korean Unwed Mothers’ Families Association",
       },
     },
     {
