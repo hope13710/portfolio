@@ -7,11 +7,13 @@ import { ImageResponse } from "next/og";
 export const CARD_SIZE = { width: 1200, height: 630 };
 
 const FONT_DIR = join(process.cwd(), "node_modules/pretendard/dist/public/static");
-let fonts: Promise<{ name: string; data: Buffer; weight: 400 | 700 }[]> | null = null;
+// The site's three weights: 400 text, 500 titles, 600 labels.
+let fonts: Promise<{ name: string; data: Buffer; weight: 400 | 500 | 600 }[]> | null = null;
 const loadFonts = () =>
   (fonts ??= Promise.all([
     readFile(join(FONT_DIR, "Pretendard-Regular.otf")).then((data) => ({ name: "Pretendard", data, weight: 400 as const })),
-    readFile(join(FONT_DIR, "Pretendard-Bold.otf")).then((data) => ({ name: "Pretendard", data, weight: 700 as const })),
+    readFile(join(FONT_DIR, "Pretendard-Medium.otf")).then((data) => ({ name: "Pretendard", data, weight: 500 as const })),
+    readFile(join(FONT_DIR, "Pretendard-SemiBold.otf")).then((data) => ({ name: "Pretendard", data, weight: 600 as const })),
   ]));
 
 /** The title's words, each kept whole on a line; "(2018)" stays with the word before it. */
@@ -27,22 +29,22 @@ export async function shareCard({ eyebrow, title, summary, date }: { eyebrow: st
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "72px 80px", background: "#f6f6f3", color: "#111113", fontFamily: "Pretendard" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 20, fontSize: 26, letterSpacing: 4, fontWeight: 700 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 22, letterSpacing: 3, fontWeight: 600 }}>
           <span>JUYEONG KANG</span>
-          <span style={{ width: 48, height: 2, background: "#c9c9cf" }} />
+          <span style={{ color: "#c9c9cf" }}>·</span>
           <span style={{ color: "#6a4cf5" }}>{eyebrow}</span>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
-          <div style={{ display: "flex", flexWrap: "wrap", columnGap: "0.26em", fontSize: long ? 64 : 80, fontWeight: 700, lineHeight: 1.2, letterSpacing: -1.5 }}>
+          <div style={{ display: "flex", flexWrap: "wrap", columnGap: "0.26em", fontSize: long ? 64 : 80, fontWeight: 500, lineHeight: 1.2, letterSpacing: long ? -1.9 : -2.4 }}>
             {words(title).map((w, i) => (
               <span key={i} style={{ whiteSpace: "nowrap" }}>{w}</span>
             ))}
           </div>
           {summary && <div style={{ fontSize: 32, lineHeight: 1.45, color: "#62626b", wordBreak: "keep-all" }}>{summary}</div>}
         </div>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 24, color: "#62626b" }}>
-          <span>{date ? date.replaceAll("-", ".") : ""}</span>
-          <span style={{ width: 120, height: 8, borderRadius: 4, background: "#6a4cf5" }} />
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingTop: 22, borderTop: "2px solid #111113", fontSize: 22, color: "#62626b" }}>
+          <span>{date ? date.replaceAll("-", ".") : "강주영의 글 모음"}</span>
+          <span>kangjuyeong.me</span>
         </div>
       </div>
     ),
