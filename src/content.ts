@@ -351,7 +351,7 @@ export type SideProject = {
   year: string;
   icon: StaticImageData;
   title: L;
-  /** The project's own horizontal logo, shown in place of the title text (the title stays as its alt). */
+  /** The project’s own horizontal logo, shown in place of the icon and the title text (the title stays as its alt). */
   wordmark?: StaticImageData;
   role: L;
   summary: L;

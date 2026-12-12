@@ -31,7 +31,7 @@ export function SideProjects({ projects }: { projects: SideProject[] }) {
             <button type="button" className="side-row" aria-haspopup="dialog" onClick={() => show(project)}>
               <span className="side-year">{project.year}</span>
               <span className="side-name">
-                <Image src={project.icon} alt="" width={22} height={22} />
+                {!project.wordmark && <Image src={project.icon} alt="" width={22} height={22} />}
                 {project.wordmark ? (
                   <Image src={project.wordmark} alt={project.title[lang]} className="side-wordmark" style={{ height: 18, width: "auto" }} />
                 ) : (
@@ -83,7 +83,7 @@ export function SideProjects({ projects }: { projects: SideProject[] }) {
             </div>
 
             <h3 className="side-sheet-title">
-              <Image src={open.icon} alt="" width={34} height={34} />
+              {!open.wordmark && <Image src={open.icon} alt="" width={34} height={34} />}
               {open.wordmark ? (
                 <Image src={open.wordmark} alt={open.title[lang]} className="side-wordmark" style={{ height: 30, width: "auto" }} />
               ) : (
