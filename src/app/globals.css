@@ -812,14 +812,14 @@ html[data-theme="dark"] .sponsors img {
   cursor: zoom-in;
 }
 
-.frame-zoom .frame {
-  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.3s ease;
+/* Every picture that opens larger answers the pointer the same way: the picture grows a little inside its frame. */
+.frame-zoom .frame img {
+  transition: transform 0.3s ease;
 }
 
-.frame-zoom:hover .frame,
-.frame-zoom:focus-visible .frame {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow);
+.frame-zoom:hover .frame img,
+.frame-zoom:focus-visible .frame img {
+  transform: scale(1.03);
 }
 
 .frame-wide {
@@ -2018,11 +2018,13 @@ html.js .stage[data-active] [data-reveal] {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .frame-zoom .frame {
+  .frame-zoom .frame img,
+  .side-sheet-pictures img {
     transition: none;
   }
-  .frame-zoom:hover .frame,
-  .frame-zoom:focus-visible .frame {
+  .frame-zoom:hover .frame img,
+  .frame-zoom:focus-visible .frame img,
+  .side-sheet-pictures button:hover img {
     transform: none;
   }
 }
