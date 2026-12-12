@@ -188,7 +188,7 @@ export const stages: Stage[] = [
       },
     },
     {
-      value: { ko: "AI 분석", en: "AI analysis" },
+      value: { ko: "AI 설계", en: "AI architecture" },
       detail: {
         ko: "조직별 지표 기반 AI 분석 · 교육자료 RAG · 폐쇄망 Model Gateway",
         en: "AI analysis on each organization’s own metrics · RAG over training materials · model gateway for air-gapped networks",
