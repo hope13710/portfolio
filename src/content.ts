@@ -240,8 +240,8 @@ export const stages: Stage[] = [
     {
       value: { ko: "9팀 40명 참가", en: "9 teams, 40 participants" },
       detail: {
-        ko: "‘SEOUL:ution 해커톤’ 개최 · 멘토·심사위원 포함 약 80명 · 모스랜드 후원, 레드불 지원",
-        en: "Ran the SEOUL:ution hackathon · about 80 people with mentors and judges · backed by Mossland and Red Bull",
+        ko: "서울시 사회문제 해결 ‘SEOUL:ution 해커톤’ 개최 · 멘토·심사위원 포함 약 80명 · 모스랜드 후원, 레드불 지원",
+        en: "Ran SEOUL:ution, a hackathon on Seoul’s social issues · about 80 people with mentors and judges · backed by Mossland and Red Bull",
       },
     },
     {
