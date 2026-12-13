@@ -4480,6 +4480,17 @@ html:has(.admin-page) :is(.admin-bar, .admin-list, .ad-topbar, .ad-props, .admin
   --mono: var(--font);
 }
 
+html:has(.admin-page) body :is(
+  .admin-btn, .admin-input, .admin-status, .admin-thumb, .admin-badge, .admin-filter button,
+  .admin-tag-suggest button, .admin-cover img, .admin-toolbar button, .admin-body, .admin-history button,
+  .admin-keybar-tools button,
+  .carousel-tools button, .carousel-thumb, .carousel-thumb img, .carousel-thumbs .carousel-add,
+  .ad-icon-btn, .ad-views, .ad-views button, .ad-secondary, .ad-primary, .ad-menu-list, .ad-menu-list button,
+  .ad-prop-input, .ad-ghost, .block-editor, .block-editor-loading
+) {
+  border-radius: 0;
+}
+
 html:has(.admin-page) .ad-primary {
   background: var(--fg);
   color: var(--bg);
