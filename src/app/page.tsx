@@ -77,8 +77,7 @@ export default function Home() {
 
         </section>
 
-        {stages.map((stage, index) => {
-          const last = index === stages.length - 1;
+        {stages.map((stage) => {
           return (
             <section key={stage.id} id={stage.id} className="stage">
               <div className="stage-inner">
@@ -156,9 +155,6 @@ export default function Home() {
                   )}
                   {stage.sponsors && <Sponsors sponsors={stage.sponsors} placement="media" />}
                 </figure>
-
-                {/* Side projects close the record of work, before the next stage. */}
-                {last && sideProjects.length > 0 && <SideProjects projects={sideProjects} />}
               </div>
             </section>
           );
@@ -166,6 +162,9 @@ export default function Home() {
 
         <section id={contact.id} className="stage stage-contact">
           <div className="stage-inner contact-inner">
+            {/* Side projects open the closing stage: the last of the work, then what comes next. */}
+            {sideProjects.length > 0 && <SideProjects projects={sideProjects} />}
+
             <div className="contact-text">
               <p className="eyebrow" data-reveal>
                 {/* The one stage word left on the page: what comes next, after "life is a game". */}
