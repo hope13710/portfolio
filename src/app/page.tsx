@@ -77,7 +77,8 @@ export default function Home() {
 
         </section>
 
-        {stages.map((stage) => {
+        {stages.map((stage, index) => {
+          const last = index === stages.length - 1;
           return (
             <section key={stage.id} id={stage.id} className="stage">
               <div className="stage-inner">
@@ -155,6 +156,9 @@ export default function Home() {
                   )}
                   {stage.sponsors && <Sponsors sponsors={stage.sponsors} placement="media" />}
                 </figure>
+
+                {/* Side projects close the record of work, before the next stage. */}
+                {last && sideProjects.length > 0 && <SideProjects projects={sideProjects} />}
               </div>
             </section>
           );
@@ -221,8 +225,6 @@ export default function Home() {
             </div>
 
             <JourneyBand steps={contact.journey} />
-
-            {sideProjects.length > 0 && <SideProjects projects={sideProjects} />}
 
           </div>
         </section>
