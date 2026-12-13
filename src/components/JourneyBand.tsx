@@ -56,16 +56,21 @@ export function JourneyBand({ steps }: { steps: L[] }) {
       pausedUntil = performance.now() + RESUME_MS;
     };
 
+    // The loop runs only while the band is on screen; off screen it stops completely.
     const tick = (now: number) => {
+      if (!visible) {
+        frame = 0;
+        last = 0;
+        return;
+      }
       frame = requestAnimationFrame(tick);
       const dt = last ? Math.min(now - last, 100) : 0;
       last = now;
-      if (!visible || still.matches || now < pausedUntil || dragging) return;
+      if (still.matches || now < pausedUntil || dragging) return;
       // Moving the view left makes the words travel right.
       pos -= (period / LOOP_SECONDS) * (dt / 1000);
       place();
     };
-    frame = requestAnimationFrame(tick);
 
     // A hand-made scroll: follow it and keep the loop seamless.
     const onScroll = () => {
@@ -102,6 +107,7 @@ export function JourneyBand({ steps }: { steps: L[] }) {
 
     const io = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
+      if (visible && !frame) frame = requestAnimationFrame(tick);
     });
     io.observe(el);
 
