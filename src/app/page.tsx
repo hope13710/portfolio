@@ -224,9 +224,6 @@ export default function Home() {
 
             {sideProjects.length > 0 && <SideProjects projects={sideProjects} />}
 
-            <footer className="contact-foot" data-reveal>
-              <p className="copyright">© {new Date().getFullYear()} Juyeong Kang</p>
-            </footer>
           </div>
         </section>
       </main>
