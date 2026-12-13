@@ -466,7 +466,7 @@ export const contact = {
   },
   /** What "infrastructure for artists" covers, in the order an artist goes through it; scrolls as a band. */
   journey: [
-    { ko: "발굴", en: "Discovery" },
+    { ko: "A&R", en: "A&R" },
     { ko: "트레이닝", en: "Training" },
     { ko: "안무", en: "Choreography" },
     { ko: "제작", en: "Production" },

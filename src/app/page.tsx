@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { Frame, FrameCycle, FrameSlider } from "@/components/Frame";
 import { GalleryButton } from "@/components/GalleryButton";
+import { JourneyBand } from "@/components/JourneyBand";
 import { Lightbox } from "@/components/Lightbox";
 import { SideProjects } from "@/components/SideProjects";
 import { Sponsors } from "@/components/Sponsors";
@@ -219,20 +220,7 @@ export default function Home() {
               </div>
             </div>
 
-            {/* The artist's journey as a slow band; decorative, the same words a screen reader skips. */}
-            <div className="contact-marquee" aria-hidden="true" data-reveal>
-              <div className="contact-marquee-track">
-                {[0, 1].map((copy) => (
-                  <ul key={copy}>
-                    {contact.journey.map((step) => (
-                      <li key={step.en}>
-                        <T t={step} />
-                      </li>
-                    ))}
-                  </ul>
-                ))}
-              </div>
-            </div>
+            <JourneyBand steps={contact.journey} />
 
             {sideProjects.length > 0 && <SideProjects projects={sideProjects} />}
 
