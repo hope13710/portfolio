@@ -927,6 +927,41 @@ html[data-lang="en"] .intro-body {
 
 
 /* ───────── Contact ───────── */
+/* Side projects, the next stage and the journey band share one screen, so the rows sit closer. */
+.stage-contact .contact-inner {
+  row-gap: clamp(24px, 4vh, 40px);
+}
+
+.contact-inner > .side-projects {
+  margin-top: 0;
+}
+
+/* On a phone everything stacks, so every gap in the closing stage gives a little. */
+@media (max-width: 600px) {
+  .stage.stage-contact {
+    padding-top: calc(var(--header-h) + 12px);
+    padding-bottom: 24px;
+  }
+
+  .stage-contact .contact-inner {
+    row-gap: 16px;
+  }
+
+  .stage-contact .side-row {
+    padding: 10px 0;
+  }
+
+  .stage-contact .contact-body,
+  .stage-contact .contact-audience,
+  .stage-contact .contact-actions {
+    margin-top: 16px;
+  }
+
+  .stage-contact .contact-marquee {
+    margin-top: 4px;
+  }
+}
+
 /* No photo in the closing stage: the text takes the whole row. */
 .contact-text {
   grid-column: 1 / -1;
@@ -936,7 +971,7 @@ html[data-lang="en"] .intro-body {
    (JourneyBand moves it; the scrollbar stays hidden). */
 .contact-marquee {
   grid-column: 1 / -1;
-  margin-top: clamp(36px, 7vh, 72px);
+  margin-top: clamp(8px, 2vh, 24px);
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
