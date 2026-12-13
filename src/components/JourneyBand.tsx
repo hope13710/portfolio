@@ -6,7 +6,7 @@ import type { L } from "@/content";
 import { T } from "@/components/T";
 
 /** Seconds for the band to drift by one full set of words. */
-const LOOP_SECONDS = 54;
+const LOOP_SECONDS = 42;
 /** Identical sets of words in the band: enough that one set plus the view always fits. */
 const COPIES = 4;
 /** How long the band waits after a swipe, drag or wheel before drifting again. */
