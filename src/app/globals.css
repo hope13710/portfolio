@@ -971,6 +971,60 @@ html[data-lang="en"] .intro-body {
   grid-column: 1 / -1;
 }
 
+/* The artist's journey, drifting slowly to the right in one band under the contact text. */
+.contact-marquee {
+  grid-column: 1 / -1;
+  margin-top: clamp(36px, 7vh, 72px);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+.contact-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: contact-marquee 70s linear infinite;
+}
+
+.contact-marquee ul {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact-marquee li {
+  display: flex;
+  align-items: center;
+  font-size: clamp(28px, 3.6vw, 52px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  color: var(--faint);
+  white-space: nowrap;
+}
+
+.contact-marquee li::after {
+  content: "·";
+  margin: 0 0.6em;
+  color: var(--line);
+}
+
+@keyframes contact-marquee {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-marquee-track {
+    animation: none;
+  }
+}
+
 /* Side projects: one line each under the closing stage, like a footnote to the main stages. */
 .side-projects {
   grid-column: 1 / -1;

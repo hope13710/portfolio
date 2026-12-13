@@ -219,6 +219,21 @@ export default function Home() {
               </div>
             </div>
 
+            {/* The artist's journey as a slow band; decorative, the same words a screen reader skips. */}
+            <div className="contact-marquee" aria-hidden="true" data-reveal>
+              <div className="contact-marquee-track">
+                {[0, 1].map((copy) => (
+                  <ul key={copy}>
+                    {contact.journey.map((step) => (
+                      <li key={step.en}>
+                        <T t={step} />
+                      </li>
+                    ))}
+                  </ul>
+                ))}
+              </div>
+            </div>
+
             {sideProjects.length > 0 && <SideProjects projects={sideProjects} />}
 
             <footer className="contact-foot" data-reveal>

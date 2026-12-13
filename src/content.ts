@@ -464,6 +464,17 @@ export const contact = {
       { ko: "창업 · 투자 · 협업을 함께 고민할 분", en: "Anyone thinking about startups, investment or collaboration" },
     ],
   },
+  /** What "infrastructure for artists" covers, in the order an artist goes through it; scrolls as a band. */
+  journey: [
+    { ko: "발굴", en: "Discovery" },
+    { ko: "트레이닝", en: "Training" },
+    { ko: "안무", en: "Choreography" },
+    { ko: "제작", en: "Production" },
+    { ko: "공연", en: "Performance" },
+    { ko: "팬덤", en: "Fandom" },
+    { ko: "커머스", en: "Commerce" },
+    { ko: "IP", en: "IP" },
+  ],
   email: "imjuyeongkang@gmail.com",
   linkedin: "https://www.linkedin.com/in/juyeong-kang-b82746304",
   /** One picture for the next stage: a direction, not an achievement, so its caption stays plain. */
