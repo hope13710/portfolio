@@ -110,8 +110,7 @@ a {
 /* The portfolio's small labels (header name, stage indicator, captions) use the body font, not monospace. */
 .site-header,
 .stage,
-.stage-nav,
-.contact-foot {
+.stage-nav {
   --mono: var(--font);
 }
 
@@ -928,10 +927,6 @@ html[data-lang="en"] .intro-body {
 
 
 /* ───────── Contact ───────── */
-.contact-foot {
-  grid-column: 1 / -1;
-}
-
 /* No photo in the closing stage: the text takes the whole row. */
 .contact-text {
   grid-column: 1 / -1;
@@ -1416,22 +1411,6 @@ html[data-lang="en"] .intro-body {
   border-color: var(--accent);
   color: var(--accent);
   transform: translateY(-1px);
-}
-
-.contact-foot {
-  margin-top: clamp(28px, 6vh, 64px);
-  padding-top: 18px;
-  border-top: 1px solid var(--line);
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  font-size: 13px;
-  color: var(--faint);
-}
-
-.copyright {
-  margin: 0;
-  font-family: var(--mono);
 }
 
 /* ───────── Reveal on arrival (only when JS is on) ───────── */
