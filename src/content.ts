@@ -375,8 +375,8 @@ export const sideProjects: SideProject[] = [
     wordmark: dancerlyWordmark,
     role: { ko: "1인 사이드 프로젝트 · 진행 중", en: "Solo side project · in progress" },
     summary: {
-      ko: "댄스팀의 춤 연습을 돕는 공간",
-      en: "A space for dance teams to practice together",
+      ko: "댄스팀의 안무 연습을 돕는 공간",
+      en: "A space for dance teams to rehearse choreography",
     },
     story: {
       ko: "중학교 시절 직접 댄스팀에서 활동하며, 연습 피드백이 단톡방에 흩어져 어느 장면의 어떤 동작을 말하는지 알기 어려웠던 문제에서 출발. 피드백을 영상 속 정확한 순간에 남기고, 팀의 연습 현황을 데이터로 관리하도록 돕는 서비스로 기획·개발",

@@ -966,6 +966,11 @@ html[data-lang="en"] .intro-body {
   grid-column: 1 / -1;
 }
 
+/* No photo in the closing stage: the text takes the whole row. */
+.contact-text {
+  grid-column: 1 / -1;
+}
+
 /* Side projects: one line each under the closing stage, like a footnote to the main stages. */
 .side-projects {
   grid-column: 1 / -1;

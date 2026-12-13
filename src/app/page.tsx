@@ -219,11 +219,6 @@ export default function Home() {
               </div>
             </div>
 
-            <figure className="stage-media contact-media" data-reveal>
-              <Frame picture={contact.photo} variant="wide" sizes="(max-width: 900px) 90vw, 680px" />
-              <figcaption className="contact-media-caption">{contact.photoCaption}</figcaption>
-            </figure>
-
             {sideProjects.length > 0 && <SideProjects projects={sideProjects} />}
 
             <footer className="contact-foot" data-reveal>
