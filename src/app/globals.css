@@ -1190,18 +1190,19 @@ html[data-lang="en"] .intro-body {
   margin-top: 22px;
 }
 
+/* The pictures stack, each the full width of the card, so wide screenshots stay readable. */
 .side-sheet-pictures {
   display: flex;
+  flex-direction: column;
   gap: 12px;
   margin-top: 22px;
 }
 
 .side-sheet-pictures button {
+  width: 100%;
   padding: 0;
   border: 1px solid var(--line);
   background: none;
-  flex-basis: 0;
-  min-width: 0;
   overflow: hidden;
   cursor: zoom-in;
 }
@@ -1219,16 +1220,6 @@ html[data-lang="en"] .intro-body {
 }
 
 @media (max-width: 900px) {
-  /* On a phone two pictures side by side are too small to read: stack them full width. */
-  .side-sheet-pictures {
-    flex-direction: column;
-  }
-
-  .side-sheet-pictures button {
-    flex: 0 0 auto !important;
-    width: 100%;
-  }
-
   .side-row {
     grid-template-columns: auto minmax(0, 1fr) auto;
     row-gap: 4px;
