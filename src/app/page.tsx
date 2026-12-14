@@ -160,11 +160,17 @@ export default function Home() {
           );
         })}
 
+        {/* Side projects: their own screen between the record of work and the next stage. */}
+        {sideProjects.length > 0 && (
+          <section id="side-projects" className="stage stage-side">
+            <div className="stage-inner side-inner">
+              <SideProjects projects={sideProjects} variant="cards" />
+            </div>
+          </section>
+        )}
+
         <section id={contact.id} className="stage stage-contact">
           <div className="stage-inner contact-inner">
-            {/* Side projects open the closing stage: the last of the work, then what comes next. */}
-            {sideProjects.length > 0 && <SideProjects projects={sideProjects} />}
-
             <div className="contact-text">
               <p className="eyebrow" data-reveal>
                 {/* The one stage word left on the page: what comes next, after "life is a game". */}

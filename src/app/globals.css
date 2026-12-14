@@ -927,41 +927,6 @@ html[data-lang="en"] .intro-body {
 
 
 /* ───────── Contact ───────── */
-/* Side projects, the next stage and the journey band share one screen, so the rows sit closer. */
-.stage-contact .contact-inner {
-  row-gap: clamp(24px, 4vh, 40px);
-}
-
-.contact-inner > .side-projects {
-  margin-top: 0;
-}
-
-/* On a phone everything stacks, so every gap in the closing stage gives a little. */
-@media (max-width: 600px) {
-  .stage.stage-contact {
-    padding-top: calc(var(--header-h) + 12px);
-    padding-bottom: 24px;
-  }
-
-  .stage-contact .contact-inner {
-    row-gap: 16px;
-  }
-
-  .stage-contact .side-row {
-    padding: 10px 0;
-  }
-
-  .stage-contact .contact-body,
-  .stage-contact .contact-audience,
-  .stage-contact .contact-actions {
-    margin-top: 16px;
-  }
-
-  .stage-contact .contact-marquee {
-    margin-top: 4px;
-  }
-}
-
 /* No photo in the closing stage: the text takes the whole row. */
 .contact-text {
   grid-column: 1 / -1;
@@ -971,7 +936,7 @@ html[data-lang="en"] .intro-body {
    (JourneyBand moves it; the scrollbar stays hidden). */
 .contact-marquee {
   grid-column: 1 / -1;
-  margin-top: clamp(8px, 2vh, 24px);
+  margin-top: clamp(36px, 7vh, 72px);
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
@@ -1030,6 +995,102 @@ html[data-lang="en"] .intro-body {
   font-weight: 600;
   letter-spacing: 0.12em;
   color: var(--faint);
+}
+
+/* Side projects on their own screen: one card each, picture on top, the card opens the details. */
+.side-inner {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.side-projects-cards {
+  margin-top: 0;
+}
+
+.side-projects > ul.side-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 40px);
+}
+
+.side-projects > ul.side-cards > li {
+  border-bottom: 0;
+}
+
+.side-card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 0 16px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.side-card-picture {
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  margin-bottom: 8px;
+  background: var(--surface);
+}
+
+.side-card-picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.side-card:hover .side-card-picture img {
+  transform: scale(1.02);
+}
+
+.side-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.side-card .side-name {
+  font-size: 20px;
+}
+
+.side-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.side-card .side-facts {
+  white-space: normal;
+}
+
+.side-card:hover :is(.side-name, .side-more) {
+  color: var(--accent);
+}
+
+@media (max-width: 900px) {
+  .side-projects > ul.side-cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .side-card {
+    gap: 6px;
+  }
 }
 
 .side-projects > ul {
