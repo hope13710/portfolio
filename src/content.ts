@@ -365,6 +365,14 @@ export type SideProject = {
   pictures: Picture[];
 };
 
+/** The side projects screen: one line above the list, in the shape of a stage title. */
+export const sideProjectsIntro = {
+  headline: {
+    ko: "직접 겪은 문제에서 출발해 빠르게 실험해 봤습니다",
+    en: "Quick experiments, each born from a problem I ran into myself",
+  },
+};
+
 /** Small projects listed in one line each at the foot of the page; each opens into a short card. */
 export const sideProjects: SideProject[] = [
   {

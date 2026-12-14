@@ -12,7 +12,7 @@ import { useHtmlAttr } from "@/lib/html-attr";
  * Side projects as one line each under the last stage. A line opens a short card in the shape of a
  * stage: title, role, summary, result rows and pictures (a picture opens enlarged in the lightbox).
  */
-export function SideProjects({ projects }: { projects: SideProject[] }) {
+export function SideProjects({ projects, label = true }: { projects: SideProject[]; label?: boolean }) {
   const lang = useHtmlAttr("lang", "ko") as "ko" | "en";
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState<SideProject | null>(null);
@@ -24,7 +24,7 @@ export function SideProjects({ projects }: { projects: SideProject[] }) {
 
   return (
     <div className="side-projects" data-reveal>
-      <p className="side-label">SIDE PROJECT</p>
+      {label && <p className="side-label">SIDE PROJECT</p>}
       <ul>
         {projects.map((project) => (
           <li key={project.title.en}>

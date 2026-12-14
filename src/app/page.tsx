@@ -10,7 +10,7 @@ import { Sponsors } from "@/components/Sponsors";
 import { StageNav } from "@/components/StageNav";
 import { SiteHeader } from "@/components/SiteHeader";
 import { T } from "@/components/T";
-import { contact, profileIntro, sideProjects, stages } from "@/content";
+import { contact, profileIntro, sideProjects, sideProjectsIntro, stages } from "@/content";
 import { getPosts } from "@/lib/writings";
 
 const navItems = [
@@ -167,7 +167,15 @@ export default function Home() {
         {sideProjects.length > 0 && (
           <section id="side-projects" className="stage stage-side">
             <div className="stage-inner side-inner">
-              <SideProjects projects={sideProjects} />
+              <div className="side-intro">
+                <p className="eyebrow" data-reveal>
+                  <span className="eyebrow-stage">SIDE PROJECT</span>
+                </p>
+                <h2 className="contact-headline side-headline" data-reveal>
+                  <T t={sideProjectsIntro.headline} />
+                </h2>
+              </div>
+              <SideProjects projects={sideProjects} label={false} />
             </div>
           </section>
         )}
