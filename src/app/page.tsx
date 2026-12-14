@@ -16,6 +16,9 @@ import { getPosts } from "@/lib/writings";
 const navItems = [
   { id: profileIntro.id, label: profileIntro.nav, title: { ko: "소개", en: "About" } },
   ...stages.map(({ id, nav, title }) => ({ id, label: nav, title })),
+  ...(sideProjects.length > 0
+    ? [{ id: "side-projects", label: "SIDE PROJECT", title: { ko: "사이드 프로젝트", en: "Side projects" } }]
+    : []),
   { id: contact.id, label: contact.nav, title: { ko: "다음 스테이지 · 연락하기", en: "Next stage · Contact" } },
 ];
 
