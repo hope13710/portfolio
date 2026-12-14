@@ -8,7 +8,7 @@ import type { L } from "@/content";
 
 type Item = { id: string; label: string; title: L };
 
-/** Right-edge stage indicator. Also marks each section `data-active` once it is reached, which triggers its reveal. */
+/** Stage indicator: a segmented bar under the header. Also marks each section `data-active` once it is reached, which triggers its reveal. */
 export function StageNav({ items }: { items: Item[] }) {
   const [active, setActive] = useState(0);
   const sheet = useRef<HTMLDialogElement>(null);

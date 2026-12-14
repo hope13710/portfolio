@@ -91,7 +91,8 @@ a {
   display: grid;
   place-items: center;
   /* Extra room on the right keeps the stage indicator clear of the content. */
-  padding: calc(var(--header-h) + 24px) max(var(--gutter), 150px) 56px var(--gutter);
+  /* The progress bar sits under the header, so the top leaves room for both. */
+  padding: calc(var(--header-h) + 40px) var(--gutter) 56px;
 }
 
 .stage-title,
@@ -195,67 +196,94 @@ a {
 }
 
 /* ───────── Stage indicator ───────── */
+/* A thin segmented bar right under the header, on the same frosted background; passed stages and the
+   current one fill in with the accent colour. On larger screens "5 / 6" sits at its end. */
 .stage-nav {
   position: fixed;
-  right: clamp(12px, 2.2vw, 32px);
-  top: 50%;
-  transform: translateY(-50%);
+  top: var(--header-h);
+  left: 0;
+  right: 0;
   z-index: 15;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 var(--gutter);
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 .stage-nav > ol {
+  flex: 1;
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 14px;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
 }
 
+/* Each segment jumps to its stage; the padding gives it a taller target than the thin bar it shows. */
 .stage-nav > ol a {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 10px;
+  position: relative;
+  display: block;
+  padding: 8px 2px;
   text-decoration: none;
   color: var(--faint);
 }
 
-.stage-nav-label {
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  opacity: 0;
-  transform: translateX(6px);
-  transition: opacity 0.25s ease, transform 0.25s ease;
-}
-
 .stage-nav-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 999px;
+  display: block;
+  width: 100%;
+  height: 3px;
+  border-radius: 2px;
   background: currentColor;
-  opacity: 0.5;
-  transition: all 0.25s ease;
+  color: var(--fg);
+  opacity: 0.28;
+  transition: opacity 0.25s ease, color 0.25s ease;
 }
 
-.stage-nav > ol a:hover .stage-nav-label,
-.stage-nav > ol a[aria-current] .stage-nav-label {
+.stage-nav li:has(~ li a[aria-current]) .stage-nav-dot,
+.stage-nav > ol a[aria-current] .stage-nav-dot {
+  color: var(--accent);
+  opacity: 1;
+}
+
+.stage-nav > ol a:hover .stage-nav-dot {
+  opacity: 0.6;
+}
+
+/* A segment's name shows under it while the pointer is on it. */
+.stage-nav-label {
+  position: absolute;
+  top: 100%;
+  left: 2px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(-4px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.stage-nav > ol a:hover .stage-nav-label {
   opacity: 1;
   transform: none;
 }
 
-.stage-nav > ol a[aria-current] {
-  color: var(--accent);
-}
-
-.stage-nav > ol a[aria-current] .stage-nav-dot {
-  height: 22px;
-  opacity: 1;
+.stage-nav > ol li:last-child .stage-nav-label {
+  left: auto;
+  right: 2px;
 }
 
 .stage-nav-count {
-  display: block;
-  margin: 14px 0 0 auto;
+  flex: none;
   padding: 0;
   border: 0;
   background: none;
@@ -264,7 +292,6 @@ a {
   font-size: 12px;
   letter-spacing: 0.04em;
   color: var(--faint);
-  text-align: right;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
@@ -283,7 +310,7 @@ a {
   color: var(--fg);
 }
 
-/* Stage list: a sheet that rises from the bottom on phones and sits by the indicator on larger screens. */
+/* Stage list: a sheet that rises from the bottom on phones and drops from the counter on larger screens. */
 .stage-sheet {
   width: 100%;
   max-width: none;
@@ -303,9 +330,8 @@ a {
 
 .stage-sheet-panel {
   position: fixed;
-  right: clamp(12px, 2.2vw, 32px);
-  top: 50%;
-  transform: translateY(-50%);
+  right: var(--gutter);
+  top: calc(var(--header-h) + 28px);
   width: min(340px, calc(100vw - 24px));
   padding: 14px 10px 10px;
   border: 1px solid var(--line);
@@ -320,7 +346,7 @@ a {
 @keyframes stage-sheet-in {
   from {
     opacity: 0;
-    transform: translateY(calc(-50% + 8px));
+    transform: translateY(-6px);
   }
 }
 
@@ -1530,19 +1556,8 @@ html.js .stage[data-active] [data-reveal] {
   }
 }
 
-/* Below this width the stage names would run into the images; keep just the dots. */
-@media (max-width: 1535px) {
-  .stage-nav-label {
-    display: none;
-  }
-}
-
 /* ───────── Small laptop / tablet landscape ───────── */
 @media (max-width: 1200px) {
-  .stage {
-    padding-right: calc(var(--gutter) + 24px);
-  }
-
   .stage-inner {
     grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
   }
@@ -1592,32 +1607,14 @@ html.js .stage[data-active] [data-reveal] {
     justify-self: start;
   }
 
-  /* On phones the indicator is a thin segmented bar right under the header, on the same frosted background. */
-  .stage-nav {
-    top: var(--header-h);
-    left: 0;
-    right: 0;
-    transform: none;
-    padding: 0 var(--gutter);
-    background: color-mix(in srgb, var(--bg) 80%, transparent);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-  }
-
-  .stage-nav > ol {
-    grid-auto-flow: column;
-    grid-auto-columns: 1fr;
-    gap: 0;
-  }
-
-  /* Each segment jumps to its stage; the padding gives it a taller tap area than the thin bar it shows. */
+  /* On phones the bar hugs the header with a taller tap area below it; segments are the way to move,
+     so the counter, its list and the hover names are not needed. */
   .stage-nav > ol a {
-    display: block;
     padding: 2px 2px 14px;
   }
 
-  /* Segments are the way to move between stages on phones, so the counter and its list are not needed. */
-  .stage-nav-count {
+  .stage-nav-count,
+  .stage-nav-label {
     display: none;
   }
 
@@ -1637,23 +1634,6 @@ html.js .stage[data-active] [data-reveal] {
       transform: translateY(24px);
       opacity: 0;
     }
-  }
-
-  /* Stages already passed and the current one fill in with the accent colour. */
-  .stage-nav-dot,
-  .stage-nav > ol a[aria-current] .stage-nav-dot {
-    display: block;
-    width: 100%;
-    height: 3px;
-    border-radius: 2px;
-    color: var(--fg);
-    opacity: 0.28;
-  }
-
-  .stage-nav li:has(~ li a[aria-current]) .stage-nav-dot,
-  .stage-nav > ol a[aria-current] .stage-nav-dot {
-    color: var(--accent);
-    opacity: 1;
   }
 
   .eyebrow {
@@ -4199,19 +4179,6 @@ input[type="date"].ad-prop-input::-webkit-date-and-time-value {
 .post-carousel-btn::after,
 .icon-btn::after {
   inset: -7px -4px;
-}
-
-/* Desktop stage dots: as tall as the 14px gaps allow. */
-@media (min-width: 901px) {
-  .stage-nav > ol a {
-    position: relative;
-  }
-
-  .stage-nav > ol a::after {
-    content: "";
-    position: absolute;
-    inset: -7px -10px;
-  }
 }
 
 /* ───────── Search: under the title of the list, at the foot of each post ───────── */
