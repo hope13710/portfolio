@@ -53,6 +53,11 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+/* While a popup is open, only the popup scrolls; the page behind it stays where it is. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
 body {
   margin: 0;
   background: var(--bg);
@@ -1111,6 +1116,7 @@ html[data-lang="en"] .intro-body {
 }
 
 .side-sheet-panel {
+  overscroll-behavior: contain;
   position: fixed;
   left: 50%;
   top: 50%;

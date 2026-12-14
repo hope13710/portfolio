@@ -141,6 +141,8 @@ function useOneStagePerGesture(items: Item[]) {
 
     const onWheel = (event: WheelEvent) => {
       if (event.ctrlKey || Math.abs(event.deltaY) < Math.abs(event.deltaX)) return;
+      // While a popup is open the wheel belongs to the popup, not to the page behind it.
+      if (document.querySelector("dialog[open]")) return;
       const dir = Math.sign(event.deltaY);
       if (!dir) return;
 
