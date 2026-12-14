@@ -997,100 +997,12 @@ html[data-lang="en"] .intro-body {
   color: var(--faint);
 }
 
-/* Side projects on their own screen: one card each, picture on top, the card opens the details. */
 .side-inner {
   grid-template-columns: minmax(0, 1fr);
 }
 
-.side-projects-cards {
+.side-inner > .side-projects {
   margin-top: 0;
-}
-
-.side-projects > ul.side-cards {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  border-top: 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(20px, 3vw, 40px);
-}
-
-.side-projects > ul.side-cards > li {
-  border-bottom: 0;
-}
-
-.side-card {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 0 0 16px;
-  border: 0;
-  border-bottom: 1px solid var(--line);
-  background: none;
-  color: inherit;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-
-.side-card-picture {
-  display: block;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  margin-bottom: 8px;
-  background: var(--surface);
-}
-
-.side-card-picture img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.4s ease;
-}
-
-.side-card:hover .side-card-picture img {
-  transform: scale(1.02);
-}
-
-.side-card-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.side-card .side-name {
-  font-size: 20px;
-}
-
-.side-card-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: auto;
-}
-
-.side-card .side-facts {
-  white-space: normal;
-}
-
-.side-card:hover :is(.side-name, .side-more) {
-  color: var(--accent);
-}
-
-@media (max-width: 900px) {
-  .side-projects > ul.side-cards {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
-  }
-
-  .side-card {
-    gap: 6px;
-  }
 }
 
 .side-projects > ul {

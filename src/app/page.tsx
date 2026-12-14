@@ -167,7 +167,7 @@ export default function Home() {
         {sideProjects.length > 0 && (
           <section id="side-projects" className="stage stage-side">
             <div className="stage-inner side-inner">
-              <SideProjects projects={sideProjects} variant="cards" />
+              <SideProjects projects={sideProjects} />
             </div>
           </section>
         )}
