@@ -195,13 +195,6 @@ a {
   stroke-linecap: round;
 }
 
-/* On the portfolio the header and the progress bar line up with the stages' content (at most 1240px
-   wide, centred), so the three left edges and the three right edges match on wide screens too. */
-body:has(.stage) .site-header,
-.stage-nav {
-  padding-inline: max(var(--gutter), calc((100% - 1240px) / 2));
-}
-
 /* ───────── Stage indicator ───────── */
 /* A thin segmented bar right under the header, on the same frosted background; passed stages and the
    current one fill in with the accent colour. On larger screens "5 / 6" sits at its end. */
@@ -214,6 +207,7 @@ body:has(.stage) .site-header,
   display: flex;
   align-items: center;
   gap: 16px;
+  padding: 0 var(--gutter);
   background: color-mix(in srgb, var(--bg) 80%, transparent);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
