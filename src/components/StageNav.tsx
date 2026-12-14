@@ -42,6 +42,7 @@ export function StageNav({ items }: { items: Item[] }) {
     return () => observer.disconnect();
   }, [items]);
 
+  useKeepPlaceOnReload();
   useOneStagePerGesture(items);
 
   return (
@@ -118,6 +119,36 @@ export function StageNav({ items }: { items: Item[] }) {
       </dialog>
     </nav>
   );
+}
+
+const PLACE_KEY = "portfolio-scroll";
+
+/**
+ * A reload comes back to the same place. Some browsers (Safari in particular) lose the position on
+ * snapping, full-screen pages and start again at the top, so the position is kept for the tab
+ * and put back once on a reload. A link with #stage-… still wins.
+ */
+function useKeepPlaceOnReload() {
+  useEffect(() => {
+    const save = () => {
+      try {
+        sessionStorage.setItem(PLACE_KEY, String(Math.round(window.scrollY)));
+      } catch {}
+    };
+
+    let saved: string | null = null;
+    try {
+      saved = sessionStorage.getItem(PLACE_KEY);
+    } catch {}
+    const navigation = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+    if (saved !== null && navigation?.type === "reload" && !window.location.hash) {
+      const top = Number(saved);
+      if (top > 0 && Math.abs(window.scrollY - top) > 2) window.scrollTo({ top, behavior: "instant" });
+    }
+
+    window.addEventListener("pagehide", save);
+    return () => window.removeEventListener("pagehide", save);
+  }, []);
 }
 
 /**
