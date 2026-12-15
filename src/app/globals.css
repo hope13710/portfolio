@@ -2567,9 +2567,9 @@ html:has(.admin-page) {
   background: var(--accent-soft);
 }
 
-/* A post without a picture keeps the space, so titles still line up, but shows nothing there. */
-.admin-thumb.is-empty {
-  background: none;
+/* A post without a picture has no tile: its title starts at the left edge. */
+.admin-list li > .admin-row-main.no-thumb {
+  grid-template-columns: minmax(0, 1fr) auto;
 }
 
 .admin-thumb img {
@@ -2724,6 +2724,14 @@ html:has(.admin-page) {
     grid-column: 2;
     justify-self: start;
     margin-top: -2px;
+  }
+
+  .admin-list li > .admin-row-main.no-thumb {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admin-row-main.no-thumb .admin-badge {
+    grid-column: 1;
   }
 
   .admin-login form {

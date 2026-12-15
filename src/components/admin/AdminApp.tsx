@@ -479,14 +479,14 @@ function PostList({
         <ul>
           {shown.map((row) => (
             <li key={row.file}>
-              <button type="button" className="admin-row-main" onClick={() => onOpen(row)}>
-                <span className={row.cover ? "admin-thumb" : "admin-thumb is-empty"} aria-hidden="true">
-                  {row.cover && (
-                    // A picture that fails to load (not deployed yet, or gone) leaves the plain tile.
-                    // eslint-disable-next-line @next/next/no-img-element
+              <button type="button" className={`admin-row-main${row.cover ? "" : " no-thumb"}`} onClick={() => onOpen(row)}>
+                {row.cover && (
+                  <span className="admin-thumb" aria-hidden="true">
+                    {/* A picture that fails to load (not deployed yet, or gone) leaves the plain tile. */}
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={imageUrl(row.cover)} alt="" loading="lazy" onError={(e) => (e.currentTarget.style.visibility = "hidden")} />
-                  )}
-                </span>
+                  </span>
+                )}
                 <span className="admin-row-text">
                   <span className="admin-list-title">{row.title}</span>
                   {row.summary && <span className="admin-list-summary">{row.summary}</span>}
