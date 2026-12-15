@@ -53,6 +53,10 @@ export function SideProjects({ projects, label = true }: { projects: SideProject
             </button>
           </li>
         ))}
+        <li className="side-next">
+          <span className="side-next-dots" aria-hidden="true" />
+          <T t={{ ko: "계속 실험하고 있어요", en: "Still experimenting" }} />
+        </li>
       </ul>
 
       <dialog

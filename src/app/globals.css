@@ -1123,6 +1123,26 @@ html[data-lang="en"] .intro-body {
   color: var(--accent);
 }
 
+/* A quiet last line: the list goes on. Three dots sit down the year column, under the years. */
+.side-projects > ul > li.side-next {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 20px;
+  padding: 14px 0;
+  border-bottom: 0;
+  font-size: 14px;
+  color: var(--faint);
+}
+
+.side-next-dots {
+  justify-self: start;
+  width: 3px;
+  height: 21px;
+  margin-left: 2px;
+  background: radial-gradient(circle, currentColor 1.5px, transparent 1.6px) 0 0 / 3px 7px repeat-y;
+}
+
 /* The project card: a centred panel on large screens, a sheet from the bottom on phones. */
 .side-sheet {
   width: 100%;
@@ -1266,6 +1286,10 @@ html[data-lang="en"] .intro-body {
   .side-more {
     grid-row: 1;
     grid-column: 3;
+  }
+
+  .side-projects > ul > li.side-next {
+    grid-template-columns: 4ch minmax(0, 1fr);
   }
 
   .side-sheet-panel {
