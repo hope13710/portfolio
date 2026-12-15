@@ -2567,6 +2567,11 @@ html:has(.admin-page) {
   background: var(--accent-soft);
 }
 
+/* A post without a picture keeps the space, so titles still line up, but shows nothing there. */
+.admin-thumb.is-empty {
+  background: none;
+}
+
 .admin-thumb img {
   display: block;
   width: 100%;

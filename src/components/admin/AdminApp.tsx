@@ -480,7 +480,7 @@ function PostList({
           {shown.map((row) => (
             <li key={row.file}>
               <button type="button" className="admin-row-main" onClick={() => onOpen(row)}>
-                <span className="admin-thumb" aria-hidden="true">
+                <span className={row.cover ? "admin-thumb" : "admin-thumb is-empty"} aria-hidden="true">
                   {row.cover && (
                     // A picture that fails to load (not deployed yet, or gone) leaves the plain tile.
                     // eslint-disable-next-line @next/next/no-img-element
