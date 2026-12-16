@@ -2054,12 +2054,6 @@ html.js .stage[data-active] [data-reveal] {
   html {
     scroll-snap-type: none;
   }
-
-  /* Pages can now rest mid-stage, so text sits under the header: let less of it show through. */
-  .site-header,
-  .stage-nav {
-    background: color-mix(in srgb, var(--bg) 94%, transparent);
-  }
 }
 
 /* The writings pages scroll freely: no stage snapping. */
