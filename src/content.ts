@@ -99,6 +99,23 @@ export const profileIntro = {
       en: "Even as AI takes over more of what we do, I believe some things won’t change: the urge to root for someone, and to share culture and good times with people we like. Over the next decade, I envision building infrastructure for artists worldwide, where tech meets entertainment.",
     },
   ],
+  /** Results at a glance, under the intro. */
+  proofs: [
+    {
+      value: { ko: "주요 기관 대회 수상", en: "Awards from leading institutions" },
+      detail: {
+        ko: "창업진흥원, 한국경제신문, 현대해상, 과학기술사업화진흥원 등",
+        en: "Including KISED, the Korea Economic Daily, Hyundai Marine & Fire and COMPA",
+      },
+    },
+    {
+      value: { ko: "서비스 유료화", en: "Shipped a paid product" },
+      detail: {
+        ko: "아이디어부터 개발, 수익화까지. 전 사이클 경험",
+        en: "From idea to build to revenue, end to end",
+      },
+    },
+  ],
   photo: {
     src: profile,
     alt: { ko: "강주영 프로필 사진", en: "Portrait of Juyeong Kang" },

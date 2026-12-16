@@ -59,6 +59,18 @@ export default function Home() {
                   </p>
                 ))}
               </div>
+              <ul className="proofs" data-reveal>
+                {profileIntro.proofs.map((proof) => (
+                  <li key={proof.value.en}>
+                    <strong className="proof-value">
+                      <T t={proof.value} />
+                    </strong>
+                    <span className="proof-detail">
+                      <T t={proof.detail} />
+                    </span>
+                  </li>
+                ))}
+              </ul>
             </div>
 
             <figure className="stage-media media-intro" data-reveal>
