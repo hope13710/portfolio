@@ -301,8 +301,8 @@ export const stages: Stage[] = [
   title: { ko: "고래코리안", en: "Gorae Korean" },
   role: { ko: "공동창업자", en: "Co-founder" },
   summary: {
-    ko: "한국의 한부모 가정과 해외 학습자를 잇는 실용 한국어 회화 플랫폼",
-    en: "A platform where single mothers in Korea teach conversational Korean to learners worldwide",
+    ko: "재택근무가 필요한 분들이 선생님이 되어, K-\u2060POP·K-\u2060드라마·여행 등을 주제로 해외 학습자에게 한국어 회화를 가르치는 플랫폼",
+    en: "A platform where people who need to work from home teach conversational Korean to learners worldwide, through K-pop, K-dramas, travel and more",
   },
   highlights: [
     {
