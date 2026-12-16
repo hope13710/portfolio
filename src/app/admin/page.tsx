@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 /** Private writing admin. The page itself is public, but does nothing without a GitHub token for this repository. */
 export default function AdminPage() {
   return (
-    <main className="admin-page">
+    <main id="main" tabIndex={-1} className="admin-page">
       <AdminApp />
     </main>
   );

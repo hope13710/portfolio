@@ -31,7 +31,7 @@ export default function Home() {
 
       <StageNav items={navItems} />
 
-      <main>
+      <main id="main" tabIndex={-1}>
         <section id={profileIntro.id} className="stage stage-intro">
           <div className="stage-inner">
             <div className="stage-text">

@@ -8,7 +8,7 @@ export default function NotFound() {
   return (
     <>
       <SiteHeader brandHref="/" writings />
-      <main className="writing-page">
+      <main id="main" tabIndex={-1} className="writing-page">
         <div className="writing-wrap not-found">
           <p className="eyebrow">
             <span className="eyebrow-stage">404</span>

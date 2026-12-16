@@ -25,7 +25,7 @@ export default function WritingsPage() {
   return (
     <>
       <SiteHeader brandHref="/" writings={false} />
-      <main className="writing-page">
+      <main id="main" tabIndex={-1} className="writing-page">
         <div className="writing-wrap">
           <p className="eyebrow">
             <span className="eyebrow-stage">WRITING</span>

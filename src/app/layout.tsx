@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./globals.css";
+import { T } from "@/components/T";
 
 // Link previews (KakaoTalk, Slack, LinkedIn …) need absolute URLs. The deploy workflow sets
 // NEXT_PUBLIC_SITE_URL for GitHub Pages; Vercel provides its production domain automatically.
@@ -48,7 +49,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
       </head>
-      <body>{children}</body>
+      <body>
+        {/* For keyboard users: the first Tab offers a jump past the header, straight to the page's content. */}
+        <a className="skip-link" href="#main">
+          <T t={{ ko: "본문으로 건너뛰기", en: "Skip to content" }} />
+        </a>
+        {children}
+      </body>
     </html>
   );
 }

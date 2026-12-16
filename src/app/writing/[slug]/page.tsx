@@ -63,7 +63,7 @@ export default async function PostPage({ params }: Props) {
   return (
     <>
       <SiteHeader brandHref="/" writings />
-      <main className="writing-page">
+      <main id="main" tabIndex={-1} className="writing-page">
         <article className="writing-wrap" lang={post.lang}>
           <p className="writing-back writing-back-top">
             <Link href="/writing/">
