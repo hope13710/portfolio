@@ -2049,6 +2049,19 @@ html.js .stage[data-active] [data-reveal] {
   color: var(--accent);
 }
 
+/* On phones the stages scroll freely, like any page: no snapping one stage at a time. */
+@media (max-width: 900px) {
+  html {
+    scroll-snap-type: none;
+  }
+
+  /* Pages can now rest mid-stage, so text sits under the header: let less of it show through. */
+  .site-header,
+  .stage-nav {
+    background: color-mix(in srgb, var(--bg) 94%, transparent);
+  }
+}
+
 /* The writings pages scroll freely: no stage snapping. */
 html:has(.writing-page) {
   scroll-snap-type: none;
