@@ -32,14 +32,29 @@ export function StageNav({ items }: { items: Item[] }) {
       (entries) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
-          entry.target.setAttribute("data-active", "");
           setActive(sections.indexOf(entry.target as HTMLElement));
         }
       },
       { rootMargin: "-45% 0px -45% 0px" },
     );
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    // The reveal starts as soon as a section comes into view, not when it reaches the middle:
+    // on phones the page scrolls freely, and the top of the next stage would otherwise sit there empty.
+    const reveal = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) entry.target.setAttribute("data-active", "");
+        }
+      },
+      { rootMargin: "0px 0px -15% 0px" },
+    );
+    sections.forEach((section) => {
+      observer.observe(section);
+      reveal.observe(section);
+    });
+    return () => {
+      observer.disconnect();
+      reveal.disconnect();
+    };
   }, [items]);
 
   useKeepPlaceOnReload();
