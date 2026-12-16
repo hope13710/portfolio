@@ -4,7 +4,7 @@
   --surface: #ffffff;
   --fg: #111113;
   --muted: #62626b;
-  --faint: #8d8d96;
+  --faint: #6f6f78;
   --line: rgba(17, 17, 19, 0.12);
   --quote-bar: #d6d6db;
   --accent: #6a4cf5;
@@ -25,7 +25,7 @@ html[data-theme="dark"] {
   --surface: #17171a;
   --fg: #f1f1f3;
   --muted: #a3a3ad;
-  --faint: #74747e;
+  --faint: #82828c;
   --line: rgba(255, 255, 255, 0.12);
   --quote-bar: #3a3a41;
   --accent: #a593ff;
