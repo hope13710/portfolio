@@ -27,6 +27,11 @@ export default function WritingsPage() {
       <SiteHeader brandHref="/" writings={false} />
       <main className="writing-page">
         <div className="writing-wrap">
+          <p className="writing-back writing-back-top">
+            <Link href="/">
+              ← <T t={{ ko: "포트폴리오", en: "Portfolio" }} />
+            </Link>
+          </p>
           <p className="eyebrow">
             <span className="eyebrow-stage">WRITING</span>
           </p>
