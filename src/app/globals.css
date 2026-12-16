@@ -2055,8 +2055,8 @@ html.js .stage[data-active] [data-reveal] {
     scroll-snap-type: none;
   }
 
-  /* With free scrolling, the side projects need not fill a whole screen: they end where the list ends. */
-  .stage.stage-side {
+  /* With free scrolling, a stage need not fill a whole screen: each ends where its content ends. */
+  .stage {
     min-height: 0;
   }
 }
