@@ -196,8 +196,8 @@ a {
 }
 
 /* ───────── Stage indicator ───────── */
-/* A thin segmented bar right under the header, on the same frosted background; passed stages and the
-   current one fill in with the accent colour. On larger screens "5 / 6" sits at its end. */
+/* A thin progress line right under the header, on the same frosted background. On larger screens
+   "5 / 6" sits at its end. */
 .stage-nav {
   position: fixed;
   top: var(--header-h);
@@ -213,81 +213,28 @@ a {
   -webkit-backdrop-filter: blur(10px);
 }
 
-.stage-nav > ol {
+/* One thin line that fills with the accent colour as the page scrolls, in step with the scroll itself. */
+.stage-nav-track {
   flex: 1;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 1fr;
-}
-
-/* Each segment jumps to its stage; the padding gives it a taller target than the thin bar it shows. */
-.stage-nav > ol a {
   position: relative;
-  display: block;
-  padding: 8px 2px;
-  text-decoration: none;
-  color: var(--faint);
-}
-
-.stage-nav-dot {
-  display: block;
-  width: 100%;
   height: 3px;
+  margin: 8px 2px;
+  overflow: hidden;
   border-radius: 2px;
-  background: currentColor;
-  color: var(--fg);
-  opacity: 0.28;
-  transition: opacity 0.25s ease, color 0.25s ease;
+  background: color-mix(in srgb, var(--fg) 28%, transparent);
 }
 
-.stage-nav li:has(~ li a[aria-current]) .stage-nav-dot,
-.stage-nav > ol a[aria-current] .stage-nav-dot {
-  color: var(--accent);
-  opacity: 1;
-}
-
-.stage-nav > ol a:hover .stage-nav-dot {
-  opacity: 0.6;
-}
-
-/* A segment's name shows under it while the pointer is on it. */
-.stage-nav-label {
+.stage-nav-fill {
   position: absolute;
-  top: 100%;
-  left: 2px;
-  padding: 4px 8px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  color: var(--muted);
-  white-space: nowrap;
-  opacity: 0;
-  transform: translateY(-4px);
-  pointer-events: none;
-  transition: opacity 0.2s ease, transform 0.2s ease;
-}
-
-.stage-nav > ol a:hover .stage-nav-label {
-  opacity: 1;
-  transform: none;
-}
-
-.stage-nav > ol li:last-child .stage-nav-label {
-  left: auto;
-  right: 2px;
+  inset: 0;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(var(--progress, 0));
 }
 
 .stage-nav-count {
   flex: none;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
+  margin: 0;
   font-family: var(--mono);
   font-size: 12px;
   letter-spacing: 0.04em;
@@ -306,65 +253,7 @@ a {
   font-style: normal;
 }
 
-.stage-nav-count:hover {
-  color: var(--fg);
-}
-
-/* Stage list: a sheet that rises from the bottom on phones and drops from the counter on larger screens. */
-.stage-sheet {
-  width: 100%;
-  max-width: none;
-  height: 100dvh;
-  max-height: none;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--fg);
-}
-
-.stage-sheet::backdrop {
-  background: rgba(8, 8, 10, 0.4);
-  backdrop-filter: blur(3px);
-}
-
-.stage-sheet-panel {
-  position: fixed;
-  right: var(--gutter);
-  top: calc(var(--header-h) + 28px);
-  width: min(340px, calc(100vw - 24px));
-  padding: 14px 10px 10px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  box-shadow: var(--shadow);
-}
-
-.stage-sheet[open] .stage-sheet-panel {
-  animation: stage-sheet-in 0.22s ease-out;
-}
-
-@keyframes stage-sheet-in {
-  from {
-    opacity: 0;
-    transform: translateY(-6px);
-  }
-}
-
-.stage-sheet-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 4px 8px 10px;
-}
-
-.stage-sheet-head p {
-  margin: 0;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  color: var(--faint);
-}
-
+/* Close button of the side project card. */
 .stage-sheet-close {
   width: 34px;
   height: 34px;
@@ -383,37 +272,6 @@ a {
   stroke: currentColor;
   stroke-width: 1.8;
   stroke-linecap: round;
-}
-
-.stage-sheet ol {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.stage-sheet a {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  min-height: 48px;
-  padding: 0 10px;
-  border-top: 1px solid var(--line);
-  text-decoration: none;
-  color: var(--fg);
-  font-size: 16px;
-  font-weight: 600;
-}
-
-.stage-sheet li:first-child a {
-  border-top: 0;
-}
-
-.stage-sheet a:hover {
-  color: var(--muted);
-}
-
-.stage-sheet a[aria-current] {
-  color: var(--fg);
 }
 
 /* ───────── Shared stage typography ───────── */
@@ -1615,33 +1473,13 @@ html.js .stage[data-active] [data-reveal] {
     justify-self: start;
   }
 
-  /* On phones the bar hugs the header with a taller tap area below it; segments are the way to move,
-     so the counter, its list and the hover names are not needed. */
-  .stage-nav > ol a {
-    padding: 2px 2px 14px;
+  /* On phones the line hugs the header and the counter is left out. */
+  .stage-nav-track {
+    margin: 2px 2px 14px;
   }
 
-  .stage-nav-count,
-  .stage-nav-label {
+  .stage-nav-count {
     display: none;
-  }
-
-  .stage-sheet-panel {
-    left: 0;
-    right: 0;
-    top: auto;
-    bottom: 0;
-    transform: none;
-    width: 100%;
-    padding: 16px 12px calc(14px + env(safe-area-inset-bottom));
-    border-bottom: 0;
-  }
-
-  @keyframes stage-sheet-in {
-    from {
-      transform: translateY(24px);
-      opacity: 0;
-    }
   }
 
   .eyebrow {

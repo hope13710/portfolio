@@ -2,24 +2,17 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import { T } from "@/components/T";
-import { useHtmlAttr } from "@/lib/html-attr";
 import type { L } from "@/content";
 
 type Item = { id: string; label: string; title: L };
 
-/** Stage indicator: a segmented bar under the header. Also marks each section `data-active` once it is reached, which triggers its reveal. */
+/**
+ * Stage indicator: a line under the header that fills as the page scrolls, with "2 / 6" at its end on
+ * larger screens. Also marks each section `data-active` once it comes into view, which triggers its reveal.
+ */
 export function StageNav({ items }: { items: Item[] }) {
   const [active, setActive] = useState(0);
-  const sheet = useRef<HTMLDialogElement>(null);
-  const ko = useHtmlAttr("lang", "ko") === "ko";
-
-  // Jump from the list: close it first, then move, so the scroll isn't blocked by the open dialog.
-  const goTo = (id: string) => {
-    sheet.current?.close();
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    document.getElementById(id)?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
-  };
+  const track = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const sections = items
@@ -57,82 +50,44 @@ export function StageNav({ items }: { items: Item[] }) {
     };
   }, [items]);
 
+  // The line shows how much of the page has been seen: the bottom of the screen against the page's
+  // height, so it starts partly filled (the first screen) and is full at the very end.
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const root = document.documentElement;
+      const seen = (window.scrollY + window.innerHeight) / root.scrollHeight;
+      track.current?.style.setProperty("--progress", String(Math.min(1, Math.max(0, seen))));
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, []);
+
   useKeepPlaceOnReload();
   useOneStagePerGesture(items);
 
+  // Purely a visual guide: the stages are headings, so screen readers move by those instead.
   return (
-    <nav className="stage-nav" aria-label={ko ? "목차" : "Contents"}>
-      <ol>
-        {items.map((item, i) => (
-          <li key={item.id}>
-            <a
-              href={`#${item.id}`}
-              aria-current={i === active ? "step" : undefined}
-              aria-label={item.label}
-              onClick={(event) => {
-                event.preventDefault();
-                goTo(item.id);
-              }}
-            >
-              <span className="stage-nav-label">
-                {item.label}
-              </span>
-              <span className="stage-nav-dot" aria-hidden="true" />
-            </a>
-          </li>
-        ))}
-      </ol>
-      {/* Where you are out of how many, e.g. "2 / 6"; tapping it opens the list of stages by name. */}
-      <button
-        type="button"
-        className="stage-nav-count"
-        aria-haspopup="dialog"
-        aria-label={`${active + 1} / ${items.length}`}
-        onClick={() => sheet.current?.showModal()}
-      >
+    <div className="stage-nav" aria-hidden="true">
+      <div className="stage-nav-track" ref={track}>
+        <span className="stage-nav-fill" />
+      </div>
+      <p className="stage-nav-count">
         <span>{active + 1}</span>
         <i>/</i>
         {items.length}
-      </button>
-
-      <dialog
-        ref={sheet}
-        className="stage-sheet"
-        aria-label={ko ? "목차" : "Contents"}
-        onClick={(event) => {
-          if (event.target === event.currentTarget) sheet.current?.close();
-        }}
-      >
-        <div className="stage-sheet-panel">
-          <div className="stage-sheet-head">
-            <p>{ko ? "목차" : "CONTENTS"}</p>
-            <button type="button" className="stage-sheet-close" aria-label={ko ? "닫기" : "Close"} onClick={() => sheet.current?.close()}>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M6 6l12 12M18 6L6 18" />
-              </svg>
-            </button>
-          </div>
-          <ol>
-            {items.map((item, i) => (
-              <li key={item.id}>
-                <a
-                  href={`#${item.id}`}
-                  aria-current={i === active ? "step" : undefined}
-                  onClick={(event) => {
-                    event.preventDefault();
-                    goTo(item.id);
-                  }}
-                >
-                  <span className="stage-sheet-title">
-                    <T t={item.title} />
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </dialog>
-    </nav>
+      </p>
+    </div>
   );
 }
 
