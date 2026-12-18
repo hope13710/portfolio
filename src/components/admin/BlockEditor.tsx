@@ -6,8 +6,21 @@ import { BlockNoteView } from "@blocknote/ariakit";
 import { BlockNoteSchema, defaultBlockSpecs, filterSuggestionItems, insertOrUpdateBlockForSlashMenu } from "@blocknote/core";
 import { SuggestionMenu } from "@blocknote/core/extensions";
 import { ko } from "@blocknote/core/locales";
-import { SuggestionMenuController, createReactBlockSpec, getDefaultReactSlashMenuItems, useCreateBlockNote } from "@blocknote/react";
+import {
+  FormattingToolbar,
+  FormattingToolbarController,
+  SuggestionMenuController,
+  createReactBlockSpec,
+  getDefaultReactSlashMenuItems,
+  getFormattingToolbarItems,
+  useBlockNoteEditor,
+  useComponentsContext,
+  useCreateBlockNote,
+  useEditorState,
+} from "@blocknote/react";
 import { useEffect, useMemo, useRef, useState } from "react";
+
+import { ImageCrop } from "./ImageCrop";
 
 import { type Block, blocksToMarkdown, markdownToBlocks, parseCaptions } from "@/lib/blocks-markdown";
 import { useHtmlAttr } from "@/lib/html-attr";
@@ -24,6 +37,45 @@ import { CAROUSEL_RATIOS, clampRatio, ratioValue } from "@/lib/post-format";
 let resolveSrc: (src: string) => string = (s) => s;
 // Asks for more photos and uploads them (set by the editor; used by the carousel's "+").
 let pickPhotos: () => Promise<string[]> = async () => [];
+// Opens the crop window for an image block (set by the editor; used by the toolbar's crop button).
+let startCrop: (id: string, url: string) => void = () => {};
+
+/** "자르기" in the toolbar of a selected single picture (not a video, not a carousel). */
+function CropButton() {
+  const Components = useComponentsContext()!;
+  const editor = useBlockNoteEditor();
+  const block = useEditorState({
+    editor,
+    selector: ({ editor }) => {
+      if (!editor.isEditable) return undefined;
+      const blocks = editor.getSelection()?.blocks || [editor.getTextCursorPosition().block];
+      const b = blocks.length === 1 ? blocks[0] : undefined;
+      return b && b.type === "image" && (b.props as { url?: string }).url ? { id: b.id, url: (b.props as { url: string }).url } : undefined;
+    },
+  });
+  if (!block) return null;
+  return (
+    <Components.FormattingToolbar.Button
+      className="bn-button"
+      label="자르기"
+      mainTooltip="자르기"
+      icon={
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M6 2v14a2 2 0 0 0 2 2h14" />
+          <path d="M18 22V8a2 2 0 0 0-2-2H2" />
+        </svg>
+      }
+      onClick={() => startCrop(block.id, block.url)}
+    />
+  );
+}
+
+/** BlockNote's toolbar, with "자르기" right after "replace picture". */
+function Toolbar() {
+  const items = getFormattingToolbarItems();
+  const at = items.findIndex((item) => item.key === "replaceFileButton") + 1;
+  return <FormattingToolbar>{[...items.slice(0, at), <CropButton key="cropButton" />, ...items.slice(at)]}</FormattingToolbar>;
+}
 
 function embedSrc(url: string) {
   const yt = url.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/);
@@ -339,14 +391,31 @@ export default function BlockEditor({ value, onChange, resolve, upload, pickCaro
 
   useEffect(() => onReady(editor), [editor, onReady]);
 
+  // The picture being cropped; the cut part is uploaded as a new picture and replaces it in its block.
+  const [crop, setCrop] = useState<{ id: string; url: string } | null>(null);
+  startCrop = (id, url) => setCrop({ id, url });
+
   return (
     <BlockNoteView
       editor={editor}
       theme={theme}
       slashMenu={false}
+      formattingToolbar={false}
       className="block-editor"
       onChange={() => onChange(blocksToMarkdown(editor.document as unknown as Block[]))}
     >
+      <FormattingToolbarController formattingToolbar={Toolbar} />
+      {crop && (
+        <ImageCrop
+          src={resolveSrc(crop.url)}
+          onCancel={() => setCrop(null)}
+          onDone={async (file) => {
+            const url = await upload(file);
+            if (editor.getBlock(crop.id)) editor.updateBlock(crop.id, { props: { url } } as never);
+            setCrop(null);
+          }}
+        />
+      )}
       <SuggestionMenuController
         triggerCharacter="/"
         getItems={async (query) =>

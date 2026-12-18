@@ -3401,6 +3401,125 @@ html:has(.admin-page) {
   cursor: default;
 }
 
+/* Cropping a single picture in the editor: the photo on a dark screen, a box to move and resize. */
+.crop-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.72);
+  touch-action: none;
+}
+
+.crop-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: min(880px, 100%);
+  max-height: 100%;
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.crop-stage {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+
+.crop-frame {
+  position: relative;
+  max-width: 100%;
+  line-height: 0;
+  overflow: hidden;
+  user-select: none;
+}
+
+.crop-frame img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100dvh - 180px);
+  object-fit: contain;
+}
+
+.crop-box {
+  position: absolute;
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.55);
+  outline: 1px solid #fff;
+  cursor: move;
+}
+
+/* Thirds, to line things up. */
+.crop-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to right, transparent calc(33.33% - 0.5px), rgba(255, 255, 255, 0.5) calc(33.33% - 0.5px), rgba(255, 255, 255, 0.5) calc(33.33% + 0.5px), transparent calc(33.33% + 0.5px), transparent calc(66.66% - 0.5px), rgba(255, 255, 255, 0.5) calc(66.66% - 0.5px), rgba(255, 255, 255, 0.5) calc(66.66% + 0.5px), transparent calc(66.66% + 0.5px)),
+    linear-gradient(to bottom, transparent calc(33.33% - 0.5px), rgba(255, 255, 255, 0.5) calc(33.33% - 0.5px), rgba(255, 255, 255, 0.5) calc(33.33% + 0.5px), transparent calc(33.33% + 0.5px), transparent calc(66.66% - 0.5px), rgba(255, 255, 255, 0.5) calc(66.66% - 0.5px), rgba(255, 255, 255, 0.5) calc(66.66% + 0.5px), transparent calc(66.66% + 0.5px));
+}
+
+/* Corner handles: a visible bracket, with a larger invisible area for fingers. */
+.crop-handle {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 0 solid #fff;
+}
+
+.crop-handle::after {
+  content: "";
+  position: absolute;
+  inset: -12px;
+}
+
+.crop-nw { top: -3px; left: -3px; border-top-width: 3px; border-left-width: 3px; cursor: nwse-resize; }
+.crop-ne { top: -3px; right: -3px; border-top-width: 3px; border-right-width: 3px; cursor: nesw-resize; }
+.crop-sw { bottom: -3px; left: -3px; border-bottom-width: 3px; border-left-width: 3px; cursor: nesw-resize; }
+.crop-se { bottom: -3px; right: -3px; border-bottom-width: 3px; border-right-width: 3px; cursor: nwse-resize; }
+
+.crop-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.crop-ratios button {
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--fg);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.crop-ratios button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.crop-actions {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.crop-error {
+  margin: 0;
+  font-size: 13px;
+  color: #d33;
+}
+
 .carousel-thumbs {
   display: flex;
   gap: 8px;
