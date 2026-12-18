@@ -16,7 +16,7 @@ lang: ko
 
 ![](/writings/images/logo-sastra-robotics.png)
 
-![](/writings/images/go-global-interviews-mx9u82xdkk8.jpg)
+![](/writings/images/usa-ca-meetings-mxtn018f29s.jpg)
 
 Aronin은 Sastra Robotics의 창업자다. Sastra Robotics는 피지컬 AI로 터치스크린 기기를 직접 눌러 테스트하는 로봇을 만든다. 로봇이 카메라로 화면을 '보고', 사람이 손으로 하던 테스트 케이스를 대신 실행한다. 사람이 45분에서 1시간 걸리던 작업이 2분 안으로 줄어든다.
 
