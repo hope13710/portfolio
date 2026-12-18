@@ -91,12 +91,12 @@ export const profileIntro = {
   body: [
     { ko: "안녕하세요, 강주영입니다.", en: "Hi, I’m Juyeong Kang." },
     {
-      ko: "저는 인생을 ‘게임’으로, 사업을 ‘종합 예술’로 정의하고 있으며, AI와 엔터테인먼트에 관심이 있습니다.",
-      en: "I see life as a game, and business as the ultimate art form, where everything comes together. I’m drawn to AI and entertainment.",
+      ko: "저는 인생을 ‘게임’으로, 사업을 ‘종합 예술’로 정의합니다.",
+      en: "I see life as a game, and business as the ultimate art form, where everything comes together.",
     },
     {
-      ko: "AI가 많은 것을 대신하는 시대에도, 누군가를 좋아하고 응원하며, 공통의 문화와 즐거운 경험을 좋아하는 사람들과 함께 나누고자 하는 마음은 변하지 않는다고 믿습니다. 다음 10년을 바라보며, 기술과 엔터테인먼트가 만나는 지점에서 전 세계 아티스트의 인프라를 구축하는 비전을 그려보고 있습니다.",
-      en: "Even as AI takes over more of what we do, I believe some things won’t change: the urge to root for someone, and to share culture and good times with people we like. Over the next decade, I envision building infrastructure for artists worldwide, where tech meets entertainment.",
+      ko: "AI가 많은 것을 대신하는 시대에도, 누군가를 좋아하고 응원하며, 공통의 문화와 즐거운 경험을 좋아하는 사람들과 함께 나누고자 하는 마음은 변하지 않는다고 믿습니다. 그래서 다음 10년을 바라보며, 기술과 엔터테인먼트가 만나는 지점에서 전 세계 아티스트를 위한 인프라를 구축하는 비전을 그려보고 있습니다.",
+      en: "Even as AI takes over more of what we do, I believe some things won’t change: the urge to root for someone, and to share culture and good times with people we like. That’s why, over the next decade, I envision building infrastructure for artists worldwide, where tech meets entertainment.",
     },
   ],
   /** Results at a glance, under the intro. */
