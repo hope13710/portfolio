@@ -96,7 +96,7 @@ a {
 }
 
 .stage-title,
-.intro-headline,
+.intro-lead,
 .contact-headline {
   text-wrap: balance;
 }
@@ -722,9 +722,19 @@ html[data-theme="dark"] .sponsors img {
   color: var(--muted);
 }
 
-/* A quote block like Notion's: a light grey bar on the left, the words in plain text beside it. */
+/* The big line under the name: what I do, in my own words. */
+.intro-lead {
+  margin: 30px 0 0;
+  font-size: clamp(24px, 2.4vw, 32px);
+  line-height: 1.35;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  max-width: 22em;
+}
+
+/* A small quote block like Notion's under the lead: a light grey bar on the left, the words beside it. */
 .intro-quote {
-  margin: 34px 0 0;
+  margin: 20px 0 0;
   padding: 2px 0 2px 16px;
   border-left: 3px solid var(--quote-bar);
 }
@@ -734,8 +744,8 @@ html[data-theme="dark"] .sponsors img {
 }
 
 .intro-quote-cite {
-  margin-top: 6px;
-  font-size: 14px;
+  margin-top: 2px;
+  font-size: 13px;
   color: var(--muted);
 }
 
@@ -745,10 +755,8 @@ html[data-theme="dark"] .sponsors img {
 
 .intro-headline {
   margin: 0;
-  font-size: clamp(18px, 1.6vw, 21px);
+  font-size: 15px;
   line-height: 1.5;
-  font-weight: 500;
-  letter-spacing: -0.01em;
 }
 
 .intro-body {
@@ -1404,8 +1412,12 @@ html.js .stage[data-active] [data-reveal] {
     margin-top: 8px;
   }
 
+  .intro-lead {
+    margin-top: 20px;
+  }
+
   .intro-quote {
-    margin-top: 18px;
+    margin-top: 14px;
   }
 
 
@@ -1486,8 +1498,12 @@ html.js .stage[data-active] [data-reveal] {
     margin-bottom: 14px;
   }
 
-  .intro-quote {
+  .intro-lead {
     margin-top: 22px;
+  }
+
+  .intro-quote {
+    margin-top: 16px;
   }
 
   .stage-contact {
