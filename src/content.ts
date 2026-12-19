@@ -75,7 +75,8 @@ export type Stage = {
   /** Several inset pictures take turns in the same frame. */
   /** Without an inset, the main picture takes the full width of the media column. */
   /** Several main pictures become a slider the viewer flips through (arrows, dots or swipe). */
-  media: { main: Picture | Picture[]; inset?: Picture | Picture[] };
+  /** `thumbs` swaps the slider's dots for a row of small pictures below it, to pick one directly. */
+  media: { main: Picture | Picture[]; inset?: Picture | Picture[]; thumbs?: boolean };
 };
 
 export const profileIntro = {
@@ -128,7 +129,7 @@ export const profileIntro = {
   },
 };
 
-/** Enactus field photos: shown one after another in the small frame, and all together in the gallery. */
+/** Enactus field photos: after the three main pictures in the Enactus frame. */
 const enactusFieldPhotos: Picture[] = [
   {
     src: enactusGallery02,
@@ -273,8 +274,9 @@ export const stages: Stage[] = [
     { label: { ko: "해커톤 기사", en: "Hackathon coverage" }, href: "https://www.joongang.co.kr/article/25387687" },
     { label: { ko: "AI 교육 기사", en: "AI program coverage" }, href: "https://news.nate.com/view/20250923n02279" },
   ],
-  gallery: enactusFieldPhotos,
   media: {
+    // Every photo in one big frame, with a row of small ones below to pick from.
+    thumbs: true,
     main: [
       {
         src: enactusGallery01,
@@ -292,9 +294,8 @@ export const stages: Stage[] = [
         alt: { ko: "2025.03 인액터스 31기 — 신입회원 교육", en: "Mar 2025 · Enactus 31st cohort — new member training" },
         position: "50% 50%",
       },
+      ...enactusFieldPhotos,
     ],
-    // Every field photo in turn, in the same order as the gallery.
-    inset: enactusFieldPhotos,
   },
 },
 {

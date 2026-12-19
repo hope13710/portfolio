@@ -89,11 +89,23 @@ export function FrameCycle({ pictures, ...frameProps }: FrameProps & { pictures:
  * Pictures the viewer flips through in one frame: arrow buttons, dots, or a horizontal swipe.
  * A tap without a swipe still enlarges the current picture. A single picture renders as a plain Frame.
  */
-export function FrameSlider({ pictures, ...frameProps }: FrameProps & { pictures: Picture | Picture[] }) {
+export function FrameSlider({ pictures, thumbs, ...frameProps }: FrameProps & { pictures: Picture | Picture[]; thumbs?: boolean }) {
   const lang = useHtmlAttr("lang", "ko") as "ko" | "en";
   const list = Array.isArray(pictures) ? pictures : [pictures];
   const [shown, setShown] = useState(0);
   const swipe = useRef<{ x: number; y: number; moved: boolean } | null>(null);
+  const strip = useRef<HTMLDivElement>(null);
+
+  // Keep the chosen small picture in view in its row (scrolling the row only, never the page).
+  useEffect(() => {
+    const row = strip.current;
+    const item = row?.children[shown] as HTMLElement | undefined;
+    if (!row || !item) return;
+    const left = item.offsetLeft - row.offsetLeft;
+    if (left < row.scrollLeft) row.scrollTo({ left: left - 8, behavior: "smooth" });
+    else if (left + item.offsetWidth > row.scrollLeft + row.clientWidth)
+      row.scrollTo({ left: left + item.offsetWidth - row.clientWidth + 8, behavior: "smooth" });
+  }, [shown]);
 
   if (list.length === 1) return <Frame picture={list[0]} {...frameProps} />;
 
@@ -147,17 +159,33 @@ export function FrameSlider({ pictures, ...frameProps }: FrameProps & { pictures
           <path d="M9 5l7 7-7 7" />
         </svg>
       </button>
-      <div className="slider-dots">
-        {list.map((_, i) => (
-          <button
-            key={i}
-            type="button"
-            aria-label={labels.nth(i + 1)}
-            aria-current={i === shown ? "true" : undefined}
-            onClick={() => setShown(i)}
-          />
-        ))}
-      </div>
+      {thumbs ? (
+        <div className="slider-thumbs" ref={strip}>
+          {list.map((picture, i) => (
+            <button
+              key={i}
+              type="button"
+              aria-label={labels.nth(i + 1)}
+              aria-current={i === shown ? "true" : undefined}
+              onClick={() => setShown(i)}
+            >
+              <Image src={picture.src} alt="" fill sizes="88px" style={{ objectFit: "cover", objectPosition: picture.position ?? "50% 50%" }} />
+            </button>
+          ))}
+        </div>
+      ) : (
+        <div className="slider-dots">
+          {list.map((_, i) => (
+            <button
+              key={i}
+              type="button"
+              aria-label={labels.nth(i + 1)}
+              aria-current={i === shown ? "true" : undefined}
+              onClick={() => setShown(i)}
+            />
+          ))}
+        </div>
+      )}
     </div>
   );
 }
