@@ -230,7 +230,7 @@ export const stages: Stage[] = [
   title: { ko: "육군창업경진대회", en: "ROK Army Startup Competition" },
   role: { ko: "팀 Re:serve 대표", en: "Team lead · Re:serve" },
   summary: {
-    ko: "코딩 없이 평가를 설계하고, AI가 개인별 피드백 리포트와 조직의 의사결정 근거, 다음 교육 개선안까지 제안해 훈련 데이터를 자산화하는 교육평가 OS",
+    ko: "코딩 없이 평가를 설계하고, AI가 개인별 피드백 리포트와 조직의 의사결정 근거, 다음 교육 개선안까지 제안해 훈련 데이터를 자산화하는 교육·평가 OS",
     en: "A training assessment OS: design assessments without code, and AI turns the results into personal feedback reports, evidence for leaders’ decisions and suggestions for the next session, making training data an asset",
   },
   highlights: [
