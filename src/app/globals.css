@@ -833,7 +833,7 @@ html[data-lang="en"] .intro-body {
    (JourneyBand moves it; the scrollbar stays hidden). */
 .contact-marquee {
   grid-column: 1 / -1;
-  margin-top: clamp(36px, 7vh, 72px);
+  margin-top: clamp(32px, 5vh, 72px);
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
@@ -1202,6 +1202,40 @@ html[data-lang="en"] .intro-body {
   font-weight: 600;
 }
 
+/* What I believe: numbered lines, quieter than the vision above them. */
+.contact-beliefs {
+  margin-top: 28px;
+  max-width: 36em;
+}
+
+.contact-beliefs ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: belief;
+}
+
+.contact-beliefs li {
+  counter-increment: belief;
+  display: grid;
+  grid-template-columns: 2.2em 1fr;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--fg);
+}
+
+.contact-beliefs li + li {
+  margin-top: 4px;
+}
+
+.contact-beliefs li::before {
+  content: counter(belief, decimal-leading-zero);
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 25px;
+  color: var(--accent);
+}
+
 /* Who the invitation is for: a small label and chips in the same style as the stage roles. */
 .contact-audience {
   margin-top: 28px;
@@ -1431,6 +1465,34 @@ html.js .stage[data-active] [data-reveal] {
 
   .media-intro {
     width: min(340px, 100%);
+  }
+
+  /* NEXT STAGE holds the most text: tighten it so it still fits one short screen. */
+  .contact-body {
+    margin-top: 16px;
+    line-height: 1.55;
+  }
+
+  .contact-beliefs,
+  .contact-audience {
+    margin-top: 18px;
+  }
+
+  .contact-beliefs li {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .contact-beliefs li + li {
+    margin-top: 2px;
+  }
+
+  .contact-beliefs li::before {
+    line-height: 21px;
+  }
+
+  .contact-marquee {
+    margin-top: 20px;
   }
 }
 

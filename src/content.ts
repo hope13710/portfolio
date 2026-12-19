@@ -468,6 +468,19 @@ export const contact = {
       en: "I’m looking for passionate people to build the next ten years with.",
     },
   ],
+  /** What I believe, as short numbered statements between the vision and who I'd like to meet. */
+  beliefs: {
+    label: { ko: "믿는 것들", en: "What I believe" },
+    items: [
+      { ko: "모두가 크리에이터가 될 수 있지만, 모두가 스타가 될 수는 없다.", en: "Anyone can be a creator, but not everyone can be a star." },
+      {
+        ko: "아티스트는 점점 독립할 것이고, 기획사의 역할을 소프트웨어로 풀어내는 회사가 나올 것이다.",
+        en: "Artists will keep going independent, and someone will turn what agencies do into software.",
+      },
+      { ko: "아티스트의 성장도 데이터로 읽을 수 있다.", en: "An artist’s growth can be read in data, too." },
+      { ko: "AI 시대의 해자는 결국 사람과 커뮤니티다.", en: "In the age of AI, the moat is people and community." },
+    ],
+  },
   /** Who the invitation is for, shown as chips above the email button. */
   audience: {
     label: { ko: "이런 분과 이야기하고 싶습니다", en: "I’d love to hear from" },
