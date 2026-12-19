@@ -1690,64 +1690,6 @@ html.js .stage[data-active] [data-reveal] {
   background: #fff;
 }
 
-/* A row of small pictures under the main one (Enactus): tap one to show it. Scrolls sideways when it runs long. */
-.slider-thumbs {
-  display: flex;
-  gap: 8px;
-  margin-top: 10px;
-  padding: 2px;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.slider-thumbs::-webkit-scrollbar {
-  display: none;
-}
-
-.slider-thumbs button {
-  position: relative;
-  flex: none;
-  width: 72px;
-  aspect-ratio: 4 / 3;
-  padding: 0;
-  border: 0;
-  border-radius: 4px;
-  overflow: hidden;
-  background: var(--line);
-  cursor: pointer;
-  opacity: 0.55;
-  transition: opacity 0.2s ease;
-}
-
-/* The chosen one gets an accent border drawn over the picture. */
-.slider-thumbs button::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border: 2px solid transparent;
-  border-radius: inherit;
-  transition: border-color 0.2s ease;
-}
-
-.slider-thumbs button:hover,
-.slider-thumbs button:focus-visible {
-  opacity: 0.9;
-}
-
-.slider-thumbs button[aria-current] {
-  opacity: 1;
-}
-
-.slider-thumbs button[aria-current]::after {
-  border-color: var(--accent);
-}
-
-@media (max-width: 900px) {
-  .slider-thumbs button {
-    width: 60px;
-  }
-}
-
 /* ───────── Lightbox ───────── */
 .lightbox {
   width: 100vw;

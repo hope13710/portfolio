@@ -152,7 +152,7 @@ export default function Home() {
 
                 <figure className={`stage-media media-pair${stage.media.inset ? "" : " media-solo"}`} data-reveal>
                   <div className="media-main">
-                    <FrameSlider pictures={stage.media.main} variant="wide" sizes="(max-width: 900px) 90vw, 680px" zoomable thumbs={stage.media.thumbs} />
+                    <FrameSlider pictures={stage.media.main} variant="wide" sizes="(max-width: 900px) 90vw, 680px" zoomable />
                   </div>
                   {stage.media.inset && (
                     <div className="media-inset">
