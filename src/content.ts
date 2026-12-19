@@ -20,7 +20,7 @@ import sponsorKoreanAir from "@/assets/sponsors/korean-air.png";
 import sponsorKtng from "@/assets/sponsors/ktng.png";
 import iconAsvf from "@/assets/icon-asvf.png";
 import kracerMain from "@/assets/kracer-main.webp";
-import asvfPlaceholder from "@/assets/asvf-placeholder.webp";
+import asvfMain from "@/assets/asvf-main.webp";
 import enactusGroup from "@/assets/enactus-group.webp";
 import enactusPresenting from "@/assets/enactus-presenting.webp";
 import enactusGallery01 from "@/assets/gallery/enactus-01.webp";
@@ -207,9 +207,12 @@ export const stages: Stage[] = [
   },
   media: {
     main: {
-      src: asvfPlaceholder,
-      ratio: "16 / 9",
-      alt: { ko: "ASVF 이미지 자리", en: "ASVF image placeholder" },
+      src: asvfMain,
+      ratio: "40 / 21",
+      alt: {
+        ko: "ASVF 2027 안내 이미지 — 2026년 대회 수상자 단체사진",
+        en: "ASVF 2027 banner — winners of the 2026 forum",
+      },
     },
   },
 },
