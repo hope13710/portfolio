@@ -13,10 +13,12 @@ type FrameProps = {
   priority?: boolean;
   /** Click (or Enter) to see the picture enlarged. */
   zoomable?: boolean;
+  /** Pictures the enlarged view can step through, starting from the one clicked. */
+  set?: Picture[];
 };
 
 /** One image in the shared frame style. `variant` sets the aspect ratio: wide 16:10 or tall 4:5. */
-export function Frame({ picture, variant, sizes, priority, zoomable }: FrameProps & { picture: Picture }) {
+export function Frame({ picture, variant, sizes, priority, zoomable, set }: FrameProps & { picture: Picture }) {
   const lang = useHtmlAttr("lang", "ko") as "ko" | "en";
   const frame = (
     <div className={`frame frame-${variant}`} style={picture.ratio ? { aspectRatio: picture.ratio } : undefined}>
@@ -38,7 +40,7 @@ export function Frame({ picture, variant, sizes, priority, zoomable }: FrameProp
       type="button"
       className="frame-zoom"
       aria-label={lang === "ko" ? `${picture.alt.ko} 크게 보기` : `View larger: ${picture.alt.en}`}
-      onClick={() => openLightbox(picture, lang)}
+      onClick={() => openLightbox(picture, lang, set)}
     >
       {frame}
     </button>

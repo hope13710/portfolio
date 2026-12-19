@@ -15,9 +15,13 @@ type Opened = {
   gallery?: { title: string; back: string };
 };
 
-/** Opens the shared lightbox on one picture, enlarged. */
-export function openLightbox(picture: Picture, lang: "ko" | "en") {
-  dispatch({ items: [toShown(picture, lang)], index: 0 });
+/**
+ * Opens the shared lightbox on one picture, enlarged.
+ * With `set`, the viewer can step on through the rest of those pictures from there.
+ */
+export function openLightbox(picture: Picture, lang: "ko" | "en", set?: Picture[]) {
+  const list = set?.some((p) => p.src.src === picture.src.src) ? set : [picture];
+  dispatch({ items: list.map((p) => toShown(p, lang)), index: list.findIndex((p) => p.src.src === picture.src.src) });
 }
 
 /** Opens several pictures as a thumbnail grid; choosing one shows it large. */

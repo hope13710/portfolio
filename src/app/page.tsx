@@ -10,7 +10,7 @@ import { Sponsors } from "@/components/Sponsors";
 import { StageNav } from "@/components/StageNav";
 import { SiteHeader } from "@/components/SiteHeader";
 import { T } from "@/components/T";
-import { contact, profileIntro, sideProjects, sideProjectsIntro, stages } from "@/content";
+import { contact, profileIntro, sideProjects, sideProjectsIntro, stages, type Picture } from "@/content";
 import { getPosts } from "@/lib/writings";
 
 const navItems = [
@@ -84,6 +84,8 @@ export default function Home() {
         </section>
 
         {stages.map((stage) => {
+          // A stage with on-site photos: any picture, enlarged, steps on through all of them.
+          const photoSet = stage.gallery && uniquePictures([stage.media.main, stage.media.inset ?? [], stage.gallery].flat());
           return (
             <section key={stage.id} id={stage.id} className="stage">
               <div className="stage-inner">
@@ -152,11 +154,11 @@ export default function Home() {
 
                 <figure className={`stage-media media-pair${stage.media.inset ? "" : " media-solo"}`} data-reveal>
                   <div className="media-main">
-                    <FrameSlider pictures={stage.media.main} variant="wide" sizes="(max-width: 900px) 90vw, 680px" zoomable />
+                    <FrameSlider pictures={stage.media.main} variant="wide" sizes="(max-width: 900px) 90vw, 680px" zoomable set={photoSet} />
                   </div>
                   {stage.media.inset && (
                     <div className="media-inset">
-                      <FrameCycle pictures={stage.media.inset} variant="tall" sizes="(max-width: 900px) 30vw, 200px" zoomable />
+                      <FrameCycle pictures={stage.media.inset} variant="tall" sizes="(max-width: 900px) 30vw, 200px" zoomable set={photoSet} />
                     </div>
                   )}
                   {stage.sponsors && <Sponsors sponsors={stage.sponsors} placement="media" />}
@@ -264,4 +266,10 @@ export default function Home() {
       <Lightbox />
     </>
   );
+}
+
+/** Each picture once, in first-seen order. */
+function uniquePictures(pictures: Picture[]): Picture[] {
+  const seen = new Set<string>();
+  return pictures.filter((p) => !seen.has(p.src.src) && seen.add(p.src.src));
 }
