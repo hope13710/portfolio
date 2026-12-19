@@ -372,6 +372,11 @@ h2.stage-title {
   box-shadow: none;
 }
 
+/* The ASVF mark is dense ink right to its edges, so it needs a little more air than the other icons. */
+.stage-icon-mono {
+  margin-right: 0.2em;
+}
+
 html[data-theme="dark"] .stage-icon-mono {
   filter: invert(1);
 }
