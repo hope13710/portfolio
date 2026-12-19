@@ -17,6 +17,7 @@ import sponsorKosme from "@/assets/sponsors/kosme.png";
 import sponsorKised from "@/assets/sponsors/kised.png";
 import sponsorKyobo from "@/assets/sponsors/kyobo.png";
 import sponsorKoreanAir from "@/assets/sponsors/korean-air.png";
+import sponsorKtng from "@/assets/sponsors/ktng.png";
 import kracerMain from "@/assets/kracer-main.webp";
 import asvfPlaceholder from "@/assets/asvf-placeholder.webp";
 import enactusGroup from "@/assets/enactus-group.webp";
@@ -191,6 +192,13 @@ export const stages: Stage[] = [
     },
   ],
   links: [{ label: { ko: "대회 공식 사이트", en: "Official site" }, href: "https://www.asvf.or.kr/" }],
+  sponsors: {
+    label: { ko: "주최·후원", en: "Organizer & sponsor" },
+    logos: [
+      { src: sponsorHankyung, name: "한국경제신문 The Korea Economic Daily", scale: 0.82 },
+      { src: sponsorKtng, name: "KT&G", scale: 1.4 },
+    ],
+  },
   media: {
     main: {
       src: asvfPlaceholder,
