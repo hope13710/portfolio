@@ -17,7 +17,10 @@ import sponsorKosme from "@/assets/sponsors/kosme.png";
 import sponsorKised from "@/assets/sponsors/kised.png";
 import sponsorKyobo from "@/assets/sponsors/kyobo.png";
 import sponsorKoreanAir from "@/assets/sponsors/korean-air.png";
+import sponsorKtng from "@/assets/sponsors/ktng.png";
+import iconAsvf from "@/assets/icon-asvf.png";
 import kracerMain from "@/assets/kracer-main.webp";
+import asvfPlaceholder from "@/assets/asvf-placeholder.webp";
 import enactusGroup from "@/assets/enactus-group.webp";
 import enactusPresenting from "@/assets/enactus-presenting.webp";
 import enactusGallery01 from "@/assets/gallery/enactus-01.webp";
@@ -53,6 +56,8 @@ export type Stage = {
   icon?: StaticImageData;
   /** The icon is an emblem with its own shape, shown without the rounded app-icon tile. */
   iconPlain?: boolean;
+  /** A black one-colour mark, turned white in dark mode. */
+  iconMono?: boolean;
   title: L;
   role: L;
   summary: L;
@@ -168,6 +173,46 @@ const enactusFieldPhotos: Picture[] = [
 ];
 
 export const stages: Stage[] = [
+{
+  id: "stage-asvf",
+  nav: "ASVF",
+  period: { ko: "2027", en: "2027" },
+  badge: { ko: "진행 중", en: "In progress" },
+  icon: iconAsvf,
+  iconPlain: true,
+  iconMono: true,
+  title: { ko: "국제 대학생 창업 교류전", en: "Alliance Students’ Venture Forum" },
+  role: { ko: "(팀명 · 역할 확인 필요)", en: "(Team · role TBC)" },
+  summary: {
+    ko: "(출품 아이템 한 줄 소개 — 확인 필요)",
+    en: "(One-line description of the entry — TBC)",
+  },
+  highlights: [
+    {
+      value: { ko: "한국 대표 선발", en: "Selected for Team Korea" },
+      detail: { ko: "국제 대회 출전", en: "Competing internationally" },
+    },
+    {
+      value: { ko: "?", en: "?" },
+      detail: { ko: "최종 순위 · 비공개", en: "Final ranking · undisclosed" },
+    },
+  ],
+  links: [{ label: { ko: "대회 공식 사이트", en: "Official site" }, href: "https://www.asvf.or.kr/" }],
+  sponsors: {
+    label: { ko: "후원·주최", en: "Sponsor & organizer" },
+    logos: [
+      { src: sponsorKtng, name: "KT&G", scale: 1.4 },
+      { src: sponsorHankyung, name: "한국경제신문 The Korea Economic Daily", scale: 0.82 },
+    ],
+  },
+  media: {
+    main: {
+      src: asvfPlaceholder,
+      ratio: "16 / 9",
+      alt: { ko: "ASVF 이미지 자리", en: "ASVF image placeholder" },
+    },
+  },
+},
 {
   id: "stage-1",
   nav: "ARMY STARTUP",
