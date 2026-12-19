@@ -182,10 +182,10 @@ export const stages: Stage[] = [
   iconPlain: true,
   iconMono: true,
   title: { ko: "Alliance Students’ Venture Forum", en: "Alliance Students’ Venture Forum" },
-  role: { ko: "(팀명 · 역할 확인 필요)", en: "(Team · role TBC)" },
+  role: { ko: "원패스(가칭)", en: "OnePass (working title)" },
   summary: {
-    ko: "(출품 아이템 한 줄 소개 — 확인 필요)",
-    en: "(One-line description of the entry — TBC)",
+    ko: "브랜드가 크리에이터 광고를 게시하기 전에 질병 치료 암시, 체험 후기 과장, 광고 표시 누락 같은 위반 의심 표현을 찾아 타임코드·근거 규정·대체 문구와 함께 알려주는 광고주용 사전 점검 AI 에이전트 기획",
+    en: "An AI agent for advertisers that screens creator ads before they go live, flagging likely violations such as implied cures, exaggerated testimonials or missing ad disclosures, each with a timecode, the rule behind it and suggested wording",
   },
   highlights: [
     {
@@ -195,6 +195,13 @@ export const stages: Stage[] = [
     {
       value: { ko: "?", en: "?" },
       detail: { ko: "최종 순위 · 비공개", en: "Final ranking · undisclosed" },
+    },
+    {
+      value: { ko: "AI 에이전트", en: "AI agent" },
+      detail: {
+        ko: "영상 발언·자막·화면·설명란 분석 · 수정 요청 초안 · 수정본 재점검 · 게시 후 변경 감지",
+        en: "Reads speech, captions, on-screen text and descriptions · drafts revision requests · rechecks revisions · watches for edits after posting",
+      },
     },
   ],
   links: [{ label: { ko: "대회 공식 사이트", en: "Official site" }, href: "https://www.asvf.or.kr/" }],
