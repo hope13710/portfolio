@@ -177,11 +177,11 @@ export const stages: Stage[] = [
   id: "stage-asvf",
   nav: "ASVF",
   period: { ko: "2027", en: "2027" },
-  badge: { ko: "진행 중", en: "In progress" },
+  badge: { ko: "국제 대학생 창업 교류전", en: "In progress" },
   icon: iconAsvf,
   iconPlain: true,
   iconMono: true,
-  title: { ko: "국제 대학생 창업 교류전", en: "Alliance Students’ Venture Forum" },
+  title: { ko: "Alliance Students’ Venture Forum", en: "Alliance Students’ Venture Forum" },
   role: { ko: "(팀명 · 역할 확인 필요)", en: "(Team · role TBC)" },
   summary: {
     ko: "(출품 아이템 한 줄 소개 — 확인 필요)",
