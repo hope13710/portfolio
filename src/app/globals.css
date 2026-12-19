@@ -331,7 +331,8 @@ a {
 }
 
 /* A long English name (e.g. "ROK Army Startup Competition") steps down so it takes two lines, not three. */
-html[data-lang="en"] .stage-title-long {
+html[data-lang="en"] .stage-title-long,
+html[data-lang="ko"] .stage-title-long-ko {
   font-size: clamp(30px, 3vw, 42px);
 }
 
