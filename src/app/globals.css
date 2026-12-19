@@ -833,7 +833,7 @@ html[data-lang="en"] .intro-body {
    (JourneyBand moves it; the scrollbar stays hidden). */
 .contact-marquee {
   grid-column: 1 / -1;
-  margin-top: clamp(32px, 5vh, 72px);
+  margin-top: clamp(28px, 4vh, 72px);
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
@@ -1184,7 +1184,7 @@ html[data-lang="en"] .intro-body {
 }
 
 .contact-body {
-  margin-top: 28px;
+  margin-top: 22px;
   max-width: 36em;
   font-size: clamp(16px, 1.35vw, 18px);
   line-height: 1.7;
@@ -1204,7 +1204,7 @@ html[data-lang="en"] .intro-body {
 
 /* What I believe: numbered lines, quieter than the vision above them. */
 .contact-beliefs {
-  margin-top: 28px;
+  margin-top: 22px;
   max-width: 36em;
 }
 
@@ -1238,7 +1238,7 @@ html[data-lang="en"] .intro-body {
 
 /* Who the invitation is for: a small label and chips in the same style as the stage roles. */
 .contact-audience {
-  margin-top: 28px;
+  margin-top: 22px;
 }
 
 .contact-audience-label {
@@ -1253,13 +1253,26 @@ html[data-lang="en"] .intro-body {
   margin: 0;
   padding: 0;
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  flex-direction: column;
+  gap: 4px;
 }
 
+/* One line each, after a short accent dash, so the two groups don't run together. */
 .contact-audience li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
   font-size: 14px;
   font-weight: 600;
+}
+
+.contact-audience li::before {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 2px;
+  background: var(--accent);
+  transform: translateY(-4px);
 }
 
 /* Email (main action) and the way to the writings (secondary), side by side. */
@@ -1475,7 +1488,11 @@ html.js .stage[data-active] [data-reveal] {
 
   .contact-beliefs,
   .contact-audience {
-    margin-top: 18px;
+    margin-top: 14px;
+  }
+
+  .contact-audience-label {
+    margin-bottom: 6px;
   }
 
   .contact-beliefs li {
@@ -1492,7 +1509,7 @@ html.js .stage[data-active] [data-reveal] {
   }
 
   .contact-marquee {
-    margin-top: 20px;
+    margin-top: 14px;
   }
 }
 
