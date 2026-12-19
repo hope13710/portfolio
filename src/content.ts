@@ -18,6 +18,7 @@ import sponsorKised from "@/assets/sponsors/kised.png";
 import sponsorKyobo from "@/assets/sponsors/kyobo.png";
 import sponsorKoreanAir from "@/assets/sponsors/korean-air.png";
 import sponsorKtng from "@/assets/sponsors/ktng.png";
+import iconAsvf from "@/assets/icon-asvf.png";
 import kracerMain from "@/assets/kracer-main.webp";
 import asvfPlaceholder from "@/assets/asvf-placeholder.webp";
 import enactusGroup from "@/assets/enactus-group.webp";
@@ -55,6 +56,8 @@ export type Stage = {
   icon?: StaticImageData;
   /** The icon is an emblem with its own shape, shown without the rounded app-icon tile. */
   iconPlain?: boolean;
+  /** A black one-colour mark, turned white in dark mode. */
+  iconMono?: boolean;
   title: L;
   role: L;
   summary: L;
@@ -175,7 +178,10 @@ export const stages: Stage[] = [
   nav: "ASVF",
   period: { ko: "2027", en: "2027" },
   badge: { ko: "진행 중", en: "In progress" },
-  title: { ko: "국제 대학생 창업 교류전", en: "Alliance Students’ Venture Forum" },
+  icon: iconAsvf,
+  iconPlain: true,
+  iconMono: true,
+  title: { ko: "국제 대학생 창업 교류전", en: "Asian Students’ Venture Forum" },
   role: { ko: "(팀명 · 역할 확인 필요)", en: "(Team · role TBC)" },
   summary: {
     ko: "(출품 아이템 한 줄 소개 — 확인 필요)",

@@ -371,6 +371,10 @@ h2.stage-title {
   box-shadow: none;
 }
 
+html[data-theme="dark"] .stage-icon-mono {
+  filter: invert(1);
+}
+
 .stage-role {
   margin: 16px 0 0;
   font-size: 14px;

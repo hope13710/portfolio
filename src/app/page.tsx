@@ -97,7 +97,7 @@ export default function Home() {
                     </span>
                   </p>
                   <h2 className={`stage-title${stage.title.en.length > 20 ? " stage-title-long" : ""}`} data-reveal>
-                    {stage.icon && <Image className={`stage-icon${stage.iconPlain ? " stage-icon-plain" : ""}`} src={stage.icon} alt="" />}
+                    {stage.icon && <Image className={`stage-icon${stage.iconPlain ? " stage-icon-plain" : ""}${stage.iconMono ? " stage-icon-mono" : ""}`} src={stage.icon} alt="" />}
                     <T t={stage.title} />
                   </h2>
                   <p className="stage-role" data-reveal>
