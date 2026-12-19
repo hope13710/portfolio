@@ -206,13 +206,13 @@ export default function Home() {
                 <p className="contact-audience-label">
                   <T t={contact.beliefs.label} />
                 </p>
-                <ol>
+                <ul>
                   {contact.beliefs.items.map((item) => (
                     <li key={item.en}>
                       <T t={item} />
                     </li>
                   ))}
-                </ol>
+                </ul>
               </div>
               <div className="contact-audience" data-reveal>
                 <p className="contact-audience-label">

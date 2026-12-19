@@ -1218,17 +1218,15 @@ html[data-lang="en"] .intro-body {
   max-width: 36em;
 }
 
-.contact-beliefs ol {
+.contact-beliefs ul {
   list-style: none;
   margin: 0;
   padding: 0;
-  counter-reset: belief;
 }
 
 .contact-beliefs li {
-  counter-increment: belief;
   display: grid;
-  grid-template-columns: 2.2em 1fr;
+  grid-template-columns: 1.4em 1fr;
   font-size: 15px;
   line-height: 1.6;
   color: var(--fg);
@@ -1238,12 +1236,14 @@ html[data-lang="en"] .intro-body {
   margin-top: 4px;
 }
 
+/* Beliefs sit side by side, in no order: a quiet dot, centred on the first line. */
 .contact-beliefs li::before {
-  content: counter(belief, decimal-leading-zero);
-  font-family: var(--mono);
-  font-size: 12px;
-  line-height: 25px;
-  color: var(--accent);
+  content: "";
+  width: 5px;
+  height: 5px;
+  margin-top: calc(0.8em - 2.5px);
+  border-radius: 50%;
+  background: var(--muted);
 }
 
 /* Who the invitation is for: a small label and chips in the same style as the stage roles. */
@@ -1515,7 +1515,7 @@ html.js .stage[data-active] [data-reveal] {
   }
 
   .contact-beliefs li::before {
-    line-height: 21px;
+    margin-top: calc(0.75em - 2.5px);
   }
 
   .contact-marquee {
