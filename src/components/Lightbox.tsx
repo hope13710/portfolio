@@ -27,7 +27,7 @@ export function openLightbox(picture: Picture, lang: "ko" | "en", set?: Picture[
 
 /** Name of a stage's photo set, on its button and over its grid. */
 export function galleryTitle(lang: "ko" | "en") {
-  return lang === "ko" ? "현장 사진" : "Photos";
+  return lang === "ko" ? "활동 사진" : "Photos";
 }
 
 /**
