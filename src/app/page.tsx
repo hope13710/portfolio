@@ -84,7 +84,7 @@ export default function Home() {
         </section>
 
         {stages.map((stage) => {
-          // A stage with on-site photos: any picture, enlarged, steps on through all of them.
+          // A stage with on-site photos: the gallery button and every picture on the stage open one shared set.
           const photoSet = stage.gallery && uniquePictures([stage.media.main, stage.media.inset ?? [], stage.gallery].flat());
           return (
             <section key={stage.id} id={stage.id} className="stage">
@@ -146,7 +146,7 @@ export default function Home() {
                           <span aria-hidden="true">↗</span>
                         </a>
                       ))}
-                      {stage.gallery && <GalleryButton pictures={stage.gallery} />}
+                      {photoSet && <GalleryButton pictures={photoSet} />}
                     </div>
                   )}
                   {stage.sponsors && <Sponsors sponsors={stage.sponsors} placement="end" />}

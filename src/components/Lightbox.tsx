@@ -20,16 +20,25 @@ type Opened = {
  * With `set`, the viewer can step on through the rest of those pictures from there.
  */
 export function openLightbox(picture: Picture, lang: "ko" | "en", set?: Picture[]) {
-  const list = set?.some((p) => p.src.src === picture.src.src) ? set : [picture];
-  dispatch({ items: list.map((p) => toShown(p, lang)), index: list.findIndex((p) => p.src.src === picture.src.src) });
+  const start = set ? set.findIndex((p) => p.src.src === picture.src.src) : -1;
+  if (set && start >= 0) openGallery(set, lang, start);
+  else dispatch({ items: [toShown(picture, lang)], index: 0 });
 }
 
-/** Opens several pictures as a thumbnail grid; choosing one shows it large. */
-export function openGallery(pictures: Picture[], title: string, lang: "ko" | "en") {
+/** Name of a stage's photo set, on its button and over its grid. */
+export function galleryTitle(lang: "ko" | "en") {
+  return lang === "ko" ? "현장 사진" : "Photos";
+}
+
+/**
+ * Opens several pictures as one gallery: the thumbnail grid, or with `start` that picture enlarged,
+ * from which the viewer steps through the rest or goes back to the grid.
+ */
+export function openGallery(pictures: Picture[], lang: "ko" | "en", start: number | null = null) {
   dispatch({
     items: pictures.map((p) => toShown(p, lang)),
-    index: null,
-    gallery: { title, back: lang === "ko" ? "전체 보기" : "All photos" },
+    index: start,
+    gallery: { title: galleryTitle(lang), back: lang === "ko" ? "전체 보기" : "All photos" },
   });
 }
 
