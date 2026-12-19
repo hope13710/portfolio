@@ -194,7 +194,7 @@ export const stages: Stage[] = [
     },
     {
       value: { ko: "?", en: "?" },
-      detail: { ko: "최종 순위 · 비공개", en: "Final ranking · undisclosed" },
+      detail: { ko: "한국 대표 선발", en: "Selection for Team Korea" },
     },
   ],
   links: [{ label: { ko: "대회 공식 사이트", en: "Official site" }, href: "https://www.asvf.or.kr/" }],
