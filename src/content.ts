@@ -17,10 +17,7 @@ import sponsorKosme from "@/assets/sponsors/kosme.png";
 import sponsorKised from "@/assets/sponsors/kised.png";
 import sponsorKyobo from "@/assets/sponsors/kyobo.png";
 import sponsorKoreanAir from "@/assets/sponsors/korean-air.png";
-import sponsorKtng from "@/assets/sponsors/ktng.png";
-import iconAsvf from "@/assets/icon-asvf.png";
 import kracerMain from "@/assets/kracer-main.webp";
-import asvfPlaceholder from "@/assets/asvf-placeholder.webp";
 import enactusGroup from "@/assets/enactus-group.webp";
 import enactusPresenting from "@/assets/enactus-presenting.webp";
 import enactusGallery01 from "@/assets/gallery/enactus-01.webp";
@@ -173,53 +170,6 @@ const enactusFieldPhotos: Picture[] = [
 ];
 
 export const stages: Stage[] = [
-{
-  id: "stage-asvf",
-  nav: "ASVF",
-  period: { ko: "2027", en: "2027" },
-  badge: { ko: "국제 대학생 창업 교류전", en: "In progress" },
-  icon: iconAsvf,
-  iconPlain: true,
-  iconMono: true,
-  title: { ko: "Alliance Students’ Venture Forum", en: "Alliance Students’ Venture Forum" },
-  role: { ko: "원패스(가칭)", en: "OnePass (working title)" },
-  summary: {
-    ko: "브랜드가 크리에이터 광고를 게시하기 전에 질병 치료 암시, 체험 후기 과장, 광고 표시 누락 같은 위반 의심 표현을 찾아 타임코드·근거 규정·대체 문구와 함께 알려주는 광고주용 사전 점검 AI 에이전트 기획",
-    en: "An AI agent for advertisers that screens creator ads before they go live, flagging likely violations such as implied cures, exaggerated testimonials or missing ad disclosures, each with a timecode, the rule behind it and suggested wording",
-  },
-  highlights: [
-    {
-      value: { ko: "한국 대표 선발", en: "Selected for Team Korea" },
-      detail: { ko: "국제 대회 출전", en: "Competing internationally" },
-    },
-    {
-      value: { ko: "?", en: "?" },
-      detail: { ko: "최종 순위 · 비공개", en: "Final ranking · undisclosed" },
-    },
-    {
-      value: { ko: "AI 에이전트", en: "AI agent" },
-      detail: {
-        ko: "영상 발언·자막·화면·설명란 분석 · 수정 요청 초안 · 수정본 재점검 · 게시 후 변경 감지",
-        en: "Reads speech, captions, on-screen text and descriptions · drafts revision requests · rechecks revisions · watches for edits after posting",
-      },
-    },
-  ],
-  links: [{ label: { ko: "대회 공식 사이트", en: "Official site" }, href: "https://www.asvf.or.kr/" }],
-  sponsors: {
-    label: { ko: "후원·주최", en: "Sponsor & organizer" },
-    logos: [
-      { src: sponsorKtng, name: "KT&G", scale: 1.4 },
-      { src: sponsorHankyung, name: "한국경제신문 The Korea Economic Daily", scale: 0.82 },
-    ],
-  },
-  media: {
-    main: {
-      src: asvfPlaceholder,
-      ratio: "16 / 9",
-      alt: { ko: "ASVF 이미지 자리", en: "ASVF image placeholder" },
-    },
-  },
-},
 {
   id: "stage-1",
   nav: "ARMY STARTUP",
