@@ -18,6 +18,7 @@ import sponsorKised from "@/assets/sponsors/kised.png";
 import sponsorKyobo from "@/assets/sponsors/kyobo.png";
 import sponsorKoreanAir from "@/assets/sponsors/korean-air.png";
 import kracerMain from "@/assets/kracer-main.webp";
+import asvfPlaceholder from "@/assets/asvf-placeholder.webp";
 import enactusGroup from "@/assets/enactus-group.webp";
 import enactusPresenting from "@/assets/enactus-presenting.webp";
 import enactusGallery01 from "@/assets/gallery/enactus-01.webp";
@@ -168,6 +169,36 @@ const enactusFieldPhotos: Picture[] = [
 ];
 
 export const stages: Stage[] = [
+{
+  id: "stage-asvf",
+  nav: "ASVF",
+  period: { ko: "2027", en: "2027" },
+  badge: { ko: "진행 중", en: "In progress" },
+  title: { ko: "국제 대학생 창업 교류전", en: "Alliance Students’ Venture Forum" },
+  role: { ko: "(팀명 · 역할 확인 필요)", en: "(Team · role TBC)" },
+  summary: {
+    ko: "(출품 아이템 한 줄 소개 — 확인 필요)",
+    en: "(One-line description of the entry — TBC)",
+  },
+  highlights: [
+    {
+      value: { ko: "1차 서류 합격", en: "Passed round 1" },
+      detail: { ko: "서류 심사 통과 · 다음 단계 진행 중", en: "Cleared document screening · next round underway" },
+    },
+    {
+      value: { ko: "?", en: "?" },
+      detail: { ko: "최종 순위 · 비공개", en: "Final ranking · undisclosed" },
+    },
+  ],
+  links: [{ label: { ko: "대회 공식 사이트", en: "Official site" }, href: "https://www.asvf.or.kr/" }],
+  media: {
+    main: {
+      src: asvfPlaceholder,
+      ratio: "16 / 9",
+      alt: { ko: "ASVF 이미지 자리", en: "ASVF image placeholder" },
+    },
+  },
+},
 {
   id: "stage-1",
   nav: "ARMY STARTUP",
