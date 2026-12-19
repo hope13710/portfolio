@@ -189,12 +189,12 @@ export const stages: Stage[] = [
   },
   highlights: [
     {
-      value: { ko: "1차 서류 합격", en: "Passed round 1" },
-      detail: { ko: "서류 심사 통과 · 다음 단계 진행 중", en: "Cleared document screening · next round underway" },
+      value: { ko: "한국 대표 선발", en: "Selected for Team Korea" },
+      detail: { ko: "국제 대회 출전", en: "Competing internationally" },
     },
     {
       value: { ko: "?", en: "?" },
-      detail: { ko: "한국 대표 선발", en: "Selection for Team Korea" },
+      detail: { ko: "최종 순위 · 비공개", en: "Final ranking · undisclosed" },
     },
   ],
   links: [{ label: { ko: "대회 공식 사이트", en: "Official site" }, href: "https://www.asvf.or.kr/" }],
