@@ -193,10 +193,10 @@ export const stages: Stage[] = [
   ],
   links: [{ label: { ko: "대회 공식 사이트", en: "Official site" }, href: "https://www.asvf.or.kr/" }],
   sponsors: {
-    label: { ko: "주최·후원", en: "Organizer & sponsor" },
+    label: { ko: "후원·주최", en: "Sponsor & organizer" },
     logos: [
-      { src: sponsorHankyung, name: "한국경제신문 The Korea Economic Daily", scale: 0.82 },
       { src: sponsorKtng, name: "KT&G", scale: 1.4 },
+      { src: sponsorHankyung, name: "한국경제신문 The Korea Economic Daily", scale: 0.82 },
     ],
   },
   media: {
