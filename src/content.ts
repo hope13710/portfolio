@@ -439,8 +439,8 @@ export const sideProjects: SideProject[] = [
       en: "A space for dance teams to rehearse choreography",
     },
     story: {
-      ko: "중학교 시절 직접 댄스팀에서 활동하며, 연습 피드백이 단톡방에 흩어져 어느 장면의 어떤 동작을 말하는지 알기 어려웠던 문제에서 출발. 피드백을 영상 속 정확한 순간에 남기고, 팀의 연습 현황을 데이터로 관리하도록 돕는 서비스로 기획·개발",
-      en: "It began with a problem from my own middle-school dance team: practice feedback got lost in the group chat, and no one could tell which moment or move it meant. So I designed and built a service that pins feedback to the exact moment in practice videos and helps manage the team’s practice with data.",
+      ko: "중학교 시절 직접 댄스팀에서 활동하며, 연습 피드백이 단톡방에 흩어져 어느 장면의 어떤 동작을 말하는지 알기 어려웠던 문제에서 출발. 피드백을 영상 속 정확한 순간에 남기고, 곡의 카운트에 맞춰 대형을 짜고 동선을 재생해 볼 수 있게 했으며, 팀의 연습 현황을 데이터로 관리하도록 돕는 서비스로 기획·개발",
+      en: "It began with a problem from my own middle-school dance team: practice feedback got lost in the group chat, and no one could tell which moment or move it meant. So I designed and built a service that pins feedback to the exact moment in practice videos, lets the team plan formations on the music’s counts and play them back, and helps manage the team’s practice with data.",
     },
     facts: { ko: "진행 중", en: "In progress" },
     highlights: [],
