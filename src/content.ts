@@ -443,7 +443,16 @@ export const sideProjects: SideProject[] = [
       en: "It began with a problem from my own middle-school dance team: practice feedback got lost in the group chat, and no one could tell which moment or move it meant. So I designed and built a service that pins feedback to the exact moment in practice videos, lets the team plan formations on the music’s counts and play them back, and helps manage the team’s practice with data.",
     },
     facts: { ko: "진행 중", en: "In progress" },
-    highlights: [],
+    highlights: [
+      {
+        value: { ko: "주요 기능", en: "Key features" },
+        // Each feature stays on one line: no-break spaces and word joiners inside, breaks only after a separator, never before it.
+        detail: {
+          ko: "시점\u2060·\u2060구간\u00a0피드백\u00a0· 음원\u00a0맞추기\u00a0· 대형\u2060·\u2060동선\u00a0짜기\u00a0· 구간\u00a0반복\u00a0· 거울\u00a0모드\u00a0· AI\u00a0요약\u00a0· 캘린더",
+          en: "Feedback\u00a0on\u00a0a\u00a0moment\u00a0or\u00a0range\u00a0· music\u00a0sync\u00a0· formations\u00a0· section\u00a0looping\u00a0· mirror\u00a0mode\u00a0· AI\u00a0recaps\u00a0· calendar",
+        },
+      },
+    ],
     links: [{ label: { ko: "dancerly.app", en: "dancerly.app" }, href: "https://dancerly.app" }],
     pictures: [
       {
