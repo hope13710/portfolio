@@ -1051,6 +1051,11 @@ html[data-lang="en"] .intro-body {
   }
 }
 
+/* The grab bar that says a phone sheet can be pulled down; hidden on the centred panel. */
+.side-sheet-handle {
+  display: none;
+}
+
 .side-sheet-head {
   display: flex;
   align-items: center;
@@ -1162,6 +1167,15 @@ html[data-lang="en"] .intro-body {
     max-height: 88dvh;
     padding: 14px 20px calc(22px + env(safe-area-inset-bottom));
     border-bottom: 0;
+  }
+
+  .side-sheet-handle {
+    display: block;
+    width: 36px;
+    height: 4px;
+    margin: -4px auto 8px;
+    border-radius: 2px;
+    background: var(--line);
   }
 
   @keyframes side-sheet-in {

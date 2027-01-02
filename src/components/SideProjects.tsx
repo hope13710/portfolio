@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { openLightbox } from "@/components/Lightbox";
 import { T } from "@/components/T";
@@ -21,6 +21,73 @@ export function SideProjects({ projects, label = true }: { projects: SideProject
     setOpen(project);
     dialog.current?.showModal();
   };
+
+  // On phones the card is a bottom sheet: pulling it down from the top closes it. A short pull
+  // springs back; a long pull or a quick flick lets it go. While the content is scrolled, a pull
+  // scrolls as usual, so reading never closes the sheet by accident.
+  useEffect(() => {
+    const d = dialog.current;
+    if (!d) return;
+    const phone = window.matchMedia("(max-width: 900px)");
+    let pull: { panel: HTMLElement; x: number; y: number; dy: number; lastY: number; lastT: number; speed: number; on: boolean } | null = null;
+
+    const start = (e: TouchEvent) => {
+      const panel = d.querySelector<HTMLElement>(".side-sheet-panel");
+      if (!phone.matches || e.touches.length !== 1 || !panel) return;
+      const { clientX: x, clientY: y } = e.touches[0];
+      pull = { panel, x, y, dy: 0, lastY: y, lastT: performance.now(), speed: 0, on: false };
+    };
+    const move = (e: TouchEvent) => {
+      if (!pull) return;
+      const { clientX, clientY } = e.touches[0];
+      const dy = clientY - pull.y;
+      if (!pull.on) {
+        if (Math.abs(dy) < 6 && Math.abs(clientX - pull.x) < 6) return;
+        // Only a downward pull with the content at its top becomes a drag; anything else scrolls.
+        if (dy > 0 && dy > Math.abs(clientX - pull.x) && pull.panel.scrollTop <= 0) {
+          pull.on = true;
+          pull.panel.style.transition = "none";
+        } else {
+          pull = null;
+          return;
+        }
+      }
+      e.preventDefault();
+      const now = performance.now();
+      pull.speed = (clientY - pull.lastY) / Math.max(1, now - pull.lastT);
+      pull.lastY = clientY;
+      pull.lastT = now;
+      pull.dy = Math.max(0, dy);
+      pull.panel.style.transform = `translateY(${pull.dy}px)`;
+    };
+    const end = () => {
+      if (!pull?.on) {
+        pull = null;
+        return;
+      }
+      const { panel, dy, speed } = pull;
+      pull = null;
+      if (dy > 100 || (speed > 0.5 && dy > 30)) {
+        panel.style.transition = "transform 0.2s ease-in";
+        panel.style.transform = "translateY(100%)";
+        window.setTimeout(() => d.close(), 200);
+      } else {
+        panel.style.transition = "transform 0.25s cubic-bezier(0.16, 1, 0.3, 1)";
+        panel.style.transform = "";
+      }
+    };
+
+    d.addEventListener("touchstart", start, { passive: true });
+    d.addEventListener("touchmove", move, { passive: false });
+    d.addEventListener("touchend", end);
+    d.addEventListener("touchcancel", end);
+    return () => {
+      d.removeEventListener("touchstart", start);
+      d.removeEventListener("touchmove", move);
+      d.removeEventListener("touchend", end);
+      d.removeEventListener("touchcancel", end);
+    };
+  }, []);
 
   return (
     <div className="side-projects" data-reveal>
@@ -65,6 +132,7 @@ export function SideProjects({ projects, label = true }: { projects: SideProject
       >
         {open && (
           <div className="side-sheet-panel">
+            <span className="side-sheet-handle" aria-hidden="true" />
             <div className="side-sheet-head">
               <p>
                 SIDE PROJECT<span aria-hidden="true"> · </span>
