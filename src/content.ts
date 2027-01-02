@@ -446,10 +446,10 @@ export const sideProjects: SideProject[] = [
     highlights: [
       {
         value: { ko: "주요 기능", en: "Key features" },
-        // Each feature stays on one line: no-break spaces and word joiners inside, breaks only after a separator, never before it.
+        // Each feature stays on one line: no-break spaces and word joiners inside, breaks only after the commas between features.
         detail: {
-          ko: "시점\u2060·\u2060구간\u00a0피드백\u00a0· 음원\u00a0맞추기\u00a0· 대형\u2060·\u2060동선\u00a0짜기\u00a0· 구간\u00a0반복\u00a0· 거울\u00a0모드\u00a0· AI\u00a0요약\u00a0· 캘린더",
-          en: "Feedback\u00a0on\u00a0a\u00a0moment\u00a0or\u00a0range\u00a0· music\u00a0sync\u00a0· formations\u00a0· section\u00a0looping\u00a0· mirror\u00a0mode\u00a0· AI\u00a0recaps\u00a0· calendar",
+          ko: "시점\u2060·\u2060구간\u00a0피드백, 대형\u2060·\u2060동선\u00a0짜기, 음원\u00a0맞추기, 구간\u00a0반복, 거울\u00a0모드, AI\u00a0요약, 캘린더",
+          en: "Feedback\u00a0on\u00a0a\u00a0moment\u00a0or\u00a0range, formations, music\u00a0sync, section\u00a0looping, mirror\u00a0mode, AI\u00a0recaps, calendar",
         },
       },
     ],
